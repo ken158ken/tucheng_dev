@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>找書清單：優先三十八本與館藏（2026-11-30）</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--soft:#e4f1f0;--ok:#2e7d4f;--oksoft:#e3f1e8;--warn:#8a5a00;--warnsoft:#fff1d6;--no:#b3261e;--nosoft:#f6dede}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header{padding:16px 0 6px}h1{font-size:1.4rem;margin:0 0 4px;line-height:1.3}.sub{color:var(--muted);font-size:.9rem;margin:0}
+h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:56px}
+h3{font-size:1.02rem;margin:16px 0 6px;scroll-margin-top:56px}h4{font-size:.96rem;margin:12px 0 4px}
+p{margin:6px 0}ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+a{color:var(--accent)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+nav.jump a{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.small{font-size:.86rem;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+label.chk input{width:22px;height:22px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--accent)}
+label.chk.done{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;scroll-margin-top:56px}
+.card.done{opacity:.5}
+.card .top{display:flex;gap:10px;align-items:flex-start}.card .top>div{min-width:0;flex:1}
+.card input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.card .title{font-weight:700;font-size:1.02rem;line-height:1.35}
+.ed{font-size:.86rem;color:var(--muted)}
+.src{border-left:3px solid var(--line);padding:2px 0 2px 9px;margin:8px 0}
+.lib{font-size:.8rem;font-weight:700;color:var(--accent)}
+.call{display:inline-block;margin:4px 0 2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;background:var(--warnsoft);border:2px solid var(--warn);padding:2px 8px;border-radius:8px;user-select:all;word-break:break-all;max-width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:#eee}
+.ok{background:var(--oksoft);color:var(--ok)}.no{background:var(--nosoft);color:var(--no)}.chk{background:var(--warnsoft);color:var(--warn)}.new{background:var(--soft);color:var(--accent)}
+label.chk{background:none;color:inherit}
+.pri{font-weight:800;letter-spacing:1px;font-size:.95rem}.p3{color:var(--no)}.p2{color:var(--accent)}.p1,.p0{color:var(--muted)}
+.shoot{font-size:.94rem;margin-top:6px}.shoot b{color:var(--accent)}
+.topic{font-size:.86rem;color:var(--muted);margin-top:4px}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.loc a{font-weight:600}
+details{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.card details{border:none;padding:0;background:none}
+summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--accent)}
+.p2{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px;font-size:.9rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f3eedf;padding:1px 4px;border-radius:4px;word-break:break-all}
+ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.progress{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:9px 14px;font-size:.93rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.88rem}
+
+.card .title .pri{margin-left:4px;white-space:nowrap}.card .call{font-size:1.05rem}.card .loc{margin:3px 0}.card .small code{font-size:.85em}.pri.p2{border:0;padding:0;margin:0 0 0 4px;font-size:.95rem}.rp{border-collapse:collapse;font-size:.86rem;width:100%}.rp th,.rp td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.rp th{background:#f3eedf}.rp code{font-size:.8em}.no{display:inline-block;min-width:2.6em;color:var(--accent);font-weight:800}.call.none{background:#eee;border-color:#999;color:#555;font-family:inherit}.warnbox{background:var(--warnsoft);border:2px solid var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}.wrap table{font-size:.9rem}.tn table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}.tn th,.tn td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.tn th{background:#f3eedf}.tn .box{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:8px 0}.tn .wrap{overflow-x:auto}
+.loc.pend{color:var(--warn);background:var(--warnsoft)}.card .title a{color:inherit}.rp td code{font-size:.78em}.tag.red{background:var(--nosoft);color:var(--no)}
+</style>
+<style>.dl{background:var(--oksoft);color:var(--ok);font-weight:700}.top td:nth-child(1){white-space:nowrap}.rp td b{color:var(--accent)}</style></head><body><div class="wrap">
+<header><h1>找書清單：優先三十八本與館藏（2026-11-30）</h1>
+<p class="sub">總表 355 本裡，優先度「高」的 18 本，加上「中」裡最直接影響土城、鹿耳門、五大香、聖母廟詞條的 20 本，逐本查了國圖、國台圖、臺大三館的館藏目錄與全國圖書書目資訊網。依館分組，一趟拿一館的書。<a href="../index.html">回交接網頁首頁</a></p></header>
+<nav class="jump"><a href="#top">先拍這幾本</a><a href="#ntu">臺大圖書館一趟 7</a><a href="#ntl">國台圖一趟 15</a><a href="#ncl">國圖一趟 10</a><a href="#oth">四館都沒有的 6</a><a href="#ntuin">臺大怎麼進去</a><a href="#rest">其餘三百多本</a></nav>
+<div class="note"><strong>說明</strong><ol>
+<li>38 本裡，三館至少一館有的 32 本：國圖 30 本、國台圖 23 本、臺大 23 本（同一本常常三館都有，卡片裡全列出來，綠底是建議去拿的那一館）。三館都沒有的 6 本列在最後一組。</li>
+<li>標「<span class="tag dl">國圖館內可下載，不用翻拍</span>」的 5 本：國圖已經數位化，授權範圍是國圖館內網路，到國圖用館內電腦登入就能看、存電子檔。</li>
+<li>索書號與館藏地是 2026-11-30 查目錄的結果，在架與否以現場為準。「典藏書庫」是閉架，要填單調閱；國圖的「中文正本倉儲區」要先填倉儲調閱單，當天不一定拿得到，建議前一天先在館藏目錄上申請。</li>
+<li>標「已拍，只缺補拍」的書，先前已拍過大部分，這次只拍列出的頁。</li>
+<li>每本拍之前先拍版權頁與目錄頁。勾選存在這台裝置的瀏覽器。</li></ol></div>
+<h2 id="top">先拍這幾本（建議順序）</h2>
+<p class="small">挑選標準：一本書能解掉多條詞條的缺口，或是站上兩說並陳、目前只能轉引的關鍵原文。</p>
+<div class="tn"><div class="wrap" style="padding:0"><table class="rp top"><tr><th>#</th><th>書名／作者</th><th>出版年、版次</th><th>哪一館＋索書號＋館藏地</th><th>要拍哪些</th><th>拍了能解決</th></tr>
+<tr><td>1</td><td><a href="#c-B001">《臺南土城正統鹿耳門聖母廟沿革誌》（各版）</a><br><span class="small">鹿耳門史蹟研究會編撰；正統鹿耳門聖母廟管理委員會印行</span></td><td>民 89（2000）初版；民 90（2001）初版、二版、二版三刷；另 1959《鹿耳門聖母廟沿革誌》14 頁、1985／2005《正統鹿耳門聖母廟沿革》薄冊</td><td>臺大 <code>272.71 0017-2 2001</code>｜2001 二版，78 頁｜總圖 2 樓人文社會學科中日韓文圖書（開架，自己取）</td><td>前 17 頁已有，<b>從書頁 18 起拍到書末</b>（連版權頁、封底）；先拍頁 53 到書末（第九至十二章）。2 樓二版、4 樓初版都拍版權頁與序，對出和試閱檔同版的那本再全拍。</td><td>站上十幾條詞條（1913 王船、1958 大鬧王府、請媽祖起始年、郭光藩、箕水豹）的說法最後都指到這本，現在全靠別人轉引；拍到版權頁才能確定站上該寫 2000、2001 還是 2006 年版。</td></tr>
+<tr><td>2</td><td><a href="#c-B002">《臺南土城正統鹿耳門聖母廟廟誌》</a><br><span class="small">劉采妮主編｜正統鹿耳門聖母廟</span></td><td>民 102（2013）初版，159 頁</td><td>國圖 <code>272.71 8797</code>｜總館典藏書庫（閉架，調閱）</td><td>1. 頁 42、44、50（1831 寄佛、1874 毀廟、1918 迎回）。<br>2. 頁 63（五王殿神祇）。<br>3. 祀神與古物一章（三尊古佛像、1918 迎回清單）。<br>4. 歷屆董事會、管理委員會名錄全頁。<br>5. 目錄、沿革、王船來歷、歷科香醮表、組織（主會、角頭）、版權頁。</td><td>廟方正式廟誌：第 1–7 屆主委名單與任期、五王殿供哪幾位神、1918 年迎回哪些佛像，站上都卡在這本。</td></tr>
+<tr><td>3</td><td><a href="#c-B253">《臺灣風物》第 11 卷第 7 期（鹿耳門專號）</a><br><span class="small">林文漲等〈鹿耳門天后宮遺蹟辯〉；聖母廟董事會〈鹿耳門天上聖母神像暨聖母廟遺跡辯正〉｜臺灣風物雜誌社</span></td><td>1961-07-31</td><td>國台圖 <code>733.7 4372</code>｜v.11｜五樓中日文臺灣期刊合訂本區（限館內，在架）</td><td>v.11 兩篇全文與該期目錄；順手翻 v.12–13 找〈真偽論戰之解決〉〈古港位置之我見〉（B254）。</td><td>正統之爭兩方的原文，站上兩說並陳卻沒看過原文。</td></tr>
+<tr><td>4</td><td><a href="#c-B035">劉枝萬《臺灣民間信仰論集》（收〈臺南縣西港鄉瘟醮祭典〉〈臺灣之瘟神廟〉）</a><br><span class="small">劉枝萬｜聯經出版（臺灣研究叢刊）</span></td><td>民 72（1983）初版，402 頁；民 74 二印、民 79、民 84 再印</td><td>臺大 <code>538.833 7244-1</code>｜總圖 2 樓人文社會學科（開架）；4 樓東亞資料區另有一本</td><td>1. 〈西港鄉瘟醮祭典〉頁 285–400，先拍 294–348、372–377。<br>2. 找「慶安宮 1826 年（道光六年）起接辦」的原句與前後各一頁。<br>3. 〈臺灣之瘟神廟〉頁 269–276（南鯤鯓與「總廟」原句）。<br>4. 版權頁（記下是哪一刷）。</td><td>西港香 1826 年接辦說、1964 甲辰科調查、轎序之爭，站上寫成劉枝萬的考證，卻只見轉述。</td></tr>
+<tr><td>5</td><td><a href="#c-B004">《鹿耳門寄普：附三郊開鑿溪筏港》</a><br><span class="small">郭清林編｜鹿耳門史蹟研究促進委員會</span></td><td>民 67（1978）初版 60 頁；民 68（1979）再版；民 68（1979）第三版 92 頁</td><td>臺大 <code>271.932 0017 1979</code>｜1979 第三版，92 頁｜總圖 4 樓東亞資料區（開架）</td><td>1. 頁 15（1831 寄佛與香燭費帳冊）。<br>2. 頁 58（王船巡海原文）。<br>3. 寄普與三郊開鑿溪筏港各節全拍。<br>4. 版權頁（版次與頁數，和站上引的頁碼對得上嗎）。</td><td>「寄佛、寄普」與王船巡海的最早廟方記載，站上王船巡海、郭清林詞條只有轉述。</td></tr>
+<tr><td>6</td><td><a href="#c-B011">《鹿耳門志》第一輯</a><br><span class="small">鹿耳門志編輯委員會（正統鹿耳門聖母廟董事會）</span></td><td>民 51（1962）原版 70 頁；民 75（1986）初版；民 78（1989）五版</td><td>國圖 <code>733.9/127.1 8445 78</code>｜1989 五版｜典藏書庫；已數位化，國圖館內可下載，不用翻拍<br><span class="tag dl">國圖館內可下載，不用翻拍</span></td><td>在國圖館內電腦下載 1989 五版全書；若時間夠，再調 1962 原版拍版權頁與目錄，看兩版內容是否相同。</td><td>聖母廟一方 1962 年最早的志書，正統之爭兩方各自引用；全文到手可以直接對照。</td></tr>
+<tr><td>7</td><td><a href="#c-B010">《鹿耳門志》（上下冊）</a><br><span class="small">黃文博、吳建昇、陳桂蘭｜鹿耳門天后宮文教公益基金會</span></td><td>民 100（2011），2 冊</td><td>國台圖 <code>733.9611 4404</code>｜v.1、v.2｜六樓臺灣資料圖書區 II（限館內）</td><td>1. 頁 549–551（鎮門宮建廟年、壁畫作者、所祀媽祖來源、延平郡王祠碑與「台灣之門」石）。<br>2. 鄭成功文物室設立年。<br>3. 愛新泰重修媽祖廟年份與出處。<br>4. 上下冊目錄全拍，再依目錄拍神像播遷、正統論爭各章。</td><td>天后宮一方最完整的志書：鎮門宮、文物室年份三說、愛新泰重修年，都要對原書。</td></tr>
+<tr><td>8</td><td><a href="#c-B130">《臺南府城市場誌》</a><br><span class="small">陳桂蘭｜臺南市政府文化局（大臺南文化叢書 5）</span></td><td>民 106（2017）初版，281 頁</td><td>國台圖 <code>733.9614 7544-2 106</code>｜六樓本土教育資源專區（限館內）</td><td>土城市場那一篇全拍：1984 啟用、57 攤、舊大樓樓層、樓上戲院名稱。</td><td>土城公有市場到底兩層還是三層、樓上戲院叫什麼，兩說不合。</td></tr>
+<tr><td>9</td><td><a href="#c-B012">《安南區志》</a><br><span class="small">林德政總纂修｜臺南市安南區公所</span></td><td>民 88（1999），888 頁</td><td>國台圖 <code>733.9611 3474 88</code>｜六樓臺灣資料圖書區 II（限館內）；11/30 目錄顯示到期日 2026-12-31，可能被借出或調用中，去之前再查一次</td><td>頁 44–46、115–120、324–326（媽祖宮庄林出牌位、林在我戶籍、媽祖宮公學校數字）；里別沿革、地名、聚落三章的目錄頁。</td><td>安南區唯一的官修區志：媽祖宮庄、各里沿革與地名，站上很多詞條只能轉引。</td></tr>
+<tr><td>10</td><td><a href="#c-B029">《臺南縣民俗活動「西港仔香」各庄廟有關文物調查報告書》</a><br><span class="small">黃文博計畫主持｜臺南縣政府</span></td><td>民 97（2008）</td><td>國台圖 <code>538.83365 4404-2 97</code>｜六樓臺灣資料圖書區 II（限館內）</td><td>第二章〈西港仔香的歷史與發展〉全章，尤其 96 村鄉加入時間表（九塊厝 1964 年加入一說）；附錄「各庄廟一覽表」。各庄廟文物清單只拍不上站。</td><td>西港香各庄什麼時候加入的官方調查，西港香詞條的加入年表要用。</td></tr>
+<tr><td>11</td><td><a href="#c-B020">《台灣第一香：西港玉勅慶安宮庚辰香科大醮典》</a><br><span class="small">黃文博、黃明雅｜西港玉勅慶安宮</span></td><td>民 90（2001），276 頁</td><td>政治大學圖書館 <code>272 461-2</code>（國圖、國台圖、臺大都沒有；政大校外人士入館規定請現場確認）</td><td>頁 21、29、113–114、177、271–274 與轎號表（請水、請媽祖時期、落廟、董監事名單、歷科道長、外渡頭厚德宮與什份塭清安宮分轎連號）。</td><td>西港一方的正式香科紀錄：請媽祖從哪一年改到天后宮或聖母廟，站上兩說並陳，只有市府網站 17 頁節錄。</td></tr>
+</table></div></div>
+<h2 id="ntu">臺大圖書館一趟（7 本）</h2>
+<p class="small">臺大這一趟以《沿革誌》為主，順便拿 2 樓、4 樓開架就有的幾本。自動化書庫與 5 樓特藏只在週一至週五白天受理，想拿那幾本請挑平日去。</p>
+<div class="card" id="c-B001" data-ids="B001"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B001</span>《臺南土城正統鹿耳門聖母廟沿革誌》（各版） <span class="pri p3">★★★</span></div>
+<div class="ed">鹿耳門史蹟研究會編撰；正統鹿耳門聖母廟管理委員會印行｜民 89（2000）初版；民 90（2001）初版、二版、二版三刷；另 1959《鹿耳門聖母廟沿革誌》14 頁、1985／2005《正統鹿耳門聖母廟沿革》薄冊</div>
+<div class="loc">臺大 索書號 <span class="call">272.71 0017-2 2001</span><br><span class="small">2001 二版，78 頁｜總圖 2 樓人文社會學科中日韓文圖書（開架，自己取）</span></div>
+<div class="loc">臺大 索書號 <span class="call">272.71 0017-2</span><br><span class="small">2001 初版，80 頁｜總圖 4 樓東亞資料區（開架）</span></div>
+<div class="loc">臺大 索書號 <span class="call">208 4038 v.13385</span><br><span class="small">2001 二版三刷，80 頁（《臺灣善書》第一輯）｜自動化書庫特殊館藏，綜合教學館 1 樓臨櫃申請，週一至週五 9:00–16:40</span></div>
+<div class="loc">臺大 索書號 <span class="call">272.71 0017</span><br><span class="small">1959《鹿耳門聖母廟沿革誌》，14 頁｜總圖 5 樓楊雲萍文庫，閉架，要填特藏調閱單</span></div>
+<div class="loc">臺大 索書號 <span class="call">272.71 1020</span><br><span class="small">1985《正統鹿耳門聖母廟沿革》初版｜自動化書庫，臨櫃申請</span></div>
+<div class="loc">臺大 索書號 <span class="call">272.71 1020 2005</span><br><span class="small">2005《正統鹿耳門聖母廟沿革》再版，26 頁｜總圖 2 樓（11/30 目錄顯示「不可借閱」，可能借出或整理中）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.71 8474</span><br><span class="small">民 89（2000）初版，80 頁｜總館典藏書庫（閉架，調閱）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.71 8474:4</span><br><span class="small">1985《正統鹿耳門聖母廟沿革》，32 頁｜典藏書庫；已數位化，國圖館內可下載，不用翻拍</span></div>
+<div class="tags"><span class="tag dl">1985 薄冊（國圖 272.71 8474:4）國圖館內可下載，不用翻拍</span></div>
+<div class="small">其他館：國立故宮博物院 673.29/127.6 8474（2001 二版）、國立自然科學博物館 673.29/127.1 0175（2001 二版）、清華大學 272.71 8464（1985 薄冊）。國台圖目錄查不到。</div>
+<div class="shoot"><b>要拍：</b>前 17 頁已有（試閱檔：封面、陳安序、目錄、〈建置誌要〉、第一章頁 15–17），<b>從書頁 18 起拍到書末</b>，連版權頁與封底。<br>1. 先把 2 樓「二版」和 4 樓「初版」都拿來，各拍<b>版權頁、序文頁、目錄頁</b>，看哪一本的序署名是陳安（和試閱檔同一版）。<br>2. 同版那本：頁 18 起全拍，先拍第九至十二章（頁 53 起到書末：寄佛寄普、1913 王船、1958 大鬧王府、新廟與歷任主委），再拍第二、六、七、八章（頁 22–26、37–52），最後第一、三、四、五章其餘頁（頁 18–21、27–36）。<br>3. 另一版：只拍版權頁、序、目錄與頁 53–68，對照兩版差異。<br>4. 有空再調 1959 年 14 頁那本（5 樓楊雲萍文庫，全拍）與自動化書庫的二版三刷（只拍版權頁）。</div>
+<div class="shoot"><b>為什麼：</b>站上十幾條詞條（1913 王船、1958 大鬧王府、請媽祖起始年、郭光藩、箕水豹）的說法最後都指到這本，現在全靠別人轉引；拍到版權頁才能確定站上該寫 2000、2001 還是 2006 年版。</div>
+</div></div></div>
+<div class="card" id="c-B004" data-ids="B004"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B004</span>《鹿耳門寄普：附三郊開鑿溪筏港》 <span class="pri p3">★★★</span></div>
+<div class="ed">郭清林編｜鹿耳門史蹟研究促進委員會｜民 67（1978）初版 60 頁；民 68（1979）再版；民 68（1979）第三版 92 頁</div>
+<div class="loc">臺大 索書號 <span class="call">271.932 0017 1979</span><br><span class="small">1979 第三版，92 頁｜總圖 4 樓東亞資料區（開架）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127 8437</span><br><span class="small">1978 初版｜中文正本倉儲區（要先填倉儲調閱單，當天不一定拿得到）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127 8437 68</span><br><span class="small">1979 再版｜中文正本倉儲區</span></div>
+<div class="small">其他館：成功大學 677.6 0175、中原大學 272.71 5123。國台圖目錄查不到。</div>
+<div class="shoot"><b>要拍：</b>1. 頁 15（1831 寄佛與香燭費帳冊）。<br>2. 頁 58（王船巡海原文）。<br>3. 寄普與三郊開鑿溪筏港各節全拍。<br>4. 版權頁（版次與頁數，和站上引的頁碼對得上嗎）。</div>
+<div class="shoot"><b>為什麼：</b>「寄佛、寄普」與王船巡海的最早廟方記載，站上王船巡海、郭清林詞條只有轉述。</div>
+</div></div></div>
+<div class="card" id="c-B006" data-ids="B006"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B006</span>《臺江迎神祭紀念專輯：乙酉年媽祖宮開基鹿耳門媽出巡》 <span class="pri p2">★★</span></div>
+<div class="ed">林玉山撰稿｜鹿耳門天后宮｜民 94（2005），295 頁</div>
+<div class="loc">臺大 索書號 <span class="call">272.71 4412</span><br><span class="small">總圖 4 樓東亞資料區（開架）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.71 8736</span><br><span class="small">中文正本倉儲區</span></div>
+<div class="shoot"><b>要拍：</b>頁 26–31：迎神祭路線與年份（2004 或 2005）；版權頁。</div>
+<div class="shoot"><b>為什麼：</b>天后宮迎神祭第一次出巡到底是哪一年、走哪條路，站上兩說。</div>
+</div></div></div>
+<div class="card" id="c-B014" data-ids="B014"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B014</span>《鹿耳門地理演變考》（附續考） <span class="pri p2">★★</span></div>
+<div class="ed">盧嘉興｜中國學術著作獎助委員會（叢書 11）｜民 54（1965），324 頁；另 1966 英文提要單行本</div>
+<div class="loc">臺大 索書號 <span class="call">669.2 2147</span><br><span class="small">總圖 2 樓人文社會學科（開架）；4 樓東亞資料區另有一本</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">733.965 2147-2</span><br><span class="small">六樓（限館內）；地下二樓密集書庫兩本可外借</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">669.8 8545</span><br><span class="small">中文正本倉儲區</span></div>
+<div class="shoot"><b>要拍：</b>1. 1871 年七月二十八日大水沖毀古廟那一段。<br>2. 鹿耳門地理分期的原文與附圖。<br>3. 版權頁、目錄。</div>
+<div class="shoot"><b>為什麼：</b>鹿耳門古港位置的經典考證，正統之爭兩方都引；站上古廟毀於 1871 大水一說要對原文。</div>
+</div></div></div>
+<div class="card" id="c-B025" data-ids="B025"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B025</span>《珍藏西港》（宏觀歷史卷、宗教民俗卷、常民文化卷） <span class="pri p2">★★</span></div>
+<div class="ed">顏尚文計畫主持；王俊昌、陳亮州、馬有成｜臺南縣西港鄉公所｜民 94（2005），3 冊</div>
+<div class="loc">臺大 索書號 <span class="call">733.9/129.4 0190</span><br><span class="small">總圖 2 樓人文社會學科（開架）；4 樓東亞資料區另有一套</span></div>
+<div class="small">其他館：國圖、國台圖查不到。</div>
+<div class="shoot"><b>要拍：</b>宗教民俗卷頁 40（南海埔境主公爐主擲筊日與城隍神誕）；大塭寮 1933、1979–1983 重建碑記與主事者；三卷版權頁。</div>
+<div class="shoot"><b>為什麼：</b>西港區公所出的地方志型專書，區公所網站只有節錄。</div>
+</div></div></div>
+<div class="card" id="c-B035" data-ids="B035"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B035</span>劉枝萬《臺灣民間信仰論集》（收〈臺南縣西港鄉瘟醮祭典〉〈臺灣之瘟神廟〉） <span class="pri p3">★★★</span></div>
+<div class="ed">劉枝萬｜聯經出版（臺灣研究叢刊）｜民 72（1983）初版，402 頁；民 74 二印、民 79、民 84 再印</div>
+<div class="loc">臺大 索書號 <span class="call">538.833 7244-1</span><br><span class="small">總圖 2 樓人文社會學科（開架）；4 樓東亞資料區另有一本</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">272.07 7244</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）；地下二樓兩本可外借</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.07 8774</span><br><span class="small">中文正本倉儲區</span></div>
+<div class="small">其他館：原刊《中央研究院民族學研究所集刊》47 期（1979），國圖期刊 535 8566。</div>
+<div class="shoot"><b>要拍：</b>1. 〈西港鄉瘟醮祭典〉頁 285–400，先拍 294–348、372–377。<br>2. 找「慶安宮 1826 年（道光六年）起接辦」的原句與前後各一頁。<br>3. 〈臺灣之瘟神廟〉頁 269–276（南鯤鯓與「總廟」原句）。<br>4. 版權頁（記下是哪一刷）。</div>
+<div class="shoot"><b>為什麼：</b>西港香 1826 年接辦說、1964 甲辰科調查、轎序之爭，站上寫成劉枝萬的考證，卻只見轉述。</div>
+</div></div></div>
+<div class="card" id="c-B174" data-ids="B174"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B174</span>《臺南州祠廟名鑑》 <span class="pri p2">★★</span></div>
+<div class="ed">相良吉哉編｜臺灣日日新報社臺南支局｜昭和 8 年（1933）原刊；2002 大通書局復刻二刷，419 頁</div>
+<div class="loc">臺大 索書號 <span class="call">272.097 4043 2002</span><br><span class="small">2002 復刻｜總圖 2 樓人文社會學科（開架）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">R 272 8464:2</span><br><span class="small">2002 復刻｜總館 5 樓參考暨政府資訊室（開架）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">線 272.097 7464</span><br><span class="small">1933 原刊｜日文書庫</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">272 4344</span><br><span class="small">2002 復刻（聯合目錄的著錄，國台圖目錄沒查到，館藏地請現場查）</span></div>
+<div class="small">其他館：國圖「臺灣記憶」網站有 1933 原刊的 47 張影像（不是全書），找到要的頁就不用拍。</div>
+<div class="shoot"><b>要拍：</b>新豐郡安順庄、北門郡七股庄兩節全拍（土城仔保安宮、青草崙、四草、媽祖宮、海尾寮、學甲寮、蚵寮角）；頁 109、115、119 各條；版權頁。</div>
+<div class="shoot"><b>為什麼：</b>日治時期官方的廟宇名冊：土城仔保安宮迎回媽祖是 1918 還是 1921，看這本怎麼寫。</div>
+</div></div></div>
+<h2 id="ntl">國台圖一趟（15 本）</h2>
+<p class="small">國台圖這一趟都在五樓（期刊合訂本）與六樓（臺灣資料），限館內閱覽，拍照最方便。《臺灣風物》v.11 與 v.12–13 一起調。</p>
+<div class="card" id="c-B253" data-ids="B253"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B253</span>《臺灣風物》第 11 卷第 7 期（鹿耳門專號） <span class="pri p3">★★★</span></div>
+<div class="ed">林文漲等〈鹿耳門天后宮遺蹟辯〉；聖母廟董事會〈鹿耳門天上聖母神像暨聖母廟遺跡辯正〉｜臺灣風物雜誌社｜1961-07-31</div>
+<div class="loc">國台圖 索書號 <span class="call">733.7 4372</span><br><span class="small">v.11｜五樓中日文臺灣期刊合訂本區（限館內，在架）</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.7 4037-5</span><br><span class="small">5 樓臺灣研究資料區、自動化書庫；臺大另有《臺灣風物》電子版（館內電腦能否使用請現場問）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.05 8445</span><br><span class="small">期刊，卷期請現場查</span></div>
+<div class="shoot"><b>要拍：</b>兩篇全文，加同期其他鹿耳門文章與該期目錄。</div>
+<div class="shoot"><b>為什麼：</b>正統之爭兩方的原文，站上兩說並陳卻沒看過原文。</div>
+</div></div></div>
+<div class="card" id="c-B254" data-ids="B254"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B254</span>〈鹿耳門天后宮真偽論戰之解決〉、〈關於鹿耳門古港位置之我見〉 <span class="pri p3">★★★</span></div>
+<div class="ed">1961–1962 間刊出，可能刊於《臺灣風物》｜1961–1962</div>
+<div class="loc">國台圖 索書號 <span class="call">733.7 4372</span><br><span class="small">v.12–13 合訂本｜五樓，和 v.11 一起調</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.05 8445</span><br><span class="small">期刊，卷期請現場查</span></div>
+<div class="small">其他館：刊處未定。國圖、國台圖、臺大都有《臺灣風物分類索引》（國圖 R 733.05 8445(021)、臺大 Ref 733.8021 4037），可先查篇名在哪一期。</div>
+<div class="shoot"><b>要拍：</b>翻 v.11 後半到 v.13 各期目錄，找到就拍全文與該期目錄；找不到就拍分類索引「鹿耳門」那一頁。</div>
+<div class="shoot"><b>為什麼：</b>正統之爭第二回合的兩篇，站上只知篇名。</div>
+</div></div></div>
+<div class="card" id="c-B256" data-ids="B256"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B256</span>高志彬〈鹿耳門媽祖廟正統論爭平議〉 <span class="pri p2">★★</span></div>
+<div class="ed">《台灣源流》第 7 期｜臺灣省各姓淵源研究學會｜1997</div>
+<div class="loc">國台圖 索書號 <span class="call">733.705 43331</span><br><span class="small">v.5–8 合訂本｜五樓中日文臺灣期刊合訂本區（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.05 8442</span><br><span class="small">期刊，卷期請現場查</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">673.28 4033-1</span><br><span class="small">期刊；另可試臺大館內的期刊資料庫</span></div>
+<div class="shoot"><b>要拍：</b>頁 70–78 全文與該期目錄。</div>
+<div class="shoot"><b>為什麼：</b>第三方學者對正統之爭的評論，正統之爭詞條要引。</div>
+</div></div></div>
+<div class="card" id="c-B119" data-ids="B119"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B119</span>周政賢〈刈香前鋒蜈蚣陣：台南五大香蜈蚣陣的觀察比較〉 <span class="pri p2">★★</span></div>
+<div class="ed">《南瀛文獻》改版第 5 輯｜臺南縣政府｜2006</div>
+<div class="loc">國台圖 索書號 <span class="call">733.965 4420-3</span><br><span class="small">v.5｜五樓中日文臺灣期刊合訂本區（限館內）</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">673.29/129.7 4030-1</span><br><span class="small">改版各輯</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">688.3265 8526</span><br><span class="small">期刊，卷期請現場查</span></div>
+<div class="shoot"><b>要拍：</b>頁 252–264 全文。</div>
+<div class="shoot"><b>為什麼：</b>五大香蜈蚣陣的比較，土城香陣頭一節要用。</div>
+</div></div></div>
+<div class="card" id="c-B130" data-ids="B130"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B130</span>《臺南府城市場誌》 <span class="pri p3">★★★</span></div>
+<div class="ed">陳桂蘭｜臺南市政府文化局（大臺南文化叢書 5）｜民 106（2017）初版，281 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9614 7544-2 106</span><br><span class="small">六樓本土教育資源專區（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.4 8748</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 4044-1 v.5 [no.6]</span><br><span class="small">自動化書庫，臨櫃申請</span></div>
+<div class="shoot"><b>要拍：</b>土城市場那一篇全拍：1984 啟用、57 攤、舊大樓樓層、樓上戲院名稱。</div>
+<div class="shoot"><b>為什麼：</b>土城公有市場到底兩層還是三層、樓上戲院叫什麼，兩說不合。</div>
+</div></div></div>
+<div class="card" id="c-B012" data-ids="B012"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B012</span>《安南區志》 <span class="pri p3">★★★</span></div>
+<div class="ed">林德政總纂修｜臺南市安南區公所｜民 88（1999），888 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9611 3474 88</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）；11/30 目錄顯示到期日 2026-12-31，可能被借出或調用中，去之前再查一次</span></div>
+<div class="small">其他館：國圖、臺大目錄查不到。成功大學 673.29/127.1 4421、屏東大學 678.618 4421 有。</div>
+<div class="shoot"><b>要拍：</b>頁 44–46、115–120、324–326（媽祖宮庄林出牌位、林在我戶籍、媽祖宮公學校數字）；里別沿革、地名、聚落三章的目錄頁。</div>
+<div class="shoot"><b>為什麼：</b>安南區唯一的官修區志：媽祖宮庄、各里沿革與地名，站上很多詞條只能轉引。</div>
+</div></div></div>
+<div class="card" id="c-B010" data-ids="B010"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B010</span>《鹿耳門志》（上下冊） <span class="pri p3">★★★</span></div>
+<div class="ed">黃文博、吳建昇、陳桂蘭｜鹿耳門天后宮文教公益基金會｜民 100（2011），2 冊</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9611 4404</span><br><span class="small">v.1、v.2｜六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.1 8363</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.9/113.1 4404</span><br><span class="small">總圖 2 樓人文社會學科（開架）</span></div>
+<div class="shoot"><b>要拍：</b>1. 頁 549–551（鎮門宮建廟年、壁畫作者、所祀媽祖來源、延平郡王祠碑與「台灣之門」石）。<br>2. 鄭成功文物室設立年。<br>3. 愛新泰重修媽祖廟年份與出處。<br>4. 上下冊目錄全拍，再依目錄拍神像播遷、正統論爭各章。</div>
+<div class="shoot"><b>為什麼：</b>天后宮一方最完整的志書：鎮門宮、文物室年份三說、愛新泰重修年，都要對原書。</div>
+</div></div></div>
+<div class="card" id="c-B029" data-ids="B029"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B029</span>《臺南縣民俗活動「西港仔香」各庄廟有關文物調查報告書》 <span class="pri p3">★★★</span></div>
+<div class="ed">黃文博計畫主持｜臺南縣政府｜民 97（2008）</div>
+<div class="loc">國台圖 索書號 <span class="call">538.83365 4404-2 97</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">538.833/129 8363-2</span><br><span class="small">研究報告區（11/30 目錄顯示不可調閱，去之前再查）</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">538.833/129 4404-1</span><br><span class="small">自動化書庫，臨櫃申請</span></div>
+<div class="shoot"><b>要拍：</b>第二章〈西港仔香的歷史與發展〉全章，尤其 96 村鄉加入時間表（九塊厝 1964 年加入一說）；附錄「各庄廟一覽表」。各庄廟文物清單只拍不上站。</div>
+<div class="shoot"><b>為什麼：</b>西港香各庄什麼時候加入的官方調查，西港香詞條的加入年表要用。</div>
+</div></div></div>
+<div class="card" id="c-B030" data-ids="B030"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B030</span>《西港刈香》 <span class="pri p3">★★★</span></div>
+<div class="ed">黃文博｜臺南市政府文化局（大臺南文化資產叢書第 1 輯）｜民 103（2014）初版，219 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9614 4404-7 103</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.4 8363-5</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 4044-1 v.1 [no.5]</span><br><span class="small">自動化書庫，臨櫃申請</span></div>
+<div class="small">其他館：不要拿錯：同名的文資局「國定民俗系列」《西港刈香》是黃名宏、洪瑩發著，79 頁（國台圖 733.9614 4423 104）。</div>
+<div class="shoot"><b>要拍：</b>頁 34、40、41–42、47–57、98、133：龍安宮與溪南寮合轎、溪南寮 1901 加入、後營慈鳳宮 1993 自購神轎、1964 甲辰科吉和堂八家將、九塊厝 1994 加入、1994 新增 12 庄、砂凹仔鼓花陣中斷與恢復、城隍境主公廟。</div>
+<div class="shoot"><b>為什麼：</b>西港香各庄加入年與轎號，站上多條庄廟詞條等這幾頁。</div>
+</div></div></div>
+<div class="card" id="c-B005" data-ids="B005"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B005</span>《北汕尾年節之旅》 <span class="pri p3">★★★</span></div>
+<div class="ed">凃順從（涂順從）｜臺江出版；鹿耳門天后宮文教公益基金會（鹿耳門文化叢書 2）｜民 84（1995）初版，223 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9614 3822 84</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）；三樓中文圖書區另有兩本可外借</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.4 8259</span><br><span class="small">中文正本倉儲區</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 0017 v.2</span><br><span class="small">自動化書庫，臨櫃申請</span></div>
+<div class="shoot"><b>要拍：</b>1. 頁 26–29（1871 大水救神者是林章還是林贊）。<br>2. 頁 36–37（媽祖宮仔各姓原鄉）。<br>3. 版權頁。</div>
+<div class="shoot"><b>為什麼：</b>天后宮一方的地方記述：1871 大水救神的人名兩種寫法，媽祖宮仔各姓從哪裡來。</div>
+</div></div></div>
+<div class="card" id="c-B144" data-ids="B144"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B144</span>《臺南媽祖信仰研究》 <span class="pri p2">★★</span></div>
+<div class="ed">張耘書｜臺南市政府文化局（大臺南文化叢書 2）｜民 102（2013）初版</div>
+<div class="loc">國台圖 索書號 <span class="call">272.71 1155 102</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.097 8754</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 4044-2 v.2 [no.7]</span><br><span class="small">總圖 2 樓密集書庫（開架）</span></div>
+<div class="shoot"><b>要拍：</b>頁 92–94、109、143（三郊鎮港海安宮 1947–1975 重建、1949 管理委員會）；鹿耳門兩座媽祖廟那一節全拍。</div>
+<div class="shoot"><b>為什麼：</b>海安宮寄佛與鹿耳門兩廟的學界整理。</div>
+</div></div></div>
+<div class="card" id="c-B013" data-ids="B013"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B013</span>《回首鹿耳門：紀念鄭成功復臺 333 週年》 <span class="pri p2">★★</span></div>
+<div class="ed">林文漲｜澤偉出版；鹿耳門天后宮文教公益基金會｜民 82（1993）一版；民 83（1994）二版；民 85（1996）三版</div>
+<div class="loc">國台圖 索書號 <span class="call">733.961 4403 83</span><br><span class="small">二版｜六樓（限館內）；三樓兩本可外借</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.2 8766 85</span><br><span class="small">三版｜典藏書庫；已數位化，國圖館內可下載</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.2 8766 83</span><br><span class="small">二版｜中文正本倉儲區</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.2 4403</span><br><span class="small">二版｜自動化書庫，或 5 樓楊雲萍文庫</span></div>
+<div class="tags"><span class="tag dl">三版國圖館內可下載（頁碼可能和已拍的二版不同）</span><span class="tag new">已拍，只缺補拍</span></div>
+<div class="shoot"><b>要拍：</b>已拍（國台圖二版），只缺補拍：頁 52、53、56（被手遮住）、109 首行、112–113、131、158–159（古圖小字近拍）。</div>
+<div class="shoot"><b>為什麼：</b>補齊已拍本看不清的頁；古圖小字是鹿耳門位置的佐證。</div>
+</div></div></div>
+<div class="card" id="c-B015" data-ids="B015"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B015</span>《鹿耳門聖母廟土城仔香》 <span class="pri p3">★★★</span></div>
+<div class="ed">周宗楊、吳明勳｜臺南市政府文化局（大臺南文化資產叢書 3）｜民 105（2016）初版，189 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.9614 7734A 105</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.4 8626</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 4044-1 v.3 [no.2]</span><br><span class="small">總圖 2 樓密集書庫（開架）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="shoot"><b>要拍：</b>已拍，只缺補拍：版權頁；頁 34–39（聖寅宮名稱）；未拍的 60、62–64、66–68、78–79、84–87、89–91、96–98、102–103、107–110、113–114、131–134、136–137、141–145、152–155、160–163、165–167、170、175、181。</div>
+<div class="shoot"><b>為什麼：</b>土城仔香最完整的專書，補齊後土城香各科詞條可以全部改成直接引用。</div>
+</div></div></div>
+<div class="card" id="c-B019" data-ids="B019"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B019</span>《鹿耳門天后宮送迎神儀典》 <span class="pri p2">★★</span></div>
+<div class="ed">黃文博｜臺南市政府文化局（大臺南文化資產叢書 3）｜民 105（2016）初版，173 頁</div>
+<div class="loc">國台圖 索書號 <span class="call">733.4618 4404 105</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">733.9/127.4 8363-12</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/127.4 4044-1 v.3 [no.3]</span><br><span class="small">總圖 2 樓密集書庫（開架）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="shoot"><b>要拍：</b>已拍，只缺補拍：版權頁頁 174（最優先）；頁 115（表 4-2 缺字、林中信姓名）、77、110；未拍的 6–7、51、53–56、71、79–81、102、104、114、117、121–123、128–133、136、142、154–155、159–161、164–165、172。</div>
+<div class="shoot"><b>為什麼：</b>天后宮送迎神儀式的專書，補齊後天后宮與迎神祭詞條可直接引頁碼。</div>
+</div></div></div>
+<div class="card" id="c-B032" data-ids="B032"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B032</span>《西港仔刈香：一個傳統王醮的數位紀錄》 <span class="pri p2">★★</span></div>
+<div class="ed">謝國興等｜中央研究院臺灣史研究所｜2017 初版</div>
+<div class="loc">國台圖 索書號 <span class="call">272.93 0467 106</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）；二樓中文圖書區一本可外借</span></div>
+<div class="loc pend">國圖 索書號 <span class="call">272.93 8254</span><br><span class="small">總館典藏書庫</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">272.93 0467</span><br><span class="small">總圖 2 樓人文社會學科（開架）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="shoot"><b>要拍：</b>已拍（國台圖），只缺補拍：頁 50–51、56–59、62–63、172–173、180–181、240–241、456–457。</div>
+<div class="shoot"><b>為什麼：</b>補齊已拍本缺頁；這本轉引了沿革誌「到土城仔請火」一段。</div>
+</div></div></div>
+<h2 id="ncl">國圖一趟（10 本）</h2>
+<p class="small">國圖這一趟先用館內電腦下載四本數位化的書（不用翻拍），再調閱典藏書庫的書；倉儲區的《廟宇寶鑑》要前一天先申請。</p>
+<div class="card" id="c-B002" data-ids="B002"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B002</span>《臺南土城正統鹿耳門聖母廟廟誌》 <span class="pri p3">★★★</span></div>
+<div class="ed">劉采妮主編｜正統鹿耳門聖母廟｜民 102（2013）初版，159 頁</div>
+<div class="loc">國圖 索書號 <span class="call">272.71 8797</span><br><span class="small">總館典藏書庫（閉架，調閱）</span></div>
+<div class="small">其他館：中央研究院人文社會科學聯合圖書館 272.71 7224。國台圖、臺大目錄查不到。</div>
+<div class="shoot"><b>要拍：</b>1. 頁 42、44、50（1831 寄佛、1874 毀廟、1918 迎回）。<br>2. 頁 63（五王殿神祇）。<br>3. 祀神與古物一章（三尊古佛像、1918 迎回清單）。<br>4. 歷屆董事會、管理委員會名錄全頁。<br>5. 目錄、沿革、王船來歷、歷科香醮表、組織（主會、角頭）、版權頁。</div>
+<div class="shoot"><b>為什麼：</b>廟方正式廟誌：第 1–7 屆主委名單與任期、五王殿供哪幾位神、1918 年迎回哪些佛像，站上都卡在這本。</div>
+</div></div></div>
+<div class="card" id="c-B011" data-ids="B011"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B011</span>《鹿耳門志》第一輯 <span class="pri p2">★★</span></div>
+<div class="ed">鹿耳門志編輯委員會（正統鹿耳門聖母廟董事會）｜民 51（1962）原版 70 頁；民 75（1986）初版；民 78（1989）五版</div>
+<div class="loc">國圖 索書號 <span class="call">733.9/127.1 8445 78</span><br><span class="small">1989 五版｜典藏書庫；已數位化，國圖館內可下載，不用翻拍</span></div>
+<div class="loc">國圖 索書號 <span class="call">733.9/127.1 8445</span><br><span class="small">1962 原版｜中文正本倉儲區</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">797.32 0174</span><br><span class="small">1962 原版｜地下二樓密集書庫（閉架，限館內）</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/119.6 0017</span><br><span class="small">民 51 起各輯｜自動化書庫，或總圖 5 樓（閉架調閱）</span></div>
+<div class="tags"><span class="tag dl">1989 五版國圖館內可下載，不用翻拍</span></div>
+<div class="shoot"><b>要拍：</b>在國圖館內電腦下載 1989 五版全書；若時間夠，再調 1962 原版拍版權頁與目錄，看兩版內容是否相同。</div>
+<div class="shoot"><b>為什麼：</b>聖母廟一方 1962 年最早的志書，正統之爭兩方各自引用；全文到手可以直接對照。</div>
+</div></div></div>
+<div class="card" id="c-B036" data-ids="B036"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B036</span>《南瀛刈香誌》 <span class="pri p2">★★</span></div>
+<div class="ed">黃文博｜臺南縣立文化中心（南瀛常民生活叢書 1）｜民 83（1994），383 頁</div>
+<div class="loc">國圖：已數位化，國圖館內可下載，不用翻拍</div>
+<div class="loc pend">國台圖 索書號 <span class="call">733.9654 4302 v.1</span><br><span class="small">六樓（限館內）；三樓兩本可外借</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">733.9/129.1 4039 v.1</span><br><span class="small">總圖 2 樓密集書庫（開架）</span></div>
+<div class="tags"><span class="tag dl">國圖館內可下載全書，不用翻拍</span></div>
+<div class="shoot"><b>要拍：</b>在國圖館內下載全書，就不必再補拍原先缺的頁 14–15、18–19、28–29、46–47、64–65、70–73、84–85、88–89、104–105、128–129、156–157、292–293、354–355、374–375 與版權頁。</div>
+<div class="shoot"><b>為什麼：</b>五大香的總論專書；頁 337–338 也轉引了沿革誌的 1958 大鬧王府。</div>
+</div></div></div>
+<div class="card" id="c-B277" data-ids="B277"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B277</span>丁煌〈臺南世業道士陳、曾二家初探〉 <span class="pri p2">★★</span></div>
+<div class="ed">《道教學探索》第 3 號｜成功大學歷史系道教研究室｜民 79（1990），359 頁</div>
+<div class="loc">國圖 索書號 <span class="call">230 853:2 79</span><br><span class="small">典藏書庫；已數位化，國圖館內可下載，不用翻拍</span></div>
+<div class="loc pend">臺大 索書號 <span class="call">230 6005</span><br><span class="small">期刊（聯合目錄著錄）</span></div>
+<div class="tags"><span class="tag dl">國圖館內可下載，不用翻拍</span></div>
+<div class="small">其他館：國台圖查不到。</div>
+<div class="shoot"><b>要拍：</b>在國圖館內下載第 3 號，取頁 283–357。</div>
+<div class="shoot"><b>為什麼：</b>五大香王醮的道士從哪一家來，土城香道長一節要用。</div>
+</div></div></div>
+<div class="card" id="c-B007" data-ids="B007"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B007</span>《臺江迎神祭：開基鹿耳門媽出巡（2012 壬辰年）》 <span class="pri p2">★★</span></div>
+<div class="ed">黃文博主編｜鹿耳門天后宮文教公益基金會｜民 101（2012），399 頁</div>
+<div class="loc">國圖 索書號 <span class="call">272.71 8363:2</span><br><span class="small">總館典藏書庫（閉架，調閱）</span></div>
+<div class="small">其他館：同一系列《台江迎神祭 III（2021 辛丑）》國圖 272.71 8363:2.3，可一起調。國台圖、臺大查不到。</div>
+<div class="shoot"><b>要拍：</b>參與宮廟名單、出巡路線圖、先鋒官與護駕宮廟、轎號表、版權頁；同時調 2021 那本，拍名單與路線圖對照。</div>
+<div class="shoot"><b>為什麼：</b>迎神祭參與宮廟與轎號，天后宮詞條的迎神祭一節要用。</div>
+</div></div></div>
+<div class="card" id="c-B024" data-ids="B024"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B024</span>《（玉敕）慶安宮轄內外廟宇寶鑑》 <span class="pri p2">★★</span></div>
+<div class="ed">劉傳心、李文同｜正平出版社｜民 69（1980），224 頁</div>
+<div class="loc">國圖 索書號 <span class="call">733.9/129.61 8752</span><br><span class="small">中文正本倉儲區（要先填倉儲調閱單）</span></div>
+<div class="small">其他館：國台圖、臺大查不到。</div>
+<div class="shoot"><b>要拍：</b>頁 22–26（蜈蚣陣沿革）、頁 92（八份姑媽宮）、西港各庄廟沿革；1949 刀兵醮〈令旨〉原件與〈十月恭請寶艂由來〉。</div>
+<div class="shoot"><b>為什麼：</b>西港香各庄廟沿革的老資料，蜈蚣陣與姑媽宮詞條要用。</div>
+</div></div></div>
+<div class="card" id="c-B037" data-ids="B037"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B037</span>李豐楙〈行瘟與代巡：台江內海舊區迎王的地方傳統〉 <span class="pri p2">★★</span></div>
+<div class="ed">2008 第 2 屆南瀛研究國際學術研討會論文稿｜臺南縣政府｜2008，24 頁</div>
+<div class="loc">國圖 索書號 <span class="call">733.9/127.07 8525 v.2</span><br><span class="small">總館典藏書庫</span></div>
+<div class="small">其他館：國台圖、臺大查不到。</div>
+<div class="shoot"><b>要拍：</b>全文 24 頁（土城仔王醮、西港、安南迎王各節）。</div>
+<div class="shoot"><b>為什麼：</b>學界對台江內海迎王傳統的整理，可補土城香與西港香的比較。</div>
+</div></div></div>
+<div class="card" id="c-B016" data-ids="B016"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B016</span>《正統鹿耳門聖母廟土城香：鹿耳門媽香・五府千歲醮》 <span class="pri p3">★★★</span></div>
+<div class="ed">謝奇峰、吳明勳｜晨星出版（正統鹿耳門聖母廟文化叢書 2）｜2024 初版，207 頁</div>
+<div class="loc">國圖 索書號 <span class="call">272.71 8256</span><br><span class="small">總館 2 樓中文新書區（開架）</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">272.71 1201-2 113</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="small">其他館：臺大目錄查不到。</div>
+<div class="shoot"><b>要拍：</b>已拍，只缺近拍：頁 16 剪報、40 地圖房名小字、46、52、57 註 51、63、71 註 75、124–125、130–131 路線圖（人名「郭□鎮、郭闖、阮氏□、鄭□」那幾格放大拍）。</div>
+<div class="shoot"><b>為什麼：</b>土城香路線圖上幾個人名看不清，近拍後才能寫進詞條。</div>
+</div></div></div>
+<div class="card" id="c-B017" data-ids="B017"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B017</span>《正統鹿耳門聖母廟土城香：陣頭文化》 <span class="pri p2">★★</span></div>
+<div class="ed">顏大鎰、吳宗勳、謝奇峰、陸昕慈｜晨星出版（文化叢書 3）｜2024 初版，207 頁</div>
+<div class="loc">國圖 索書號 <span class="call">272.71 8276:2</span><br><span class="small">總館 2 樓中文新書區（開架）</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">272.71 1201-3 113</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="shoot"><b>要拍：</b>已拍，只缺補拍：作者序頁 2–5、頁 22–23。</div>
+<div class="shoot"><b>為什麼：</b>補齊陣頭一書的序與缺頁。</div>
+</div></div></div>
+<div class="card" id="c-B018" data-ids="B018"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B018</span>《正統鹿耳門聖母廟媽祖信仰脈絡研究》 <span class="pri p2">★★</span></div>
+<div class="ed">陸昕慈｜晨星出版（文化叢書 1）｜2024 初版，207 頁</div>
+<div class="loc">國圖 索書號 <span class="call">272.71 8462:3</span><br><span class="small">總館 2 樓中文新書區（開架）</span></div>
+<div class="loc pend">國台圖 索書號 <span class="call">272.71 1201 113</span><br><span class="small">六樓臺灣資料圖書區 I（限館內）</span></div>
+<div class="tags"><span class="tag new">已拍，只缺補拍</span></div>
+<div class="small">其他館：同作者 2021 碩士論文（國圖 733.4 019M:3 110-2，臺灣博碩士論文系統有電子檔）。</div>
+<div class="shoot"><b>要拍：</b>已拍，只缺補拍：頁 78–79，以及先前 4 張沒拍到頁碼的那幾頁（重拍時把頁碼拍進去）。</div>
+<div class="shoot"><b>為什麼：</b>這本轉引了沿革誌頁 60–61，是目前 1913 王船說法的主要來源。</div>
+</div></div></div>
+<h2 id="oth">四館都沒有的（6 本）</h2>
+<p class="small">這幾本三館都沒有：有的在其他大學或南部的圖書館，有的是廟方發送品，要問廟方。</p>
+<div class="card" id="c-B020" data-ids="B020"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B020</span>《台灣第一香：西港玉勅慶安宮庚辰香科大醮典》 <span class="pri p3">★★★</span></div>
+<div class="ed">黃文博、黃明雅｜西港玉勅慶安宮｜民 90（2001），276 頁</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">國圖、國台圖、臺大都沒有。全國聯合目錄只有<b>政治大學圖書館 272 461-2</b>（臺北木柵）；政大校外人士入館規定請現場確認，或向慶安宮詢問。</div>
+<div class="shoot"><b>要拍：</b>頁 21、29、113–114、177、271–274 與轎號表（請水、請媽祖時期、落廟、董監事名單、歷科道長、外渡頭厚德宮與什份塭清安宮分轎連號）。</div>
+<div class="shoot"><b>為什麼：</b>西港一方的正式香科紀錄：請媽祖從哪一年改到天后宮或聖母廟，站上兩說並陳，只有市府網站 17 頁節錄。</div>
+</div></div></div>
+<div class="card" id="c-B003" data-ids="B003"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B003</span>《正統鹿耳門土城聖母廟沿革暨風雲滄桑錄》 <span class="pri p3">★★★</span></div>
+<div class="ed">郭清林編集（另著錄作鹿耳門史蹟研究委員會編）｜弘錩印刷｜民 70（1981）初版，120 頁</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">國圖、國台圖、臺大都沒有。全國聯合目錄只見：國立臺南藝術大學圖書館 677.62 8437、高雄市立圖書館 733.9/61.61 0175（另一筆 677.6161 0175）。北部沒有，要等南下或問廟方。</div>
+<div class="shoot"><b>要拍：</b>1. 頁 32（1918 迎回佛祖）。<br>2. 1831 寄佛與香燭費帳冊。<br>3. 1958 大鬧王府的另一版本。<br>4. 版權頁與自序（郭清林職業、市議員屆次）。</div>
+<div class="shoot"><b>為什麼：</b>郭清林是聖母廟早期史料的主要整理人，站上郭清林詞條與正統之爭都缺這本原文。</div>
+</div></div></div>
+<div class="card" id="c-B021" data-ids="B021"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B021</span>《己丑香科大醮典暨代天巡狩出巡九十六村鄉遶境資料冊》 <span class="pri p3">★★★</span></div>
+<div class="ed">西港玉敕慶安宮｜2009</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">國圖、國台圖、臺大與全國聯合目錄都查不到。全國聯合目錄另有一本《西港勅玉慶安宮香科醮典指南》（吳應民總編輯，2004），沒有館藏地資訊。要問慶安宮或西港區公所。</div>
+<div class="shoot"><b>要拍：</b>頁 54–63：2009 年轎號表（5 號轎是否鎮山宮、玄天宮共轎）。</div>
+<div class="shoot"><b>為什麼：</b>西港香轎號表的一手資料。</div>
+</div></div></div>
+<div class="card" id="c-B022" data-ids="B022"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B022</span>西港慶安宮 2018 戊戌、2021 辛丑、2024 甲辰香科資料冊、特刊或王醮榜文 <span class="pri p3">★★★</span></div>
+<div class="ed">西港玉敕慶安宮｜2018／2021／2024</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">四個目錄都查不到。屬廟方發送品，要問慶安宮。</div>
+<div class="shoot"><b>要拍：</b>完整轎號表；三科主醮道長與道壇、五主會首；里港、楠梓代天府是否分靈；牛犁歌陣、鼓花陣是否出陣。</div>
+<div class="shoot"><b>為什麼：</b>西港香近三科的轎號與分靈，五組研究都提到缺這批資料。</div>
+</div></div></div>
+<div class="card" id="c-B023" data-ids="B023"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B023</span>《西港玉敕慶安宮沿革》 <span class="pri p2">★★</span></div>
+<div class="ed">吳應民｜西港玉敕慶安宮管理委員會｜1994</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">四個目錄都查不到。要問慶安宮。</div>
+<div class="shoot"><b>要拍：</b>頁 2–14：廟方沿革；城隍境主「境主公廟」時期；鯉魚穴、鯉魚旗王令。</div>
+<div class="shoot"><b>為什麼：</b>慶安宮廟方說法的沿革原文。</div>
+</div></div></div>
+<div class="card" id="c-B313" data-ids="B313"><div class="top"><input type="checkbox" aria-label="已找到或已處理"><div>
+<div class="title"><span class="no">B313</span>王靜星《正統鹿耳門聖母廟宗教觀光之探討》 <span class="pri p2">★★</span></div>
+<div class="ed">國立臺南大學碩士論文｜2007</div>
+<div class="loc pend">國圖、國台圖、臺大三館目錄都查不到</div>
+<div class="small">國圖、國台圖、臺大與全國聯合目錄都用作者名查不到。可能要到臺灣博碩士論文系統或臺南大學圖書館查。</div>
+<div class="shoot"><b>要拍：</b>目錄、摘要、版權頁與聖母廟觀光那幾章。</div>
+<div class="shoot"><b>為什麼：</b>聖母廟近年發展的學位論文。</div>
+</div></div></div>
+<h2 id="ntuin">臺大圖書館怎麼進去</h2>
+<p class="small">依臺大圖書館官網 2026-11-30 現行規定整理；官網沒寫到的項目標「請現場確認」。</p>
+<ol class="ph">
+<li><b>證件</b>：年滿 18 歲的校外人士，帶身分證、駕照或健保卡（或其他附照片的有效證件），到總圖書館入口櫃臺換「臨時閱覽證」入館；離館時繳回臨時閱覽證換回原證。臨時閱覽證遺失要付 200 元。</li>
+<li><b>只能看不能借</b>：校外人士只能入館查閱館藏，不能外借，也不能用 B1 自習室。</li>
+<li><b>人數限制</b>：同一時段校外人士入館有人數上限，額滿要排隊，等有人換證離館再遞補。</li>
+<li><b>帶什麼進去</b>：背包與自己的書不能帶進館，要放 B1 置物櫃（投幣式）；可以帶查資料用的電腦、散頁資料、筆記本、筆、白開水與貴重物品，換證櫃臺有提袋可借；手機算個人貴重物品，可隨身。</li>
+<li><b>開放時間（總圖書館）</b>：學期中（到 2026-12-27）週一至週六 8:00–22:30、週日 8:00–17:00；寒假 2026-12-28 起時間縮短（寒假週六 8:00–17:00，其餘請看官網）。國定假日、校定假日閉館：最近的是 <b>12/25（五）</b>、<b>2027-01-01（五）</b>。</li>
+<li><b>考試期間</b>：第一學期期末考 2026-12-14 至 12-24 照常開館。官網只寫考試期間 B1 自習室座位管制（校外人士本來就不能用）；有沒有加嚴校外人士入館人數，官網沒寫，<b>請現場確認</b>，最好避開這兩週。</li>
+<li><b>2 樓、4 樓開架書</b>：2 樓人文社會學科中日韓文圖書、2 樓密集書庫、4 樓東亞資料區都是開架，自己去書架拿，不用申請。</li>
+<li><b>自動化書庫的書</b>（館藏地寫「自動化書庫」）：校外讀者要<b>親自到綜合教學館一樓「自動化書庫服務中心」臨櫃申請</b>（不在總圖裡面），出庫時間週一至週五 9:00–16:40，約 2 分鐘取書，在中心內閱覽；週六日不開。12/16（三）是維修閉館日。</li>
+<li><b>5 樓特藏閉架（如楊雲萍文庫）</b>：週一至週五 9:00–17:00 開放，調閱時間 9:00–16:40，週六日不開；憑臨時閱覽證換特藏閱覽證，填調閱單或線上申請，每人每天最多 15 種 50 冊。不能帶背包、飲料進特藏區。</li>
+<li><b>能不能自己翻拍</b>：一般開架書，官網沒有寫禁止或允許用手機拍，<b>請現場確認</b>（先問櫃臺）。5 樓特藏閉架資料的重製要向特藏組申請，館方可決定重製方式並收費，<b>手機自拍很可能不被允許</b>，請現場確認。</li>
+</ol>
+<details><summary>依據的官網頁面</summary><ol class="small">
+<li>〈閱覽規則〉（國立臺灣大學圖書館閱覽規則，110 年修正）：<a href="https://www.lib.ntu.edu.tw/node/114" target="_blank" rel="noopener">https://www.lib.ntu.edu.tw/node/114</a></li>
+<li>〈開放時間〉：<a href="https://www.lib.ntu.edu.tw/hours" target="_blank" rel="noopener">https://www.lib.ntu.edu.tw/hours</a></li>
+<li>常問問題〈校外人士進入總圖書館，有哪些規定？〉：<a href="https://faq.lib.ntu.edu.tw/node/66" target="_blank" rel="noopener">https://faq.lib.ntu.edu.tw/node/66</a></li>
+<li>〈自動化書庫館藏使用須知〉：<a href="https://www.lib.ntu.edu.tw/node/3367" target="_blank" rel="noopener">https://www.lib.ntu.edu.tw/node/3367</a></li>
+<li>〈閉架書庫調閱服務〉：<a href="https://www.lib.ntu.edu.tw/node/2832" target="_blank" rel="noopener">https://www.lib.ntu.edu.tw/node/2832</a></li>
+<li>常問問題〈請問如何調閱閉架書庫的館藏資料？〉：<a href="https://faq.lib.ntu.edu.tw/node/446" target="_blank" rel="noopener">https://faq.lib.ntu.edu.tw/node/446</a></li>
+<li>特色館藏〈開放時間〉：<a href="https://speccoll.lib.ntu.edu.tw/node/97" target="_blank" rel="noopener">https://speccoll.lib.ntu.edu.tw/node/97</a>；〈特藏資料閱覽規則〉：<a href="https://speccoll.lib.ntu.edu.tw/node/99" target="_blank" rel="noopener">https://speccoll.lib.ntu.edu.tw/node/99</a></li>
+<li>常問問題〈總圖的密集書庫在哪裡？〉（2 樓開架）：<a href="https://faq.lib.ntu.edu.tw/node/361" target="_blank" rel="noopener">https://faq.lib.ntu.edu.tw/node/361</a></li>
+</ol></details>
+<h2 id="rest">其餘三百多本與要實地看的四件</h2>
+<ol class="ph">
+<li><b>其餘 317 本</b>已整理在找書總表裡（中 68 本、低 249 本）。現在正請 Gemini 逐本在網路上找有沒有全文或可以線上翻閱的版本（政府出版品網站、期刊資料庫、古籍數位典藏等），找到的會從清單劃掉，剩下真的要到館的再另外排一張館別清單。</li>
+<li><b>要實地看、圖書館裡找不到的四件</b>：<ol>
+<li>私壇與神明會：要現場問人、看壇內的牌匾與名冊。</li>
+<li>清安宮原碑：碑文要看原碑（拍全碑與落款近照）。</li>
+<li>番仔塭碑的落款：年代與立碑人那一行要近拍。</li>
+<li>吉鹽故事館的點位：網路上的位置和實際位置有落差，要到現場定位拍照。</li></ol></li>
+</ol>
+<details><summary>拍完之後</summary><ol><li>每本先拍版權頁、目錄頁，再拍內文。</li><li>照片依書名分資料夾，依頁碼命名（例如 <code>p045.jpg</code>）；國圖下載的電子檔照書名存。</li><li>名單、轎號表、路線圖請整頁拍，再對小字近拍一張。</li></ol></details>
+</div>
+<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
+<script>
+(function(){
+  var KEY='find-1130-v1';var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var cards=document.querySelectorAll('.card[data-ids]');
+  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 本已勾';}
+  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
+  render();
+})();
+</script>
+</body></html>
