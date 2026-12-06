@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>館藏地待查、不在圖書館的書</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--soft:#e4f1f0;--ok:#2e7d4f;--oksoft:#e3f1e8;--warn:#8a5a00;--warnsoft:#fff1d6;--no:#b3261e;--nosoft:#f6dede}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header{padding:16px 0 6px}h1{font-size:1.4rem;margin:0 0 4px;line-height:1.3}.sub{color:var(--muted);font-size:.9rem;margin:0}
+h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:56px}
+h3{font-size:1.02rem;margin:16px 0 6px;scroll-margin-top:56px}h4{font-size:.96rem;margin:12px 0 4px}
+p{margin:6px 0}ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+a{color:var(--accent)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+nav.jump a{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.small{font-size:.86rem;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+label.chk input{width:22px;height:22px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--accent)}
+label.chk.done{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;scroll-margin-top:56px}
+.card.done{opacity:.5}
+.card .top{display:flex;gap:10px;align-items:flex-start}.card .top>div{min-width:0;flex:1}
+.card input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.card .title{font-weight:700;font-size:1.02rem;line-height:1.35}
+.ed{font-size:.86rem;color:var(--muted)}
+.src{border-left:3px solid var(--line);padding:2px 0 2px 9px;margin:8px 0}
+.lib{font-size:.8rem;font-weight:700;color:var(--accent)}
+.call{display:inline-block;margin:4px 0 2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;background:var(--warnsoft);border:2px solid var(--warn);padding:2px 8px;border-radius:8px;user-select:all;word-break:break-all;max-width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:#eee}
+.ok{background:var(--oksoft);color:var(--ok)}.no{background:var(--nosoft);color:var(--no)}.chk{background:var(--warnsoft);color:var(--warn)}.new{background:var(--soft);color:var(--accent)}
+label.chk{background:none;color:inherit}
+.pri{font-weight:800;letter-spacing:1px;font-size:.95rem}.p3{color:var(--no)}.p2{color:var(--accent)}.p1,.p0{color:var(--muted)}
+.shoot{font-size:.94rem;margin-top:6px}.shoot b{color:var(--accent)}
+.topic{font-size:.86rem;color:var(--muted);margin-top:4px}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.loc a{font-weight:600}
+details{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.card details{border:none;padding:0;background:none}
+summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--accent)}
+.p2{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px;font-size:.9rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f3eedf;padding:1px 4px;border-radius:4px;word-break:break-all}
+ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.progress{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:9px 14px;font-size:.93rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.88rem}
+
+.card .title .pri{margin-left:4px;white-space:nowrap}.card .call{font-size:1.05rem}.card .loc{margin:3px 0}.card .small code{font-size:.85em}.pri.p2{border:0;padding:0;margin:0 0 0 4px;font-size:.95rem}.rp{border-collapse:collapse;font-size:.86rem;width:100%}.rp th,.rp td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.rp th{background:#f3eedf}.rp code{font-size:.8em}.no{display:inline-block;min-width:2.6em;color:var(--accent);font-weight:800}.call.none{background:#eee;border-color:#999;color:#555;font-family:inherit}.warnbox{background:var(--warnsoft);border:2px solid var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}.wrap table{font-size:.9rem}.tn table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}.tn th,.tn td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.tn th{background:#f3eedf}.tn .box{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:8px 0}.tn .wrap{overflow-x:auto}
+.loc.pend{color:var(--warn);background:var(--warnsoft)}.card .title a{color:inherit}.rp td code{font-size:.78em}.tag.red{background:var(--nosoft);color:var(--no)}
+
+.lvl{font-size:.92rem;color:var(--muted);margin:14px 0 4px;font-weight:700;border-left:4px solid var(--accent);padding-left:8px}.use{font-size:.92rem;margin-top:3px}.use b{color:var(--ok)}.fixlist,.plain{font-size:.94rem}.plain li{margin:4px 0}.card .title{font-size:1rem}.cnt{font-size:.86rem;color:var(--muted);font-weight:400}</style></head><body><div class="wrap">
+<header><h1>館藏地待查、不在圖書館的書</h1>
+<p class="sub">還不知道哪一館有的書 77 項，以及要問廟方、學校或作者的 20 項。館藏地由 Claude 這邊再查，查到會搬到待拍書那一頁；你不用處理，路過剛好看到再拍。最後更新 2026-12-07。<a href="../index.html">回交接網頁首頁</a></p>
+</header>
+<nav class="jump"><a href="#unk">待查 77</a><a href="#nolib">不在圖書館 20</a></nav>
+<h2 id="unk">館藏地待查（77）</h2>
+<p class="small">舊清單沒標在哪一館，或兩館目錄都查不到。到國圖或國台圖時可以請櫃台用書名再查一次；卡片上有寫其他館的，照寫的去找。</p>
+<h3 class="lvl">先拍（7）</h3>
+<div class="card" id="c-u01" data-ids="u01"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門土城聖母廟沿革暨風雲滄桑錄</div>
+<div class="ed">郭清林編集｜1981，120 頁</div>
+<div class="shoot"><b>要拍：</b>頁 32；1831 寄佛與香燭費帳冊；1958 大鬧王府另一版本；版權頁與自序。</div>
+<div class="use"><b>用在：</b>郭清林詞條與正統之爭。</div>
+<div class="small">國圖、國台圖、臺大都沒有；臺南藝術大學、高雄市圖有。也可問聖母廟文物館。</div>
+</div></div></div>
+<div class="card" id="c-u02" data-ids="u02"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">廟會與社會：民間信仰的祭典組織、巡境與陣頭</div>
+<div class="ed">謝國興｜臺南市政府文化局，2025</div>
+<div class="shoot"><b>要拍：</b>第二章〈正統紹述〉、第三章建醮巡狩型。</div>
+<div class="use"><b>用在：</b>正統之爭專欄與土城仔香（古港道考證）。</div>
+<div class="small">2025 新書，館藏還沒查。</div>
+</div></div></div>
+<div class="card" id="c-u03" data-ids="u03"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門聖母廟 1981 年詩集</div>
+<div class="ed">聖母廟｜1981</div>
+<div class="shoot"><b>要拍：</b>詞宗、得獎名單、楹聯；兩個書名是否同一本。</div>
+<div class="use"><b>用在：</b>聖母廟詞條。</div>
+<div class="small">可能在李知灝藏本或廟方檔案。</div>
+</div></div></div>
+<div class="card" id="c-u04" data-ids="u04"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門聖母廟宗教觀光之探討（碩士論文）</div>
+<div class="ed">王靜星｜臺南大學，2007</div>
+<div class="shoot"><b>要拍：</b>目錄、摘要、版權頁與聖母廟觀光章節。</div>
+<div class="use"><b>用在：</b>聖母廟近年發展。</div>
+<div class="small">先查臺灣博碩士論文系統有沒有電子檔。</div>
+</div></div></div>
+<div class="card" id="c-u05" data-ids="u05"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">台窩灣浮覆地社會經濟變遷之研究：以台南市安南區為例（碩士論文）</div>
+<div class="ed">陳素雯｜臺南大學，2005</div>
+<div class="shoot"><b>要拍：</b>浮覆地定居年代、土城仔庄頭形成。</div>
+<div class="use"><b>用在：</b>土城仔與安南區聚落形成。</div>
+<div class="small">臺南研究資料館（公園總館，限館內）有，TNTH 052 8737。</div>
+</div></div></div>
+<div class="card" id="c-u06" data-ids="u06"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南市安南區食水堀之形成與變遷（碩士論文）</div>
+<div class="ed">翁育民｜臺南大學，2006</div>
+<div class="shoot"><b>要拍：</b>頁 146–148；2006 年田調的 7 處食水堀名單與位置。</div>
+<div class="use"><b>用在：</b>食水堀詞條。</div>
+<div class="small">臺南市立圖書館有一冊；博碩士論文系統有電子全文（要登入）。</div>
+</div></div></div>
+<div class="card" id="c-u07" data-ids="u07"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">竹筏港歷史調查成果報告書</div>
+<div class="ed">吳建昇｜2014</div>
+<div class="shoot"><b>要拍：</b>竹筏港開鑿年與長度。</div>
+<div class="use"><b>用在：</b>竹筏港詞條。</div>
+</div></div></div>
+<h3 class="lvl">有空拍（26）</h3>
+<div class="card" id="c-u08" data-ids="u08"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣第一香：西港玉勅慶安宮庚辰香科大醮典</div>
+<div class="ed">黃文博、黃明雅｜西港玉勅慶安宮，2001</div>
+<div class="shoot"><b>要拍：</b>頁 21、29、113–114、177、271–274 與轎號表。</div>
+<div class="use"><b>用在：</b>西港一方的請水、請媽祖時期、董監事與道長名單。</div>
+<div class="small">國圖、國台圖、臺大都沒有；政治大學圖書館有（272 461-2）。</div>
+</div></div></div>
+<div class="card" id="c-u09" data-ids="u09"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">珍藏西港（宗教民俗卷、常民文化卷）</div>
+<div class="ed">顏尚文計畫主持｜臺南縣西港鄉公所，2005</div>
+<div class="shoot"><b>要拍：</b>宗教民俗卷頁 40；大塭寮 1933、1979–1983 重建碑記與主事者；三卷版權頁。</div>
+<div class="use"><b>用在：</b>南海埔境主公、大塭寮。</div>
+<div class="small">國圖、國台圖沒有；臺大總圖 2 樓開架（733.9/129.4 0190）。</div>
+</div></div></div>
+<div class="card" id="c-u10" data-ids="u10"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南鯤鯓廟代天府沿革誌</div>
+<div class="ed">吳新榮｜南鯤鯓代天府管理委員會，1979</div>
+<div class="shoot"><b>要拍：</b>頁 194–197 及沿革、五王各節。</div>
+<div class="use"><b>用在：</b>大湖碧湖宮分靈、五王名諱與加入順序。</div>
+<div class="small">國圖華文電子書庫另有 1949 黃朝琴版線上全書。</div>
+</div></div></div>
+<div class="card" id="c-u11" data-ids="u11"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南鯤鯓代天府王爺進香期</div>
+<div class="ed">黃文博｜臺南市政府文化局，2013</div>
+<div class="shoot"><b>要拍：</b>頁 062、164–171。</div>
+<div class="use"><b>用在：</b>南鯤鯓進香特色與蜈蚣橋設立年。</div>
+<div class="small">國資圖電子書平台可借全書 PDF。</div>
+</div></div></div>
+<div class="card" id="c-u12" data-ids="u12"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南鯤鯓；台灣信仰傳奇</div>
+<div class="ed">黃文博｜南鯤鯓代天府，1992；台原，1989</div>
+<div class="shoot"><b>要拍：</b>南鯤鯓一方的五王來歷；《台灣信仰傳奇》頁 92–110。</div>
+<div class="use"><b>用在：</b>南鯤鯓與麻豆五王說。</div>
+<div class="small">同作者 1996《南鯤鯓代天府》線上有全書。</div>
+</div></div></div>
+<div class="card" id="c-u13" data-ids="u13"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">歲次庚寅年學甲慈濟宮開基保生二大帝安南巡禮</div>
+<div class="ed">陳丁林｜學甲慈濟宮，2010</div>
+<div class="shoot"><b>要拍：</b>頁 40–44、148–238。</div>
+<div class="use"><b>用在：</b>安南十六寮各廟的學甲淵源。</div>
+</div></div></div>
+<div class="card" id="c-u14" data-ids="u14"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲上白礁保存維護計畫成果報告書</div>
+<div class="ed">學甲慈濟宮</div>
+<div class="shoot"><b>要拍：</b>頁 85、101。</div>
+<div class="use"><b>用在：</b>1946 年路線、香陣統計。</div>
+<div class="small">可能已拍：10/31 國圖拍的《學甲上白礁：儀式、歷史與傳承》是同一計畫延伸的專書，請確認是不是同一本。</div>
+</div></div></div>
+<div class="card" id="c-u15" data-ids="u15"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲庄鄉土誌（李雄輝中譯本）</div>
+<div class="ed">土持武雄等著；李雄輝譯｜2017 自印</div>
+<div class="shoot"><b>要拍：</b>中譯頁 20–21、30、45。</div>
+<div class="use"><b>用在：</b>上白礁、慈濟宮兩段。</div>
+</div></div></div>
+<div class="card" id="c-u16" data-ids="u16"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">上白礁祭典與學甲十三庄關係之研究（碩士論文）</div>
+<div class="ed">王乃正｜臺北藝術大學，2024</div>
+<div class="shoot"><b>要拍：</b>全文。</div>
+<div class="use"><b>用在：</b>轝宮 23 座等統計。</div>
+</div></div></div>
+<div class="card" id="c-u17" data-ids="u17"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">蕭壠香：佳里玉勅皇勅金唐殿乙酉香科五朝王醮記實</div>
+<div class="ed">黃名宏總編輯｜佳里金唐殿，2006</div>
+<div class="shoot"><b>要拍：</b>頁 29、38、46、56。</div>
+<div class="use"><b>用在：</b>護庇宮說、代天府非廟名說、四安宮、吉和堂。</div>
+</div></div></div>
+<div class="card" id="c-u18" data-ids="u18"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">佳里興震興宮沿革誌</div>
+<div class="ed">黃文博｜佳里興震興宮，2005</div>
+<div class="shoot"><b>要拍：</b>雷府大將、蔡姓武官記載。</div>
+<div class="use"><b>用在：</b>震興宮詞條。</div>
+<div class="small">11/28 已拍的是 1995 年《佳里興震興宮》，這本是 2005 年版，請確認。</div>
+</div></div></div>
+<div class="card" id="c-u19" data-ids="u19"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南佳里吉和堂八家將團及其衍派調查研究</div>
+<div class="ed">采風民俗工作室｜國藝會補助，約 2013</div>
+<div class="shoot"><b>要拍：</b>第 2 章頁 40–68；頁 51–54 砂崙腳清聖宮吉勝堂。</div>
+<div class="use"><b>用在：</b>佳里八家將各堂成立年；砂崙腳吉勝堂。</div>
+<div class="small">線上只有目錄。</div>
+</div></div></div>
+<div class="card" id="c-u20" data-ids="u20"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南市民俗陣頭—宋江系統之武陣複查計畫成果報告書 1</div>
+<div class="ed">吳建昇主持｜臺南市文化資產管理處，2021</div>
+<div class="shoot"><b>要拍：</b>頁 442 前後；各宋江陣創立年與傳承。</div>
+<div class="use"><b>用在：</b>大塭寮打獵隊 1847 創陣說；八份宋江陣 1911／1912。</div>
+<div class="small">臺南市藝陣資源網有摘錄。</div>
+</div></div></div>
+<div class="card" id="c-u21" data-ids="u21"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣地區現存碑碣圖誌：臺南市篇</div>
+<div class="ed">何培夫主編｜約 1992</div>
+<div class="shoot"><b>要拍：</b>〈核定鄭成功祀典日期碑記〉、〈平臺紀略碑記〉、北汕尾城隍廟碑、國姓林碑。</div>
+<div class="use"><b>用在：</b>碑文原文。</div>
+<div class="small">國圖「臺灣記憶」逐碑公開拓片，先上網找。</div>
+</div></div></div>
+<div class="card" id="c-u22" data-ids="u22"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南王爺信仰與儀式</div>
+<div class="ed">吳明勳、洪瑩發｜2013</div>
+<div class="shoot"><b>要拍：</b>頁 139–141。</div>
+<div class="use"><b>用在：</b>紀安宮「靈相佛公」。</div>
+</div></div></div>
+<div class="card" id="c-u23" data-ids="u23"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南老神明會研究</div>
+<div class="ed">2013</div>
+<div class="shoot"><b>要拍：</b>第五章第一節「開臺國姓公神明會」（頁 176）。</div>
+<div class="use"><b>用在：</b>國姓公神明會。</div>
+</div></div></div>
+<div class="card" id="c-u24" data-ids="u24"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">大臺南的港口</div>
+<div class="ed">許清保｜2013</div>
+<div class="shoot"><b>要拍：</b>府城一側港口各章。</div>
+<div class="use"><b>用在：</b>補港口詞條（與《南瀛港口誌》同作者）。</div>
+</div></div></div>
+<div class="card" id="c-u25" data-ids="u25"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南文學步道</div>
+<div class="ed">黃文博｜2017</div>
+<div class="shoot"><b>要拍：</b>第三章安南篇頁 78–93。</div>
+<div class="use"><b>用在：</b>鹿耳門溪口詩路十三方詩石的詩題與書法家。</div>
+</div></div></div>
+<div class="card" id="c-u26" data-ids="u26"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣縣志（陳文達，原刻影本）</div>
+<div class="ed">陳文達｜1720</div>
+<div class="shoot"><b>要拍：</b>頁 4、66、211、217。</div>
+<div class="use"><b>用在：</b>「王士勳／王士勷」字形、普庵報所在小節。</div>
+<div class="small">目前用的是叢刊重排本照片。</div>
+</div></div></div>
+<div class="card" id="c-u27" data-ids="u27"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣省臺南縣市寺廟大觀</div>
+<div class="ed">謝石城、陳清誥合編｜興臺文化出版社，1963</div>
+<div class="shoot"><b>要拍：</b>頁 149–151、161、162、268–270、373 等各廟條。</div>
+<div class="use"><b>用在：</b>安南、西港、麻豆多座廟 1960 年代的沿革。</div>
+</div></div></div>
+<div class="card" id="c-u28" data-ids="u28"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南瀛廟會儀式誌</div>
+<div class="ed">黃文博｜臺南縣政府，2010</div>
+<div class="shoot"><b>要拍：</b>頁 258–263。</div>
+<div class="use"><b>用在：</b>五營一節。</div>
+</div></div></div>
+<div class="card" id="c-u29" data-ids="u29"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南縣議會志</div>
+<div class="ed">黃文博編｜臺南縣議會，2010</div>
+<div class="shoot"><b>要拍：</b>頁 104–130、178–180、323–348（含頁 105、179）。</div>
+<div class="use"><b>用在：</b>七股出身縣議員的生平、出生村與卒年。</div>
+</div></div></div>
+<div class="card" id="c-u30" data-ids="u30"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">台灣的拜壺民族</div>
+<div class="ed">石萬壽｜臺原，1990</div>
+<div class="shoot"><b>要拍：</b>頁 70–80、156–159、186–187。</div>
+<div class="use"><b>用在：</b>蕭壠社、震興宮、阿立祖位階。</div>
+<div class="small">臺大、成大有；國資圖電子書可借。</div>
+</div></div></div>
+<div class="card" id="c-u31" data-ids="u31"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">鄭延平開府臺灣人物志</div>
+<div class="ed">黃典權</div>
+<div class="shoot"><b>要拍：</b>頁 117、130。</div>
+<div class="use"><b>用在：</b>陳澤、何斌人物條。</div>
+</div></div></div>
+<div class="card" id="c-u32" data-ids="u32"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">初探福爾摩沙：荷蘭筆記</div>
+<div class="ed">葉春榮編譯｜臺南市政府文化局，2011</div>
+<div class="shoot"><b>要拍：</b>頁 70–115〈新港社記〉。</div>
+<div class="use"><b>用在：</b>干治士神名與 Inibs 段落的中譯頁碼。</div>
+</div></div></div>
+<div class="card" id="c-u33" data-ids="u33"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南縣民俗活動「佳里蕭壠香」各庄廟有關文物調查計畫結案報告書</div>
+<div class="ed">黃文博等｜臺南縣政府，2009</div>
+<div class="shoot"><b>要拍：</b>蕭壠香各庄廟文物與廟史。</div>
+<div class="use"><b>用在：</b>蕭壠香各庄廟（個資不上站）。</div>
+<div class="small">臺南市圖新總館 3 樓可外借（538.833/129 4404 2009）。</div>
+</div></div></div>
+<h3 class="lvl">順便（44）</h3>
+<div class="card" id="c-u34" data-ids="u34"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">井仔腳蚵寮仔興安宮</div>
+<div class="ed">洪宗志｜興安宮管理委員會，2008</div>
+<div class="shoot"><b>要拍：</b>全書；2008 年前後主委與總幹事。</div>
+<div class="use"><b>用在：</b>井仔腳興安宮詞條。</div>
+</div></div></div>
+<div class="card" id="c-u35" data-ids="u35"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">靈力具現：鄉村與都市中的民間宗教</div>
+<div class="ed">林瑋嬪</div>
+<div class="shoot"><b>要拍：</b>三寮灣東隆宮章節。</div>
+<div class="use"><b>用在：</b>與 2005 年論文對照。</div>
+<div class="small">2005 年論文 PDF 已有。</div>
+</div></div></div>
+<div class="card" id="c-u36" data-ids="u36"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">佳里南勢九龍殿宋江陣之研究（碩士論文）</div>
+<div class="ed">陳靖宜｜臺南大學，2010</div>
+<div class="shoot"><b>要拍：</b>頁 184、206。</div>
+<div class="use"><b>用在：</b>謝王之爭傳說。</div>
+<div class="small">臺南大學圖書館有（MPPE 099024）。</div>
+</div></div></div>
+<div class="card" id="c-u37" data-ids="u37"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">庄廟陣頭與聚落的發展之探索：外渡頭厚德宮宋江陣（學士論文）</div>
+<div class="ed">許懿文｜真理大學，2010</div>
+<div class="shoot"><b>要拍：</b>全文。</div>
+<div class="use"><b>用在：</b>外渡頭厚德宮詞條。</div>
+</div></div></div>
+<div class="card" id="c-u38" data-ids="u38"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">西港鄉聚落的拓展與開發之研究（碩士論文）</div>
+<div class="ed">李淑玲｜臺南大學，2006</div>
+<div class="shoot"><b>要拍：</b>頁 43。</div>
+<div class="use"><b>用在：</b>蚵殼港、大塭寮毀庄 1914 年說。</div>
+</div></div></div>
+<div class="card" id="c-u39" data-ids="u39"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">七股潟湖區漁業生態的研究（碩士論文）</div>
+<div class="ed">陳肅容｜臺灣師大，1999</div>
+<div class="shoot"><b>要拍：</b>頁 135–137。</div>
+<div class="use"><b>用在：</b>七股塭名分類表。</div>
+<div class="small">1999 年另印成專刊。</div>
+</div></div></div>
+<div class="card" id="c-u40" data-ids="u40"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">後港庄信仰記實</div>
+<div class="ed">許献平｜鹽鄉文史工作室，2000</div>
+<div class="shoot"><b>要拍：</b>頁 40–41；謝士騰事蹟段落。</div>
+<div class="use"><b>用在：</b>牛肉寮鎮海伍元帥分香、後港東天后宮。</div>
+</div></div></div>
+<div class="card" id="c-u41" data-ids="u41"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">漫談麻豆社古今</div>
+<div class="ed">郭再強｜1975</div>
+<div class="shoot"><b>要拍：</b>麻豆清代廟宇興建年代。</div>
+<div class="use"><b>用在：</b>萬福宮、麻豆口保安宮、埤頭永安宮。</div>
+</div></div></div>
+<div class="card" id="c-u42" data-ids="u42"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">孫氏族譜；大庭族譜</div>
+<div class="ed">孫銘聰 1981；郭明正重修</div>
+<div class="shoot"><b>要拍：</b>南清宮倡建；郭孔昭、郭紹周世代。</div>
+<div class="use"><b>用在：</b>麻豆孫厝南清宮；大埕郭家遷居年。</div>
+</div></div></div>
+<div class="card" id="c-u43" data-ids="u43"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">台南縣蘇厝長興宮瘟王祭典紀實；王之醮</div>
+<div class="ed">石萬壽 1997；陳丁林 2000、2003</div>
+<div class="shoot"><b>要拍：</b>長興宮王醮早期紀錄。</div>
+<div class="use"><b>用在：</b>長興宮詞條。</div>
+</div></div></div>
+<div class="card" id="c-u44" data-ids="u44"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">永吉吉安宮天子門生陣</div>
+<div class="ed">陳志昌｜臺南市政府文化局，2018</div>
+<div class="shoot"><b>要拍：</b>全書。</div>
+<div class="use"><b>用在：</b>吉安宮歷任主委、碑記、祭典。</div>
+<div class="small">文化局出版品網有試閱。</div>
+</div></div></div>
+<div class="card" id="c-u45" data-ids="u45"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">東嶽殿史誌；幽冥得度：臺南市東嶽殿打城法事分析</div>
+<div class="ed">臺南東嶽殿 2001；陳信聰 2001</div>
+<div class="shoot"><b>要拍：</b>「八協境」由來；打城流程。</div>
+<div class="use"><b>用在：</b>東嶽殿、打城詞條。</div>
+</div></div></div>
+<div class="card" id="c-u46" data-ids="u46"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">大內頭社太祖夜祭；東山吉貝耍夜祭</div>
+<div class="ed">段洪坤｜臺南市政府文化局，2023；2015</div>
+<div class="shoot"><b>要拍：</b>頭社公廨沿革；吉貝耍田調。</div>
+<div class="use"><b>用在：</b>阿立祖、公廨詞條。</div>
+</div></div></div>
+<div class="card" id="c-u47" data-ids="u47"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">哪吒與太子爺信仰文化研究</div>
+<div class="ed">臺南市政府文化局、新營太子宮｜2017</div>
+<div class="shoot"><b>要拍：</b>頁 283–312 謝國興五塊寮慶和宮請水一文。</div>
+<div class="use"><b>用在：</b>中壇元帥。</div>
+</div></div></div>
+<div class="card" id="c-u48" data-ids="u48"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">第一屆哪吒學術研討會論文集：李豐楙〈五營信仰與中壇元帥〉</div>
+<div class="ed">中山大學，2003</div>
+<div class="shoot"><b>要拍：</b>頁 549–594。</div>
+<div class="use"><b>用在：</b>五營與中壇元帥。</div>
+</div></div></div>
+<div class="card" id="c-u49" data-ids="u49"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">西城風華‧寺廟</div>
+<div class="ed">范勝雄｜臺南市文化資產保護協會，2011</div>
+<div class="shoot"><b>要拍：</b>三郊鎮港海安宮一節。</div>
+<div class="use"><b>用在：</b>海安宮 1947–1975 重建。</div>
+</div></div></div>
+<div class="card" id="c-u50" data-ids="u50"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">布袋鎮志；布袋嘴月刊第 13 期王水生文</div>
+<div class="ed">嘉義縣布袋鎮公所；王水生 2001</div>
+<div class="shoot"><b>要拍：</b>新岑里沿革、海國宮；王水生文。</div>
+<div class="use"><b>用在：</b>布袋郭岑寮。</div>
+<div class="small">蕭中黃一文已在網路上。</div>
+</div></div></div>
+<div class="card" id="c-u51" data-ids="u51"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">重修臺灣省通志 卷七 政治志建置沿革篇；臺灣省通志明鄭與府縣設置卷</div>
+<div class="ed">王世慶｜臺灣省文獻委員會，1991</div>
+<div class="shoot"><b>要拍：</b>頁 20、31、167 前後；1684 劉國軒奏設府縣之說。</div>
+<div class="use"><b>用在：</b>外武定里設置年；施琅、劉國軒條。</div>
+</div></div></div>
+<div class="card" id="c-u52" data-ids="u52"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣土地慣行一斑（第貳編）</div>
+<div class="ed">臨時臺灣土地調查局｜1905</div>
+<div class="shoot"><b>要拍：</b>第貳篇頁 225–261。</div>
+<div class="use"><b>用在：</b>抄封租地清單。</div>
+<div class="small">臺灣記憶只有第壹編。</div>
+</div></div></div>
+<div class="card" id="c-u53" data-ids="u53"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣私法 第一卷（陳金田譯本）</div>
+<div class="ed">臨時臺灣舊慣調查會</div>
+<div class="shoot"><b>要拍：</b>大租、小租、番大租、抄封、鹽埕業主權各章（約頁 214–253、408）。</div>
+<div class="use"><b>用在：</b>大租、小租詞條的定義與租率。</div>
+</div></div></div>
+<div class="card" id="c-u54" data-ids="u54"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">清代臺灣民變研究</div>
+<div class="ed">劉妮玲｜1983</div>
+<div class="shoot"><b>要拍：</b>林爽文、朱一貴起事原因的原文頁碼。</div>
+<div class="use"><b>用在：</b>民變詞條。</div>
+</div></div></div>
+<div class="card" id="c-u55" data-ids="u55"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">中國鹽政實錄 第六輯</div>
+<div class="ed">經濟部，1987</div>
+<div class="shoot"><b>要拍：</b>第七章頁 15、20–35。</div>
+<div class="use"><b>用在：</b>鹽工工資表兩個疑似誤植的數字。</div>
+</div></div></div>
+<div class="card" id="c-u56" data-ids="u56"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南海埔地調查報告</div>
+<div class="ed">行政院海埔地規劃委員會｜1963</div>
+<div class="shoot"><b>要拍：</b>臺江灣期、近代海岸期、現代海岸期三分法。</div>
+<div class="use"><b>用在：</b>台江內海分期。</div>
+</div></div></div>
+<div class="card" id="c-u57" data-ids="u57"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">盧嘉興 1962 年台江古海岸線研究</div>
+<div class="ed">盧嘉興｜1962</div>
+<div class="shoot"><b>要拍：</b>原文篇名與刊處。</div>
+<div class="use"><b>用在：</b>台江內海分期與沙洲說。</div>
+<div class="small">篇名還沒查到。</div>
+</div></div></div>
+<div class="card" id="c-u58" data-ids="u58"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">先王實錄校注；明延平王三世；明末清初私人海上貿易</div>
+<div class="ed">陳碧笙校注 1981；黃玉齋 2004；林仁川</div>
+<div class="shoot"><b>要拍：</b>永曆四、五、七、八年各條頁碼；鄭彩、鄭聯輩分；鄭氏赴長崎船數。</div>
+<div class="use"><b>用在：</b>鄭氏家族與海禁詞條。</div>
+<div class="small">上次國台圖館藏系統查不到，可到櫃台問。</div>
+</div></div></div>
+<div class="card" id="c-u59" data-ids="u59"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">唐船輸出入品數量一覧；新版朱印船貿易史の研究</div>
+<div class="ed">永積洋子；岩生成一 1985</div>
+<div class="shoot"><b>要拍：</b>1650 年代鄭氏船隻表；華人海商章節。</div>
+<div class="use"><b>用在：</b>海禁詞條。</div>
+<div class="small">日文書，上次國台圖查不到。</div>
+</div></div></div>
+<div class="card" id="c-u60" data-ids="u60"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">東寧政事集</div>
+<div class="ed">季麒光｜2006 點校本</div>
+<div class="shoot"><b>要拍：</b>〈覆議二十四年餉稅文〉〈再陳臺灣事宜文〉頁碼。</div>
+<div class="use"><b>用在：</b>鄭氏舊額與重科論點。</div>
+<div class="small">國資圖「臺灣學術經典」有全書（要登入）。</div>
+</div></div></div>
+<div class="card" id="c-u61" data-ids="u61"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">天地會（史料彙編）；熱蘭遮城決議錄</div>
+<div class="ed">中國人民大學清史研究所等編</div>
+<div class="shoot"><b>要拍：</b>林爽文供詞；Hincko 案判決。</div>
+<div class="use"><b>用在：</b>林爽文、荷治摩擦紀錄。</div>
+<div class="small">決議錄線上研究說沒有出版中譯本。</div>
+</div></div></div>
+<div class="card" id="c-u62" data-ids="u62"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">被遺誤之臺灣（周學普譯）</div>
+<div class="ed">收《臺灣經濟史三集》，1956</div>
+<div class="shoot"><b>要拍：</b>Klencke、Radis、Caeuw 三人譯名。</div>
+<div class="use"><b>用在：</b>圍城人物譯名出處。</div>
+</div></div></div>
+<div class="card" id="c-u63" data-ids="u63"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">十七世紀荷蘭人繪製的臺灣老地圖；臺灣旅行記（Herport 中譯）</div>
+<div class="ed">冉福立 1997；Herport</div>
+<div class="shoot"><b>要拍：</b>1629 年大員圖圖版說明；大員一帶親歷記。</div>
+<div class="use"><b>用在：</b>北線尾與荷治詞條。</div>
+</div></div></div>
+<div class="card" id="c-u64" data-ids="u64"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣府志（蔣毓英，廈門大學 1985 陳碧笙校注本）</div>
+<div class="ed">蔣毓英</div>
+<div class="shoot"><b>要拍：</b>卷十〈兵亂〉校勘記。</div>
+<div class="use"><b>用在：</b>郭懷一事件「戊戌」繫年。</div>
+<div class="small">府志原文已有線上全文，只差校注本的校勘記。</div>
+</div></div></div>
+<div class="card" id="c-u65" data-ids="u65"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">利邦上尉東印度航海歷險記</div>
+<div class="ed">利邦｜遠流</div>
+<div class="shoot"><b>要拍：</b>頁 153–159。</div>
+<div class="use"><b>用在：</b>1623 年大員第一座堡壘。</div>
+</div></div></div>
+<div class="card" id="c-u66" data-ids="u66"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">郭山廟志；說聖王．道信仰；普唵法教之科儀研究（碩士論文）</div>
+<div class="ed">戴鳳儀；陳梅卿 2000；曹育齊 2013</div>
+<div class="shoot"><b>要拍：</b>卷二廣澤尊王傳與封號；廣澤尊王在臺；普庵法教。</div>
+<div class="use"><b>用在：</b>廣澤尊王、普庵詞條。</div>
+</div></div></div>
+<div class="card" id="c-u67" data-ids="u67"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">林偉盛〈荷據時期的臺灣砂糖貿易〉</div>
+<div class="ed">收《曹永和先生八十壽慶論文集》</div>
+<div class="shoot"><b>要拍：</b>表五糖收購價逐年表。</div>
+<div class="use"><b>用在：</b>荷治糖業。</div>
+<div class="small">臺大有。</div>
+</div></div></div>
+<div class="card" id="c-u68" data-ids="u68"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">李宜真碩士論文（臺灣師大，2010）</div>
+<div class="ed">李宜真</div>
+<div class="shoot"><b>要拍：</b>學甲二大帝協議書條文。</div>
+<div class="use"><b>用在：</b>學甲慈濟宮。</div>
+</div></div></div>
+<div class="card" id="c-u69" data-ids="u69"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">葉鎮嘉〈臺南市佳里區吉和堂八家將研究〉（碩士論文）</div>
+<div class="ed">臺南大學，2019</div>
+<div class="shoot"><b>要拍：</b>吉和堂創辦者姓氏。</div>
+<div class="use"><b>用在：</b>吉和堂詞條。</div>
+</div></div></div>
+<div class="card" id="c-u70" data-ids="u70"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">陣頭總論書：臺灣民間藝陣；臺灣藝陣傳奇；臺灣民間陣頭技藝；牛犁陣；臺灣民俗車鼓戲研究；家將；八將</div>
+<div class="ed">黃文博 2000、1991；吳騰達 1996；黃玲玉 2009；陳麗娥 1992；呂江銘 2002、2005</div>
+<div class="shoot"><b>要拍：</b>陣頭分類總論、各陣源流、八家將派系。</div>
+<div class="use"><b>用在：</b>陣頭各詞條的總論段落。</div>
+</div></div></div>
+<div class="card" id="c-u71" data-ids="u71"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">曾文溪口海域沉積物與水下三角洲研究</div>
+<div class="ed">洪奕星｜1995</div>
+<div class="shoot"><b>要拍：</b>全文。</div>
+<div class="use"><b>用在：</b>曾文溪口詞條。</div>
+</div></div></div>
+<div class="card" id="c-u72" data-ids="u72"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">尋溯：與曾文溪的百年對話</div>
+<div class="ed">顧雅文主編｜水利規劃試驗所，2022</div>
+<div class="shoot"><b>要拍：</b>直加弄築岸碑錄文、1930 治水計畫圖說、下游聚落散庄史。</div>
+<div class="use"><b>用在：</b>曾文溪改道、直加弄（官方出品）。</div>
+<div class="small">臺大總圖有紙本。</div>
+</div></div></div>
+<div class="card" id="c-u73" data-ids="u73"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">鹿耳門排水系統改善規劃報告</div>
+<div class="ed">水利規劃試驗所｜2000</div>
+<div class="shoot"><b>要拍：</b>全文。</div>
+<div class="use"><b>用在：</b>鹿耳門溪溪長、流速、排水系統圖。</div>
+</div></div></div>
+<div class="card" id="c-u74" data-ids="u74"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">跟著媽祖去旅行</div>
+<div class="ed">黃丁盛｜2007</div>
+<div class="shoot"><b>要拍：</b>〈仁厚宮古井記〉。</div>
+<div class="use"><b>用在：</b>麻豆仁厚宮。</div>
+</div></div></div>
+<div class="card" id="c-u75" data-ids="u75"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣植物名彙</div>
+<div class="ed">佐佐木舜一｜1928</div>
+<div class="shoot"><b>要拍：</b>臺灣名索引。</div>
+<div class="use"><b>用在：</b>有沒有「白尾鰻」「鰻藤」。</div>
+</div></div></div>
+<div class="card" id="c-u76" data-ids="u76"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">楊秀娟〈臺南府城靈寶道壇《獻供》科儀〉</div>
+<div class="ed">關渡音樂學刊 第 29 期，2019</div>
+<div class="shoot"><b>要拍：</b>頁 41–71 附表。</div>
+<div class="use"><b>用在：</b>2015 乙未科土城香高功是不是鍾昂翰。</div>
+<div class="small">臺北藝術大學期刊網站應有 PDF，先上網找。</div>
+</div></div></div>
+<div class="card" id="c-u77" data-ids="u77"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南市六區傳統表演藝術普查計畫報告書；台南市古蹟廟宇暨安南區等歷史廟宇古物調查記錄計畫；寺廟宗教科儀普查表（安南區冊）</div>
+<div class="ed">戴文鋒 2012；台南市文化協會 2008；臺南市政府</div>
+<div class="shoot"><b>要拍：</b>安南區各節。</div>
+<div class="use"><b>用在：</b>安南區表演團體、古物與科儀。</div>
+<div class="small">只在南部的館：成大總圖（909.33 4308）、臺南研究資料館（CH 733.608 2400）；普查表安南區冊還沒查到。</div>
+</div></div></div>
+
+<h2 id="nolib">不在圖書館，要問廟方、學校或作者（20）</h2>
+<p class="small">廟方發送品、學校特刊、手抄本與未出版的稿子。回南部時順路問。</p>
+<div class="card" id="c-x01" data-ids="x01"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">己丑香科大醮典暨代天巡狩出巡九十六村鄉遶境資料冊（2009）</div>
+<div class="loc pend">向誰問：西港慶安宮</div>
+<div class="shoot"><b>要拍：</b>頁 54–63 轎號表：5 號轎是否鎮山宮、玄天宮共轎。</div>
+</div></div></div>
+<div class="card" id="c-x02" data-ids="x02"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">西港慶安宮 2018、2021、2024 香科資料冊、特刊或王醮榜文</div>
+<div class="loc pend">向誰問：西港慶安宮</div>
+<div class="shoot"><b>要拍：</b>完整轎號表、主醮道長、五主會首、分靈廟。</div>
+</div></div></div>
+<div class="card" id="c-x03" data-ids="x03"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">西港玉敕慶安宮沿革（吳應民，1994）</div>
+<div class="loc pend">向誰問：西港慶安宮</div>
+<div class="shoot"><b>要拍：</b>頁 2–14 廟方沿革、境主公廟時期、鯉魚穴。</div>
+</div></div></div>
+<div class="card" id="c-x04" data-ids="x04"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">〈西港慶安宮三年一科王醮與媽祖宮、土城子的淵源〉（林森澤記錄，手抄本）</div>
+<div class="loc pend">向誰問：原件下落待查</div>
+<div class="shoot"><b>要拍：</b>西港一方的請水、請媽祖說法。</div>
+</div></div></div>
+<div class="card" id="c-x05" data-ids="x05"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">太西北極殿歷史誌（1989）</div>
+<div class="loc pend">向誰問：太西北極殿</div>
+<div class="shoot"><b>要拍：</b>天啟六年說與清初碑文說。</div>
+</div></div></div>
+<div class="card" id="c-x06" data-ids="x06"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">大同村鎮安宮沿革（32 頁小冊）</div>
+<div class="loc pend">向誰問：鎮安宮</div>
+<div class="shoot"><b>要拍：</b>鎮安宮全史。</div>
+</div></div></div>
+<div class="card" id="c-x07" data-ids="x07"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">三寮灣東隆宮：1990 庚午科醮典手冊；重建誌；1978 戊午科醮典特刊</div>
+<div class="loc pend">向誰問：東隆宮</div>
+<div class="shoot"><b>要拍：</b>科儀、歷任董事。</div>
+</div></div></div>
+<div class="card" id="c-x08" data-ids="x08"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">金唐殿之美（張明忠，2008）</div>
+<div class="loc pend">向誰問：佳里金唐殿</div>
+<div class="shoot"><b>要拍：</b>外地分靈廟。</div>
+</div></div></div>
+<div class="card" id="c-x09" data-ids="x09"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">滿門忠烈垂千古：南宋文學家謝枋得的故事（2012）</div>
+<div class="loc pend">向誰問：外渡頭厚德宮</div>
+<div class="shoot"><b>要拍：</b>乾隆元年創建說與謝枋得說。</div>
+</div></div></div>
+<div class="card" id="c-x10" data-ids="x10"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">三元宮沿革誌（2011）</div>
+<div class="loc pend">向誰問：麻豆三元宮</div>
+<div class="shoot"><b>要拍：</b>歷次修建、管理人與夜祭。</div>
+</div></div></div>
+<div class="card" id="c-x11" data-ids="x11"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">開基海埔池王府沿革誌；池王府沿革誌；池王府演義</div>
+<div class="loc pend">向誰問：海埔池王府</div>
+<div class="shoot"><b>要拍：</b>頁 27 進香年、重建年三說。</div>
+</div></div></div>
+<div class="card" id="c-x12" data-ids="x12"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">普庵寺專輯</div>
+<div class="loc pend">向誰問：小埤頭普庵寺</div>
+<div class="shoot"><b>要拍：</b>〈普庵寺沿革〉。</div>
+</div></div></div>
+<div class="card" id="c-x13" data-ids="x13"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">頂山玉敕代天府 1984、1996 五朝清醮紀念特刊</div>
+<div class="loc pend">向誰問：頂山代天府</div>
+<div class="shoot"><b>要拍：</b>頂山村沿革、兩科醮典、主委名單。</div>
+</div></div></div>
+<div class="card" id="c-x14" data-ids="x14"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">七股市場南千宮三王爺傳奇（黃名宏）</div>
+<div class="loc pend">向誰問：作者或南千宮</div>
+<div class="shoot"><b>要拍：</b>三王爺傳說與建廟。</div>
+</div></div></div>
+<div class="card" id="c-x15" data-ids="x15"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">水族陣誌（李和倬，2009）</div>
+<div class="loc pend">向誰問：西港南海村城隍境主公管理委員會</div>
+<div class="shoot"><b>要拍：</b>頁 20 南海埔水族陣成立經過。</div>
+</div></div></div>
+<div class="card" id="c-x16" data-ids="x16"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">土城國小創校百週年校慶特刊（2023）</div>
+<div class="loc pend">向誰問：土城國小或校友會</div>
+<div class="shoot"><b>要拍：</b>城西分班設立年、擊鼓樂團名次。</div>
+</div></div></div>
+<div class="card" id="c-x17" data-ids="x17"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">蔡草如寺廟彩繪作品調查（2020）</div>
+<div class="loc pend">向誰問：臺南市文化資產管理處</div>
+<div class="shoot"><b>要拍：</b>蔴荳水堀頭地理復興圖在代天府哪一棟。</div>
+</div></div></div>
+<div class="card" id="c-x18" data-ids="x18"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">敘說檨林（杜茂樹，2011）</div>
+<div class="loc pend">向誰問：檨林社區發展協會</div>
+<div class="shoot"><b>要拍：</b>檨仔林沿革與宋江陣。</div>
+</div></div></div>
+<div class="card" id="c-x19" data-ids="x19"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">日落北門映鹽田（王碧財，未出版）</div>
+<div class="loc pend">向誰問：先確認有沒有存本</div>
+<div class="shoot"><b>要拍：</b>北門鹽工口述。</div>
+</div></div></div>
+<div class="card" id="c-x20" data-ids="x20"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">李宗信等〈臺江內海的聚落、族群與環境〉（2016 研討會，未出版）</div>
+<div class="loc pend">向誰問：作者或中研院臺史所</div>
+<div class="shoot"><b>要拍：</b>曾文溪第四次改道引的 1907 年報導。</div>
+</div></div></div>
+
+<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
+<script>
+(function(){
+  var KEY='pai-1207-unk';var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var cards=document.querySelectorAll('.card[data-ids]');
+  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 項已勾';}
+  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
+  render();
+})();
+</script>
+</body></html>

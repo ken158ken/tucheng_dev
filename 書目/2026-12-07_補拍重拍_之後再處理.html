@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>補拍與重拍（之後再處理）</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--soft:#e4f1f0;--ok:#2e7d4f;--oksoft:#e3f1e8;--warn:#8a5a00;--warnsoft:#fff1d6;--no:#b3261e;--nosoft:#f6dede}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header{padding:16px 0 6px}h1{font-size:1.4rem;margin:0 0 4px;line-height:1.3}.sub{color:var(--muted);font-size:.9rem;margin:0}
+h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:56px}
+h3{font-size:1.02rem;margin:16px 0 6px;scroll-margin-top:56px}h4{font-size:.96rem;margin:12px 0 4px}
+p{margin:6px 0}ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+a{color:var(--accent)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+nav.jump a{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.small{font-size:.86rem;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+label.chk input{width:22px;height:22px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--accent)}
+label.chk.done{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;scroll-margin-top:56px}
+.card.done{opacity:.5}
+.card .top{display:flex;gap:10px;align-items:flex-start}.card .top>div{min-width:0;flex:1}
+.card input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.card .title{font-weight:700;font-size:1.02rem;line-height:1.35}
+.ed{font-size:.86rem;color:var(--muted)}
+.src{border-left:3px solid var(--line);padding:2px 0 2px 9px;margin:8px 0}
+.lib{font-size:.8rem;font-weight:700;color:var(--accent)}
+.call{display:inline-block;margin:4px 0 2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;background:var(--warnsoft);border:2px solid var(--warn);padding:2px 8px;border-radius:8px;user-select:all;word-break:break-all;max-width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:#eee}
+.ok{background:var(--oksoft);color:var(--ok)}.no{background:var(--nosoft);color:var(--no)}.chk{background:var(--warnsoft);color:var(--warn)}.new{background:var(--soft);color:var(--accent)}
+label.chk{background:none;color:inherit}
+.pri{font-weight:800;letter-spacing:1px;font-size:.95rem}.p3{color:var(--no)}.p2{color:var(--accent)}.p1,.p0{color:var(--muted)}
+.shoot{font-size:.94rem;margin-top:6px}.shoot b{color:var(--accent)}
+.topic{font-size:.86rem;color:var(--muted);margin-top:4px}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.loc a{font-weight:600}
+details{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.card details{border:none;padding:0;background:none}
+summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--accent)}
+.p2{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px;font-size:.9rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f3eedf;padding:1px 4px;border-radius:4px;word-break:break-all}
+ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.progress{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:9px 14px;font-size:.93rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.88rem}
+
+.card .title .pri{margin-left:4px;white-space:nowrap}.card .call{font-size:1.05rem}.card .loc{margin:3px 0}.card .small code{font-size:.85em}.pri.p2{border:0;padding:0;margin:0 0 0 4px;font-size:.95rem}.rp{border-collapse:collapse;font-size:.86rem;width:100%}.rp th,.rp td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.rp th{background:#f3eedf}.rp code{font-size:.8em}.no{display:inline-block;min-width:2.6em;color:var(--accent);font-weight:800}.call.none{background:#eee;border-color:#999;color:#555;font-family:inherit}.warnbox{background:var(--warnsoft);border:2px solid var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}.wrap table{font-size:.9rem}.tn table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}.tn th,.tn td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.tn th{background:#f3eedf}.tn .box{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:8px 0}.tn .wrap{overflow-x:auto}
+.loc.pend{color:var(--warn);background:var(--warnsoft)}.card .title a{color:inherit}.rp td code{font-size:.78em}.tag.red{background:var(--nosoft);color:var(--no)}
+
+.lvl{font-size:.92rem;color:var(--muted);margin:14px 0 4px;font-weight:700;border-left:4px solid var(--accent);padding-left:8px}.use{font-size:.92rem;margin-top:3px}.use b{color:var(--ok)}.fixlist,.plain{font-size:.94rem}.plain li{margin:4px 0}.card .title{font-size:1rem}.cnt{font-size:.86rem;color:var(--muted);font-weight:400}</style></head><body><div class="wrap">
+<header><h1>補拍與重拍（之後再處理）</h1>
+<p class="sub">之前拍過的書裡模糊、手遮或漏拍的頁，共 32 項。不急，有些不是很重要；去圖書館時先拍全新的書，這一頁有空再看。最後更新 2026-12-07。<a href="../index.html">回交接網頁首頁</a></p>
+</header>
+<nav class="jump"><a href="#fix">補拍 32</a><a href="#tips">拍法</a></nav>
+<h2 id="fix">只缺幾頁、要補拍的（32）</h2>
+<p class="small">之前拍過的書裡模糊、手遮或漏拍的頁。</p>
+<h3 class="lvl">國圖（9）</h3>
+<div class="card" id="c-fg01" data-ids="fg01"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門聖母廟土城香：鹿耳門媽香・五府千歲醮（謝奇峰、吳明勳，2024）</div>
+<div class="loc">索書號 <span class="call">272.71 8256</span><br><span class="small">2 樓中文新書區（開架）</span></div>
+<div class="shoot"><b>要拍：</b>近拍：頁 16 剪報、40 地圖房名小字、46、52、57 註 51、63、71 註 75、124–125、130–131 路線圖（人名那幾格放大拍）。</div>
+<div class="use"><b>用在：</b>郭□鎮、郭闖、阮氏□、鄭□幾個人名首字，與 2024 路線圖上的宮名。</div>
+<div class="small">國台圖也有（272.71 1201-2 113）。</div>
+</div></div></div>
+<div class="card" id="c-fg02" data-ids="fg02"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門聖母廟土城香：陣頭文化（顏大鎰等，2024）</div>
+<div class="loc">索書號 <span class="call">272.71 8276:2</span><br><span class="small">2 樓中文新書區（開架）</span></div>
+<div class="shoot"><b>要拍：</b>作者序頁 2–5、頁 22–23。</div>
+<div class="use"><b>用在：</b>補齊陣頭一書的序與缺頁。</div>
+<div class="small">國台圖 272.71 1201-3 113。</div>
+</div></div></div>
+<div class="card" id="c-fg03" data-ids="fg03"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">正統鹿耳門聖母廟媽祖信仰脈絡研究（陸昕慈，2024）</div>
+<div class="loc">索書號 <span class="call">272.71 8462:3</span><br><span class="small">2 樓中文新書區（開架）</span></div>
+<div class="shoot"><b>要拍：</b>頁 78–79，以及先前 4 張頁碼沒入鏡的那幾頁（這次讓頁碼入鏡）。</div>
+<div class="use"><b>用在：</b>1913 王船說法的主要來源，轉引沿革誌頁 60–61。</div>
+<div class="small">國台圖 272.71 1201 113。</div>
+</div></div></div>
+<div class="card" id="c-fg04" data-ids="fg04"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">鹿耳門寄普：附三郊開鑿溪筏港（郭清林）</div>
+<div class="loc">索書號 <span class="call">1978 初版 733.9/127 8437</span><br><span class="small">中文正本倉儲區（兩週前填單）</span></div>
+<div class="shoot"><b>要拍：</b>1978 初版的目次；1979 第三版的版權頁與版次頁在臺大（271.932 0017 1979，總圖 4 樓開架）。</div>
+<div class="use"><b>用在：</b>全書已有 1979 第三版掃描本，只差版本資訊。</div>
+</div></div></div>
+<div class="card" id="c-fg05" data-ids="fg05"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲上白礁：儀式、歷史與傳承（李豐楙總主編，2026）</div>
+<div class="loc">索書號 <span class="call">272.72 8227</span></div>
+<div class="shoot"><b>要拍：</b>頁 36–39、68–69、250–252、260–261、264–265。</div>
+<div class="use"><b>用在：</b>原照片不確定字多。</div>
+</div></div></div>
+<div class="card" id="c-fg06" data-ids="fg06"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">佳里昭清宮志（許献平總編輯，2026）</div>
+<div class="loc pend">國圖（索書號現場查）</div>
+<div class="shoot"><b>要拍：</b>頁 466、470–471。</div>
+<div class="use"><b>用在：</b>鎮西宮 1971 年諭示建祠一段；470–471 有字被遮。</div>
+<div class="small">頁 443 已從照片讀出，不必再拍。</div>
+</div></div></div>
+<div class="card" id="c-fg07" data-ids="fg07"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">台南七股：癸卯年龍山宮五朝祈安清醮暨水醮火醮紀念專輯（2024）</div>
+<div class="loc pend">國圖（索書號現場查）</div>
+<div class="shoot"><b>要拍：</b>頁 84–85、94–95。</div>
+<div class="use"><b>用在：</b>原照片模糊。</div>
+</div></div></div>
+<div class="card" id="c-fg08" data-ids="fg08"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">走出歷史悲情 迎向千禧曙光（臺南縣政府，民 89）</div>
+<div class="loc">索書號 <span class="call">733.2913 8445</span></div>
+<div class="shoot"><b>要拍：</b>縣長序、頁 39（楊永享、楊協勝兩列正拍）。</div>
+<div class="use"><b>用在：</b>縣長序整頁模糊。</div>
+</div></div></div>
+<div class="card" id="c-fg09" data-ids="fg09"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">安順再起：汞與戴奧辛污染的終結（臺南市環保局，2024）</div>
+<div class="loc">索書號 <span class="call">445.9 8579:2</span></div>
+<div class="shoot"><b>要拍：</b>照片 20261031_113621 那一頁（頁碼沒入鏡，翻到對應頁補拍）。</div>
+<div class="use"><b>用在：</b>模糊。</div>
+</div></div></div>
+<h3 class="lvl">國台圖（22）</h3>
+<div class="card" id="c-ft01" data-ids="ft01"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">熱蘭遮城日誌（江樹生譯註，2024 新版）</div>
+<div class="loc">索書號 <span class="call">733.25 3142 113 v.1–10</span><br><span class="small">三樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>第 4 冊頁 210–211、第 9 冊頁 142–143（最要緊）。第 1 冊頁 358、379–380；第 2 冊頁 96、120、172；第 6 冊頁 166、208–209；第 7 冊頁 284–285、版權頁；第 9 冊版權頁、序 i–viii、頁 534 以後；第 10 冊序 i–viii、凡例、頁 299 以後索引。順便翻：第 1 冊頁 98、第 4 冊頁 296、第 5 冊頁 160、第 6 冊頁 168、293、第 7 冊頁 98、127–131、316、385、第 8 冊頁 143、第 9 冊頁 83 註 55、106、156、432。</div>
+<div class="use"><b>用在：</b>荷治摩擦紀錄最後兩筆沒對過照片的條目；人頭稅、天災年表幾處年份與數字。</div>
+<div class="small">第 6–10 冊 11/08 借回、借期到 12/08，還在手上的話還書前先拍。國圖也有（733.25 8336 113）。</div>
+</div></div></div>
+<div class="card" id="c-ft02" data-ids="ft02"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">鹿耳門聖母廟土城仔香（周宗楊、吳明勳，2016）</div>
+<div class="loc">索書號 <span class="call">733.9614 7734A 105</span><br><span class="small">六樓臺灣資料圖書區 II（限館內）</span></div>
+<div class="shoot"><b>要拍：</b>版權頁；頁 34–39；頁 146–175 第四章第六節〈王醮科儀〉整節；其餘未拍頁 60、62–64、66–68、78–79、84–87、89–91、96–98、102–103、107–110、113–114、131–134、136–137；頁 181。</div>
+<div class="use"><b>用在：</b>土城仔香最完整的專書，補齊後土城香各科詞條可全部直接引用；手轎押瘟的細節在王醮科儀一節。</div>
+<div class="small">國圖也有（733.9/127.4 8626）。</div>
+</div></div></div>
+<div class="card" id="c-ft03" data-ids="ft03"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">鹿耳門天后宮送迎神儀典（黃文博，2016）</div>
+<div class="loc">索書號 <span class="call">733.4618 4404 105</span><br><span class="small">六樓臺灣資料圖書區 II</span></div>
+<div class="shoot"><b>要拍：</b>版權頁頁 174；頁 115（表 4-2 缺字、林中信姓名）、77、110；未拍頁 6–7、51、53–56、71、79–81、102、104、114、117、121–123、128–133、136、142、154–155、159–161、164–165、172。</div>
+<div class="use"><b>用在：</b>天后宮送迎神與迎神祭詞條直接引頁碼。</div>
+<div class="small">ISBN 與出版年月已從官方頁面補到。國圖 733.9/127.4 8363-12。</div>
+</div></div></div>
+<div class="card" id="c-ft04" data-ids="ft04"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">回首鹿耳門：紀念鄭成功復台 333 週年（林文漲）</div>
+<div class="loc">索書號 <span class="call">733.961 4403 83</span><br><span class="small">三樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 52、53、56（被手遮住）、109 首行、112–113、131、158–159（古圖小字近拍）。</div>
+<div class="use"><b>用在：</b>鹿耳門位置的古圖小字與天后宮一方說法。</div>
+<div class="small">國圖有三版電子檔可在館內下載，頁碼可能和已拍的二版不同；下載後對得上就不用補拍。</div>
+</div></div></div>
+<div class="card" id="c-ft05" data-ids="ft05"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">行踏台江，地號名講古（劉正元、吳玲青，台江處 2019）</div>
+<div class="loc">索書號 <span class="call">733.9613 7211 108</span><br><span class="small">三樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>第二章扉頁跨頁、頁 78–79、94–95（虎尾寮宋江陣段）、183 中段、186–189。</div>
+<div class="use"><b>用在：</b>台江處官方的地名書，地名正規化依據。</div>
+</div></div></div>
+<div class="card" id="c-ft06" data-ids="ft06"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">西港仔刈香：一個傳統王醮的數位紀錄（謝國興等，2017）</div>
+<div class="loc">索書號 <span class="call">272.93 0467 106</span><br><span class="small">二樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 50–51、56–59、62–63、172–173、180–181、240–241、376–381（八家將前半）、456–457。</div>
+<div class="use"><b>用在：</b>西港香的主要學術紀錄。</div>
+</div></div></div>
+<div class="card" id="c-ft07" data-ids="ft07"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺灣縣志（陳文達纂，臺灣歷史文獻叢刊本，1993）</div>
+<div class="loc pend">國台圖（索書號現場查，10/31 在這館拍的）</div>
+<div class="shoot"><b>要拍：</b>頁 66 重拍（右頁下半失焦）。</div>
+<div class="use"><b>用在：</b>暴日表有 14 個字看不清，目前依線上全文補。</div>
+</div></div></div>
+<div class="card" id="c-ft08" data-ids="ft08"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">硬箍起來：西港刈香的宋江系統武陣（謝國興，2023）</div>
+<div class="loc">索書號 <span class="call">991.87 0467 112</span><br><span class="small">三樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 22–25（最優先）、144–152、8–10、68–72、126–132；頁 51 紅紙榜整列近拍；版權頁近拍；頁 12、28、32、44、47–49、52、54、86–89、156–163。</div>
+<div class="use"><b>用在：</b>學甲寮宋江陣與土城香武陣一段；紅紙榜人名。</div>
+</div></div></div>
+<div class="card" id="c-ft09" data-ids="ft09"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">佳里金唐殿蕭壠香（黃文博，2014）</div>
+<div class="loc">索書號 <span class="call">733.9614 4404-8 103</span><br><span class="small">六樓臺灣資料圖書區 II</span></div>
+<div class="shoot"><b>要拍：</b>頁 113–115、150–163（部分）、194–201、203–205；表 2-1 B19 之後一頁；第十一角「牛角仔／半角仔」所在頁（頁 134 等）近拍。</div>
+<div class="use"><b>用在：</b>蕭壠香詞條的缺頁與地名用字。</div>
+<div class="small">國資圖電子書平台可借全書 PDF。</div>
+</div></div></div>
+<div class="card" id="c-ft10" data-ids="ft10"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南瀛野鳥誌（陳加盛，2001）</div>
+<div class="loc pend">國台圖條碼 31111011101738</div>
+<div class="shoot"><b>要拍：</b>頁 308–331 附錄二〈南瀛野鳥名錄〉、頁 332 起索引、版權頁、封底。</div>
+<div class="use"><b>用在：</b>11/19 只拍到頁 307；名錄用來補各鳥種的居留狀態，版權頁補書目。</div>
+</div></div></div>
+<div class="card" id="c-ft11" data-ids="ft11"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲上白礁暨刈香（黃文博，2014）</div>
+<div class="loc">索書號 <span class="call">733.9614 4404-6 103</span><br><span class="small">六樓臺灣資料圖書區 II</span></div>
+<div class="shoot"><b>要拍：</b>頁 69 註 19（底緣被切）、頁 10（右緣缺字）。</div>
+<div class="use"><b>用在：</b>補兩處缺字。</div>
+</div></div></div>
+<div class="card" id="c-ft12" data-ids="ft12"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">藝陣傳神：臺灣傳統民俗藝陣（黃文博主編）</div>
+<div class="loc">索書號 <span class="call">991.87 4404 104</span><br><span class="small">六樓本土教育資源專區</span></div>
+<div class="shoot"><b>要拍：</b>頁 88–89 近拍（郭大清條「菝」前一字）；頁 208–238 參章正文。</div>
+<div class="use"><b>用在：</b>郭大清條引文；新營、楠西各節。</div>
+<div class="small">國圖 線 991.87 8363。</div>
+</div></div></div>
+<div class="card" id="c-ft13" data-ids="ft13"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">聽見台江天籟：臺灣暗蟬（台江處，2020）</div>
+<div class="loc">索書號 <span class="call">387.764 1170 109</span><br><span class="small">三樓青少年圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 54、88–91 優先；其餘未拍頁 9–10、14、18、24–25、28、30–32、36、40、44–47、50、58、64–66、70、76、82。</div>
+<div class="use"><b>用在：</b>若蟲在地下的年數、城西防風林與四草大橋賞蟬點。</div>
+<div class="small">台江處官方出版品。</div>
+</div></div></div>
+<div class="card" id="c-ft14" data-ids="ft14"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">島嶼DNA（陳耀昌，2015）</div>
+<div class="loc">索書號 <span class="call">078 7596 104</span><br><span class="small">二樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 149–164〈陳澤與陳永華〉〈大眾廟與大將廟〉（尤其文末原刊出處註）；版權頁。</div>
+<div class="use"><b>用在：</b>陳澤托名說最早刊在哪裡。</div>
+</div></div></div>
+<div class="card" id="c-ft15" data-ids="ft15"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲慈濟宮史（李雄揮）</div>
+<div class="loc">索書號 <span class="call">272.097 4045 111</span><br><span class="small">六樓臺灣資料圖書區 I</span></div>
+<div class="shoot"><b>要拍：</b>頁 56–57 附錄〈慈濟宮緣業碑記〉；版權頁與作者簡介。</div>
+<div class="use"><b>用在：</b>碑記整頁辨識失敗；核對李雄揮／李雄輝。</div>
+<div class="small">碑文在國圖「臺灣記憶」有全文，可先對。</div>
+</div></div></div>
+<div class="card" id="c-ft16" data-ids="ft16"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南瀛歷史、社會與文化 VII：臺南港市與周邊</div>
+<div class="loc">索書號 <span class="call">733.9652 4414 v.7</span><br><span class="small">六樓臺灣資料圖書區 II</span></div>
+<div class="shoot"><b>要拍：</b>頁 290–291（手晃）；要引考古細節時再補頁 53–79。</div>
+<div class="use"><b>用在：</b>補一張手晃的跨頁。</div>
+</div></div></div>
+<div class="card" id="c-ft17" data-ids="ft17"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">臺南四草大眾廟誌：四草大眾廟開發史（許政雄，2014）</div>
+<div class="loc">索書號 <span class="call">272.097 0814 103</span><br><span class="small">二樓中文圖書區（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>頁 90（確認是不是空白頁）。</div>
+<div class="use"><b>用在：</b>確認即可。</div>
+</div></div></div>
+<div class="card" id="c-ft18" data-ids="ft18"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">安定長興宮瘟王祭（陳冠傑，2020）</div>
+<div class="loc pend">國台圖有藏（索書號現場看書背）</div>
+<div class="shoot"><b>要拍：</b>版權頁、書背索書號。</div>
+<div class="use"><b>用在：</b>書目詞條的出版資訊。</div>
+<div class="small">國圖 733.9/129.9/125.4 8729。</div>
+</div></div></div>
+<div class="card" id="c-ft19" data-ids="ft19"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">佳里鎮金唐殿（黃文博、凃順從，1995）</div>
+<div class="loc">索書號 <span class="call">733.9654 4302-2 v.4</span><br><span class="small">三樓（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>版權頁（翻拍最後一張是攝影者簡介）。</div>
+<div class="use"><b>用在：</b>補出版月份與 ISBN。</div>
+<div class="small">線上 PDF 最後一頁有 CIP（含 ISBN），先看那份，缺月份再拍。</div>
+</div></div></div>
+<div class="card" id="c-ft20" data-ids="ft20"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">南瀛藝陣誌（陳丁林，1997）</div>
+<div class="loc">索書號 <span class="call">733.9654 4302-3 v.1</span><br><span class="small">三樓（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>版權頁。</div>
+<div class="use"><b>用在：</b>補 ISBN 與出版月份。</div>
+<div class="small">線上 PDF 最後兩頁有 CIP 與版權頁，先看那份，看不到再拍。</div>
+</div></div></div>
+<div class="card" id="c-ft21" data-ids="ft21"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">戰後臺灣政治案件：李媽兜案史料彙編（歐素瑛編，2008）</div>
+<div class="loc">索書號 <span class="call">733.29 6243 v.4</span><br><span class="small">三樓（可外借）</span></div>
+<div class="shoot"><b>要拍：</b>封面（原照片反光）。</div>
+<div class="use"><b>用在：</b>書目詞條的封面資訊。</div>
+<div class="small">國史館官網有清楚的封面圖，可先用那張。</div>
+</div></div></div>
+<div class="card" id="c-ft22" data-ids="ft22"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">行政院環境保護署環境檢驗所 20 週年所慶研討會論文集</div>
+<div class="loc">索書號 <span class="call">445.9807 2171-2 99</span><br><span class="small">六樓臺灣資料圖書區 I</span></div>
+<div class="shoot"><b>要拍：</b>版權頁。</div>
+<div class="use"><b>用在：</b>安順廠環境調查的出處。</div>
+</div></div></div>
+<h3 class="lvl">館藏地待查（1）</h3>
+<div class="card" id="c-fu01" data-ids="fu01"><div class="top"><input type="checkbox" aria-label="已拍"><div>
+<div class="title">學甲鎮慈濟宮（黃文博、凃順從，1995）</div>
+<div class="loc pend">11/28 在哪一館拍的就回哪一館</div>
+<div class="shoot"><b>要拍：</b>書頁 8–9（發展歷程從頁 10 才有拍到）。</div>
+<div class="use"><b>用在：</b>學甲慈濟宮發展歷程的開頭。</div>
+<div class="small">同套的《佳里鎮金唐殿》臺南研究資料庫有全書 PDF，這本也可以先上去查。</div>
+</div></div></div>
+
+<h2 id="tips">拍法</h2>
+<ol class="plain">
+<li>先拍封面，再拍版權頁、目錄頁，最後拍要的頁；一本一個資料夾。</li>
+<li>每張讓頁碼入鏡，跨頁兩邊的頁碼都要拍到。</li>
+<li>手指壓在頁邊空白處，不要壓到字。</li>
+<li>名單、轎號表、路線圖整頁拍，再對小字近拍一張。</li>
+<li>期刊多拍該期封面與目次，用來確定卷期。</li>
+</ol>
+</div>
+<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
+<script>
+(function(){
+  var KEY='pai-1207-fix';var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var cards=document.querySelectorAll('.card[data-ids]');
+  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 項已勾';}
+  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
+  render();
+})();
+</script>
+</body></html>
