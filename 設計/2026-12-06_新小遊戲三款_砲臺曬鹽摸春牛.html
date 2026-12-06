@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新小遊戲三款：砲臺、曬鹽、摸春牛（待辦規格）</title><style>
+:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--mute:#6b6458;--line:#e6dfd0;--acc:#1f8a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--line);padding-bottom:4px;scroll-margin-top:52px}
+.sub{color:var(--mute);font-size:.9rem}.box{background:#f3eedf;border-radius:10px;padding:10px 14px;margin:10px 0}
+ol{padding-left:1.3em}ol ol{margin:.2em 0}a{color:var(--acc);overflow-wrap:anywhere}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.it input{margin-top:.45em;width:18px;height:18px;flex:none}.it h3{margin:0;font-size:1rem}.it p{margin:.2em 0;font-size:.92rem}.it ol{font-size:.92rem;margin:.2em 0}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:.78rem;margin-left:4px;background:#e5ecf3;color:#3b5a78}.tag.hot{background:#fff1d6;color:#8a5a00}
+.it.ck{opacity:.55}.w{color:var(--mute);font-size:.88rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:6px 0}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}th{background:#f3eedf}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}nav.jump a{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.86rem;white-space:nowrap}
+</style></head><body><main>
+<h1>新小遊戲三款：砲臺、曬鹽、摸春牛</h1>
+<p class="sub">更新：2026-12-06。待辦，還沒開始做。</p>
+<p class="sub">這一頁把你 12/6 講的三款小遊戲記成規格，等你說開工再做。你的原話放在前面，我補的做法和要你決定的事放在後面。<a href="../index.html">回交接網頁首頁</a></p>
+<nav class="jump"><a href="#cannon">砲臺</a><a href="#salt">曬鹽</a><a href="#ox">摸春牛</a><a href="#common">共通做法</a><a href="#ask">要你決定的</a></nav>
+
+<h2 id="cannon">一、砲臺</h2>
+<div class="box">
+<h3>你說的</h3>
+<ol>
+<li>不計分、好玩就好。有砲的詞條都可以放這個遊戲（四草砲臺；熱蘭遮城、赤崁樓如果有砲也放），打的是那座砲臺當年對應的外敵，只是被打的人衣服不一樣。敵人可以簡單畫。</li>
+<li>玩的人可以調整砲的方向和角度，有瞄準的靶心提示。</li>
+<li>要先填火藥、裝引信這些動作才能開砲。裝填大概 5 到 10 秒，每次隨機。</li>
+<li><strong>膛炸</strong>：每次開砲有機率膛炸。膛炸就直接結束，除非重新整理瀏覽器，不然不能再玩。膛炸時整個畫面大爆炸，含大震動和紅色閃光。網頁照樣可以繼續看。</li>
+<li><strong>再次檢查</strong>的按鈕：可以反覆按，每次要等 5 到 10 秒。結果有兩種：「檢查無誤」（膛炸機率不變）或「檢查成功」（機率降低一點點，零點幾個百分點）。</li>
+<li>打到敵人，敵人就消失。</li>
+</ol>
+</div>
+<div class="box">
+<h3>我補的做法</h3>
+<ol>
+<li><strong>流程</strong>：清膛 → 填火藥 → 裝彈 → 插引信 →（可選）再次檢查 → 瞄準 → 點火。每一步是一顆按鈕加一條進度條，做完才亮下一步。步驟名稱照當時前膛砲的實際程序寫，做之前回詞條和文獻確認用語。</li>
+<li><strong>瞄準</strong>：兩個滑桿（方向、仰角），畫面上有一條預估的彈道虛線和靶心。敵人會慢慢移動，所以要抓提前量。</li>
+<li><strong>膛炸機率</strong>：起始值、每次檢查降多少、最低降到多少，都做成可調的數字。先給一組預設：起始 8%，「檢查成功」每次降 0.3 到 0.8 個百分點，最低 1%；「檢查無誤」和「檢查成功」各半。你覺得太高太低再調。畫面上顯示目前的膛炸機率。</li>
+<li><strong>膛炸後</strong>：遊戲區變成一片焦黑，寫一句當時砲手的下場和「重新整理頁面可以再來一次」。狀態只記在這一頁的記憶體裡，重新整理就重來，不會跨頁記住。</li>
+<li><strong>敵人怎麼配</strong>：每座砲臺的敵人、年代、衣著，照站上那一條詞條寫的史實配，一座一份設定檔。四草砲臺是道光年間為防英軍而築；熱蘭遮城要看是哪一段（荷蘭人守、鄭軍攻）；赤崁樓（普羅民遮城）同理。<strong>史實沒寫到有開過砲的，就不放。</strong>這一點要先逐座查詞條，不能憑印象。</li>
+<li><strong>閃光要節制</strong>：全螢幕紅閃和震動對光敏感的人有風險。紅閃限制在一秒內不超過三次、總共不超過一秒半；系統設定「減少動態效果」的人改成一張靜態的爆炸畫面，不閃不震。</li>
+<li>不畫血腥。被打到的敵人是倒下後淡出，或船沉下去。</li>
+</ol>
+</div>
+
+<h2 id="salt">二、曬鹽</h2>
+<div class="box">
+<h3>你說的</h3>
+<ol>
+<li>放在鹽田的詞條。比較貼近真實鹽田的流程，但每個階段幾秒鐘就完成，因為真的曬鹽太久了。</li>
+<li>從引入海水開始，曬乾、推鹽這些繁雜的工作都要做。</li>
+<li>有處理雜草的環節，例如鹽定要拔一下；下雨要怎麼處理也要有。</li>
+<li>精鍊要看那個鹽田有沒有精鍊製程。只做粗鹽的就單純收鹽、賣錢。</li>
+<li>錢可以累積，重新整理瀏覽器就歸零。</li>
+</ol>
+</div>
+<div class="box">
+<h3>我補的做法</h3>
+<ol>
+<li><strong>階段</strong>（照瓦盤、土盤鹽田的實際程序，做之前回鹽田各詞條和《南瀛鹽業誌》等文獻核對用語與順序）：開水門引海水 → 大蒸發池 → 小蒸發池（鹵水變濃）→ 結晶池 → 結晶 → 耙鹽、推鹽 → 堆成鹽堆 → 挑鹽、收倉 → 賣出。畫面是幾格池子，鹵水顏色隨濃度變深，旁邊顯示濃度（波美度）。</li>
+<li><strong>要動手的事</strong>：開關水門（開太久會淹、太早關鹵水不夠）、把鹵水往下一格放、耙鹽（滑鼠或手指來回推）、拔鹽定和雜草（冒出來要點掉，放著會讓收成變少）。</li>
+<li><strong>下雨</strong>：隨機出現烏雲預告，幾秒後下雨。來得及的話可以趕快把鹵水收進鹵缸（保住濃度）、把鹽堆蓋起來；來不及鹵水就被沖淡，要多曬一輪。這是鹽工最怕的事，站上鹽工的口述有提到，做的時候把口述原句放在旁邊。</li>
+<li><strong>賣錢</strong>：收成的鹽照重量和等級算錢。價格和單位照該鹽田那個年代的寫法（日治是專賣局收購、戰後是臺鹽），查得到實際收購價就用，查不到就不寫實際數字、只用「一擔」「一堆」當單位。</li>
+<li><strong>各鹽田的差別</strong>：一座鹽田一份設定檔。瓦盤或土盤、有沒有洗滌或精鍊（例如北門有洗滌鹽工廠、安順有精鹽）、年代和收購單位。沒有精鍊製程的就到收鹽賣錢為止。</li>
+<li>錢只記在這一頁的記憶體裡，重新整理歸零；不做排行榜。</li>
+</ol>
+</div>
+
+<h2 id="ox">三、摸春牛</h2>
+<div class="box">
+<h3>你說的</h3>
+<ol>
+<li>聖母廟有，其他廟有的話也放。</li>
+<li>春牛通常是金色的牛（雖然掉漆的地方裡面不是金色）。可以用手點、摸，然後跳出祝福語。</li>
+</ol>
+</div>
+<div class="box">
+<h3>我補的做法</h3>
+<ol>
+<li>一頭金色的春牛，可以用滑鼠或手指摸。<strong>摸不同部位出不同的吉祥話</strong>：民間有「摸牛頭、摸牛角、摸牛嘴、摸牛肚、摸牛尾」各自的順口溜，做之前查聖母廟自己的說法和站上元宵迎春牛那一條的出處，以廟方的版本為準；查不到廟方版本的部位就不放。</li>
+<li>被摸很多次的地方會慢慢掉漆，露出底下的顏色。這是你提到的細節，剛好可以做成小彩蛋。</li>
+<li>祝福語每次從該部位的幾句裡隨機出一句，旁邊小字寫出處。</li>
+<li>這一款最簡單，可以最先做，也適合放在首頁那一排（上香、燒金紙、擲筊）旁邊；要不要放首頁由你決定。</li>
+</ol>
+</div>
+
+<h2 id="common">三款共通的做法</h2>
+<div class="box">
+<ol>
+<li>都收進「小遊戲與動畫」那一頁，也放在各自的詞條裡。詞條裡預設是一張靜態的封面加「開始」按鈕，按了才載入遊戲，不拖慢詞條。</li>
+<li>只有放了遊戲的詞條才載入遊戲程式，其他詞條完全不碰（天氣動畫那次學到的）。</li>
+<li>圖都用程式畫（向量圖），不用外部圖檔和套件，風格跟首頁那幾個小遊戲一致。</li>
+<li>手機可以玩：按鈕夠大、滑桿可以用手指拖。</li>
+<li>中英文都做。吉祥話、口述這類保留原文，英文加一句意思。</li>
+<li>遊戲旁邊都有一小段「這是怎麼回事」，連回詞條裡對應的章節。遊戲是引子，內容還是在詞條。</li>
+</ol>
+</div>
+
+<h2 id="ask">要你決定的</h2>
+<label class="it"><input type="checkbox" data-k="g1"><div><h3>1. 先做哪一款？</h3><p class="w">我的建議順序：摸春牛（最簡單，元宵前可以上）→ 砲臺 → 曬鹽（最複雜）。</p></div></label>
+<label class="it"><input type="checkbox" data-k="g2"><div><h3>2. 砲臺打的是「人」還是「船」？</h3><p class="w">你說的是畫被打的人、衣服不同。四草砲臺對的是海上來的船；我傾向畫船，船上站幾個穿著那個年代衣服的小人，這樣兩邊都顧到。你要直接打人也可以。</p></div></label>
+<label class="it"><input type="checkbox" data-k="g3"><div><h3>3. 膛炸後「不能再玩」要多嚴格？</h3><p class="w">照你說的：重新整理就能再玩。要不要更狠一點，例如同一天內都不能玩（記在瀏覽器裡）？我預設照你說的，不跨頁、不跨日。</p></div></label>
+<label class="it"><input type="checkbox" data-k="g4"><div><h3>4. 摸春牛要不要也放首頁？</h3><p class="w">首頁現在有上香、燒金紙、擲筊。春牛放進去很搭，但首頁是你的風格，你決定。</p></div></label>
+<label class="it"><input type="checkbox" data-k="g5"><div><h3>5. 你記得的細節</h3><p class="w">聖母廟的春牛放在哪裡、什麼時候擺出來、大家怎麼摸、有沒有固定的順口溜；小時候看過的鹽田是怎麼收鹽的。這些你想到就講，我照你講的做，比查書準。</p></div></label>
+<script>
+document.querySelectorAll('input[data-k]').forEach(function(c){var k='tc-games1206-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+var s=function(){c.closest('.it').classList.toggle('ck',c.checked)};s();c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}s()})});
+</script></body></html>
