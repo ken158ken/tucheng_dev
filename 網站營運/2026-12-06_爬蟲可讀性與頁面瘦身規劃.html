@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爬蟲讀不讀得到、頁面太大：檢查與規劃</title><style>
+:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--mute:#6b6458;--line:#e6dfd0;--acc:#1f8a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--line);padding-bottom:4px;scroll-margin-top:52px}
+.sub{color:var(--mute);font-size:.9rem}.box{background:#f3eedf;border-radius:10px;padding:10px 14px;margin:10px 0}
+ol{padding-left:1.3em}ol ol{margin:.2em 0}a{color:var(--acc);overflow-wrap:anywhere}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.it input{margin-top:.45em;width:18px;height:18px;flex:none}.it h3{margin:0;font-size:1rem}.it p{margin:.2em 0;font-size:.92rem}.it ol{font-size:.92rem;margin:.2em 0}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:.78rem;margin-left:4px;background:#e5ecf3;color:#3b5a78}.tag.hot{background:#fff1d6;color:#8a5a00}
+.it.ck{opacity:.55}.w{color:var(--mute);font-size:.88rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:6px 0}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}th{background:#f3eedf}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}nav.jump a{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.86rem;white-space:nowrap}
+</style></head><body><main>
+<h1>爬蟲讀不讀得到、頁面太大：檢查與規劃</h1>
+<p class="sub">更新：2026-12-06。</p>
+<p class="sub">起因是 Gemini 聊天時說它讀不到 robots.txt、llms.txt 和土城仔香那一頁。這一頁是我實測的結果、你要去 Cloudflare 看的兩個地方，以及之後瘦身的規劃。都還沒動手。<a href="../index.html">回交接網頁首頁</a></p>
+<nav class="jump"><a href="#test">實測</a><a href="#cf">你去 Cloudflare 看的</a><a href="#llms">llms.txt</a><a href="#page">長頁瘦身</a><a href="#order">順序</a></nav>
+
+<h2 id="test">實測：主要爬蟲都抓得到</h2>
+<table>
+<tr><th>用什麼身分抓</th><th>robots.txt、llms.txt、土城仔香詞條</th></tr>
+<tr><td>Googlebot、GPTBot、ClaudeBot、Google-Extended</td><td>全部正常</td></tr>
+<tr><td>沒有表明身分的程式（python-requests）</td><td>全部 403，被 Cloudflare 擋下</td></tr>
+</table>
+<div class="box">
+<p>robots.txt 內容正確：全站允許、只擋內網路徑，中英文網站地圖都有列。</p>
+<p>所以 Gemini 遇到的是真的，但擋的是「沒有表明身分的程式」，不是 AI 爬蟲。它聊天時用的抓網頁工具大概屬於這一類；替搜尋和 AI 摘要建索引的正式爬蟲不受影響。</p>
+<p class="w">限制：我是從家裡的網路假扮那些爬蟲，只能證明「光看身分不會被擋」。Cloudflare 另有認來源位址的設定，我從外面測不到，所以要請你到後台看。</p>
+</div>
+
+<h2 id="cf">請你到 Cloudflare 後台看的兩個地方</h2>
+<label class="it"><input type="checkbox" data-k="c1"><div><h3>1. 安全性 → 機器人（Bots）</h3>
+<p>看有沒有一個「封鎖 AI 機器人」（Block AI bots）之類的開關是打開的。打開的話，GPTBot、ClaudeBot 這些正式的 AI 爬蟲會被擋，站上的 llms.txt 就白做了。你要讓 AI 讀得到，就關掉它。</p>
+<p class="w">「機器人攻擊模式」（Bot Fight Mode）開著沒關係，它擋的是沒表明身分的程式，Google 和主要 AI 爬蟲是白名單。</p></div></label>
+<label class="it"><input type="checkbox" data-k="c2"><div><h3>2. 安全性 → 事件（Events）</h3>
+<p>看最近幾天被擋或被挑戰的請求。用「使用者代理程式」篩一下，有沒有出現 Googlebot、Bingbot、GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot。</p>
+<p class="w">沒有出現這些名字就完全不用管。有的話截圖給我，我來看是哪條規則擋的。</p></div></label>
+<label class="it"><input type="checkbox" data-k="c3"><div><h3>3.（有空再看）Search Console → 設定 → 檢索統計資料</h3>
+<p>看 Google 每天抓多少頁、回應碼是不是幾乎都是 200。這是「Google 抓得到」最直接的證據。</p></div></label>
+
+<h2 id="llms">問題一：llms.txt 有 1.1 MB</h2>
+<div class="box">
+<p>llms.txt 是給 AI 讀的網站導覽。站上這份把 4,884 條詞條每一條都列出來、各附一段說明，共 4,915 行、1.1 MB。一般建議是幾十 KB。這麼大，很多抓取工具會因為超過大小上限或逾時而放棄；Gemini 讀不到它，這可能才是主因。</p>
+</div>
+<h3>規劃</h3>
+<ol>
+<li><strong>主檔 llms.txt 縮到 30 KB 以內</strong>：網站是什麼、範圍、怎麼引用；主要入口（首頁、總表、歷史、大事記、書目、來土城玩）；各類別的入口頁與條數；每一類挑最重要的 10 到 20 條（照站上已有的相關度分級，只列和土城仔直接相關的那一級）。</li>
+<li><strong>完整清單搬到 llms-full.txt</strong>：現在這份的內容原樣搬過去，主檔裡放一行連結。這是這類檔案常見的做法。</li>
+<li><strong>再分類別各出一份</strong>（例如廟宇、人物、地名各一檔），每檔幾十到一兩百 KB，主檔列連結。要完整清單的 AI 可以只抓它需要的那一類。</li>
+<li>英文版同樣處理。</li>
+</ol>
+<p class="w">工作量小：改產生 llms.txt 的那支程式就好，不動內容。做完用幾種爬蟲身分再抓一次確認大小。</p>
+
+<h2 id="page">問題二：長詞條的網頁太大</h2>
+<table>
+<tr><th>頁面</th><th>網頁原始大小</th><th>壓縮後（實際傳輸）</th></tr>
+<tr><td>正統鹿耳門聖母廟</td><td>997 KB</td><td>沒量</td></tr>
+<tr><td>土城仔香</td><td>821 KB</td><td>108 KB</td></tr>
+<tr><td>金帥蛋糕麵包店（一般長度）</td><td>127 KB</td><td>沒量</td></tr>
+<tr><td>首頁</td><td>120 KB</td><td>沒量</td></tr>
+</table>
+<div class="box">
+<p>我拆了土城仔香那一頁的 821 KB：</p>
+<ol>
+<li><strong>約 505 KB（六成）是同一份內容的第二份</strong>。這個網站用的框架會把頁面內容再包一份資料放在網頁尾端，給瀏覽器接手互動用。文章越長，這份重複的資料越大。</li>
+<li>約 307 KB 是網頁本身，其中讀者看得到的文字只有 82 KB；其餘是標籤、1,036 個連結、129 個小圖示。</li>
+</ol>
+<p>瀏覽器實際下載的是壓縮後的 108 KB，所以對一般讀者的載入速度影響有限。但抓取工具常用「解壓後的大小」設上限，接近 1 MB 的頁面容易被截斷或放棄。</p>
+</div>
+<h3>規劃（由省事到費工）</h3>
+<ol>
+<li><strong>先量清楚是哪個互動元件造成內容被包第二份</strong>。很可能是前幾天加的長條目收合、閱讀模式與考據模式切換：這類元件把整篇文章包在裡面，文章就會被多帶一份。改成只包按鈕、不包文章，重複的那份會大幅縮小。這一項效益最大。</li>
+<li><strong>自動連結的密度</strong>：一頁 1,036 個連結偏多。同一個詞在同一節只連第一次。</li>
+<li><strong>小圖示</strong>：129 個內嵌圖示改成共用一份、各處引用。</li>
+<li>最長的幾條（聖母廟、土城仔香）已經有「歷史」「建築與文物」「近年活動」這些專文條，主條裡重複的長段落可以改成摘要加連結。這一項會動到內容，要你同意才做。</li>
+</ol>
+<p class="w">目標：最長的頁面降到 400 KB 以下，一般詞條 100 KB 上下。做完第 1 項再量一次，夠了就不必做後面的。</p>
+
+<h2 id="order">建議的順序</h2>
+<ol>
+<li>你先看 Cloudflare 那兩個地方（各一分鐘）。</li>
+<li>llms.txt 瘦身：小改動，可以先做。</li>
+<li>長頁瘦身第 1 項：要建置後實測，和下一次有東西要部署時一起做。</li>
+<li>做完順便重測手機 PageSpeed（這個本來就欠著）。</li>
+</ol>
+<p class="w">這些都不影響 Google 現在的收錄，不急。你說要做我再動手。</p>
+<script>
+document.querySelectorAll('input[data-k]').forEach(function(c){var k='tc-crawl1206-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+var s=function(){c.closest('.it').classList.toggle('ck',c.checked)};s();c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}s()})});
+</script></body></html>
