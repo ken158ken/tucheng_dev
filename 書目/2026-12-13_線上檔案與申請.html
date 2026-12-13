@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>線上檔案與申請</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--soft:#e4f1f0;--ok:#2e7d4f;--oksoft:#e3f1e8;--warn:#8a5a00;--warnsoft:#fff1d6;--no:#b3261e;--nosoft:#f6dede}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header{padding:16px 0 6px}h1{font-size:1.4rem;margin:0 0 4px;line-height:1.3}.sub{color:var(--muted);font-size:.9rem;margin:0}
+h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:56px}
+h3{font-size:1.02rem;margin:16px 0 6px;scroll-margin-top:56px}h4{font-size:.96rem;margin:12px 0 4px}
+p{margin:6px 0}ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+a{color:var(--accent)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+nav.jump a{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.small{font-size:.86rem;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+label.chk input{width:22px;height:22px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--accent)}
+label.chk.done{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;scroll-margin-top:56px}
+.card.done{opacity:.5}
+.card .top{display:flex;gap:10px;align-items:flex-start}.card .top>div{min-width:0;flex:1}
+.card input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.card .title{font-weight:700;font-size:1.02rem;line-height:1.35}
+.ed{font-size:.86rem;color:var(--muted)}
+.src{border-left:3px solid var(--line);padding:2px 0 2px 9px;margin:8px 0}
+.lib{font-size:.8rem;font-weight:700;color:var(--accent)}
+.call{display:inline-block;margin:4px 0 2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;background:var(--warnsoft);border:2px solid var(--warn);padding:2px 8px;border-radius:8px;user-select:all;word-break:break-all;max-width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:#eee}
+.ok{background:var(--oksoft);color:var(--ok)}.no{background:var(--nosoft);color:var(--no)}.chk{background:var(--warnsoft);color:var(--warn)}.new{background:var(--soft);color:var(--accent)}
+label.chk{background:none;color:inherit}
+.pri{font-weight:800;letter-spacing:1px;font-size:.95rem}.p3{color:var(--no)}.p2{color:var(--accent)}.p1,.p0{color:var(--muted)}
+.shoot{font-size:.94rem;margin-top:6px}.shoot b{color:var(--accent)}
+.topic{font-size:.86rem;color:var(--muted);margin-top:4px}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.loc a{font-weight:600}
+details{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.card details{border:none;padding:0;background:none}
+summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--accent)}
+.p2{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px;font-size:.9rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f3eedf;padding:1px 4px;border-radius:4px;word-break:break-all}
+ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.progress{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:9px 14px;font-size:.93rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.88rem}
+
+.card .title .pri{margin-left:4px;white-space:nowrap}.card .call{font-size:1.05rem}.card .loc{margin:3px 0}.card .small code{font-size:.85em}.pri.p2{border:0;padding:0;margin:0 0 0 4px;font-size:.95rem}.rp{border-collapse:collapse;font-size:.86rem;width:100%}.rp th,.rp td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.rp th{background:#f3eedf}.rp code{font-size:.8em}.no{display:inline-block;min-width:2.6em;color:var(--accent);font-weight:800}.call.none{background:#eee;border-color:#999;color:#555;font-family:inherit}.warnbox{background:var(--warnsoft);border:2px solid var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}.wrap table{font-size:.9rem}.tn table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}.tn th,.tn td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.tn th{background:#f3eedf}.tn .box{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:8px 0}.tn .wrap{overflow-x:auto}
+.loc.pend{color:var(--warn);background:var(--warnsoft)}.card .title a{color:inherit}.rp td code{font-size:.78em}.tag.red{background:var(--nosoft);color:var(--no)}
+
+.lvl{font-size:.92rem;color:var(--muted);margin:14px 0 4px;font-weight:700;border-left:4px solid var(--accent);padding-left:8px}.use{font-size:.92rem;margin-top:3px}.use b{color:var(--ok)}.fixlist,.plain{font-size:.94rem}.plain li{margin:4px 0}.card .title{font-size:1rem}.cnt{font-size:.86rem;color:var(--muted);font-weight:400}</style></head><body><div class="wrap">
+<header><h1>線上檔案與申請</h1>
+<p class="sub">不用去圖書館、但要你本人登入、手動下載或寫信申請的資料：要登入的檔案影像 5 件、手動下載的 PDF 1 篇、要申請的公文 3 件，共 9 項。最後更新 2026-12-13。<a href="../index.html">回交接網頁首頁</a></p>
+</header>
+<nav class="jump"><a href="#login">要登入 5</a><a href="#pdf">手動下載 1</a><a href="#apply">要申請 3</a></nav>
+<div class="note"><ol>
+<li>這些都是網路上查了兩輪拿不到的：要帳號、網站擋程式下載，或要向機關申請。</li>
+<li>每一項寫了去哪裡、要帶什麼字號或關鍵字、拿到後存什麼。字號整串複製去搜尋最準。</li>
+<li>拿到的檔案放進當天的下載資料夾，跟 Claude 說一聲即可，檔名寫上卡片上的字號就好。</li>
+<li>勾選存在這支手機的瀏覽器。</li>
+</ol></div>
+<h2 id="login">要登入才看得到的檔案影像（5）</h2>
+<p class="small">前四件在國史館臺灣文獻館，第五件在中研院臺史所。兩個系統都要自己的帳號，這裡不放帳號資料。</p>
+<div class="card" id="c-a01" data-ids="a01"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">1898 年高田平三鹽田調查復命書</div>
+<div class="ed">國史館臺灣文獻館典藏，典藏號 <span class="call">006-250016-001</span></div>
+<div class="loc pend">國史館臺灣文獻館「典藏管理系統」<a href="https://onlinearchives.th.gov.tw/">onlinearchives.th.gov.tw</a>：要申請帳號登入，或到南投館內用館內電腦看</div>
+<div class="shoot"><b>要做：</b>1. 用典藏號搜尋。2. 翻到第 14 號「媽祖經」那一項，看原字怎麼寫。3. 拿到後存影像檔（或整件 PDF），檔名寫上典藏號。</div>
+<div class="use"><b>用在：</b>「媽祖經」一詞的原字。</div>
+</div></div></div>
+<div class="card" id="c-a02" data-ids="a02"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">公文類纂〈陳水勝官有原野開墾成功地賣渡願許可ノ件〉</div>
+<div class="ed">臺灣總督府公文類纂｜1916</div>
+<div class="loc pend">國史館臺灣文獻館「典藏管理系統」<a href="https://onlinearchives.th.gov.tw/">onlinearchives.th.gov.tw</a>：要申請帳號登入，或到南投館內用館內電腦看</div>
+<div class="shoot"><b>要做：</b>1. 用件名「陳水勝官有原野開墾成功地賣渡願許可ノ件」搜尋。2. 看陳水勝開墾的地點與他的身分。3. 拿到後存影像檔（或整件 PDF），檔名寫上典藏號。</div>
+<div class="use"><b>用在：</b>陳水勝其人與他開墾的土地在哪裡。</div>
+</div></div></div>
+<div class="card" id="c-a03" data-ids="a03"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">公文類纂：蘇有志三件</div>
+<div class="ed">臺灣總督府公文類纂；國家文化記憶庫編號 <span class="call">00001486021</span>、<span class="call">00005623014</span>、<span class="call">00002250006</span></div>
+<div class="loc pend">國史館臺灣文獻館「典藏管理系統」<a href="https://onlinearchives.th.gov.tw/">onlinearchives.th.gov.tw</a>：要申請帳號登入，或到南投館內用館內電腦看</div>
+<div class="shoot"><b>要做：</b>1. 三個編號是在<a href="https://memory.culture.tw/">國家文化記憶庫</a>查到的書目，先在那裡看件名，再到典藏管理系統調影像。2. 看墾成面積寫的是 20.8785 甲還是 26.8785 甲。3. 拿到後存影像檔（或整件 PDF），檔名寫上典藏號。</div>
+<div class="use"><b>用在：</b>蘇有志的墾成面積，兩個數字哪個對。</div>
+</div></div></div>
+<div class="card" id="c-a04" data-ids="a04"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">公文類纂第 4420 冊第 20 號：韓升記請墾</div>
+<div class="ed">臺灣總督府公文類纂，第 <span class="call">4420</span> 冊第 20 號</div>
+<div class="loc pend">國史館臺灣文獻館「典藏管理系統」<a href="https://onlinearchives.th.gov.tw/">onlinearchives.th.gov.tw</a>：要申請帳號登入，或到南投館內用館內電腦看</div>
+<div class="shoot"><b>要做：</b>1. 用冊號、件號搜尋。2. 看韓升記請墾的面積。3. 拿到後存影像檔（或整件 PDF），檔名寫上典藏號。</div>
+<div class="use"><b>用在：</b>韓升記請墾的面積。</div>
+</div></div></div>
+<div class="card" id="c-a05" data-ids="a05"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">專賣局公文類纂〈大正十年北門郡北門庄及七股庄鹽田適地調查用人夫賃ノ件〉</div>
+<div class="ed">專賣局公文類纂，編號 <span class="call">TMB_12_02_4652</span>｜1921</div>
+<div class="loc pend">中研院臺灣史研究所「臺灣史檔案資源系統」<a href="https://tais.ith.sinica.edu.tw/">tais.ith.sinica.edu.tw</a>：要登入</div>
+<div class="shoot"><b>要做：</b>1. 用編號搜尋。2. 看這次鹽田調查說的「土城子」是哪裡。3. 拿到後存影像檔，檔名寫上編號。</div>
+<div class="use"><b>用在：</b>1921 年鹽田調查說的「土城子」是哪裡。</div>
+</div></div></div>
+<h2 id="pdf">要用瀏覽器手動下載的 PDF（1）</h2>
+<p class="small">網站擋了程式下載，用瀏覽器打開就能存。</p>
+<div class="card" id="c-p01" data-ids="p01"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">Watson &amp; Swedroe〈Observation of Some Ixora Hybrids in South Florida〉</div>
+<div class="ed">《Proceedings of the Florida State Horticultural Society》｜1965</div>
+<div class="loc pend">佛州大學期刊網站，不用登入</div>
+<div class="shoot"><b>要做：</b>1. 打開<a href="https://journals.flvc.org/fshs/article/download/100563/96518/129250">本文 PDF</a>，存檔。2. 文章結尾印在下一篇的第 1 頁，再打開<a href="https://journals.flvc.org/fshs/article/viewFile/100564/96519">下一篇 PDF</a>，一起存。3. 兩個 PDF 放進下載資料夾。</div>
+<div class="use"><b>用在：</b>矮仙丹（Ixora × williamsii）的品種，以及 1956 年引入佛州的說法。</div>
+</div></div></div>
+<h2 id="apply">要申請的公文（3）</h2>
+<p class="small">要用你的名字寫信或上網申請，機關回覆要一段時間，不急。</p>
+<div class="card" id="c-r01" data-ids="r01"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">內政部訴願決定書：114 年 5 月 28 日台內法字第 1140018549 號</div>
+<div class="ed">內政部｜2025</div>
+<div class="loc pend">向內政部訴願審議委員會，或臺江國家公園管理處申請閱覽全文</div>
+<div class="shoot"><b>要做：</b>1. 申請時寫明字號「台內法字第 1140018549 號」與日期。2. 這件是有人在曾文溪口生火烤蚵，被台江處罰鍰 1,500 元，訴願被駁回。3. 拿到後存全文 PDF 或掃描檔。</div>
+<div class="use"><b>用在：</b>看裁處依據是國家公園法哪一條、由誰舉發，回答在海灘炊煮算不算違規。</div>
+</div></div></div>
+<div class="card" id="c-r02" data-ids="r02"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">國家檔案：陳福星的自新案卷</div>
+<div class="ed">國家發展委員會檔案管理局</div>
+<div class="loc pend">國家檔案資訊網 <a href="https://aa.archives.gov.tw/">aa.archives.gov.tw</a>：線上目錄可以查，影像要申請</div>
+<div class="shoot"><b>要做：</b>1. 在目錄用「陳福星」「自新」搜尋，記下檔號。2. 用檔號線上申請應用（閱覽或複製）。3. 拿到後存影像檔，檔名寫上檔號。</div>
+<div class="use"><b>用在：</b>陳福星條：維基百科寫 1953 年 12 月 28 日核准自新，原件還沒看過。</div>
+<div class="small">國圖的《從左到右六十年：曾永賢先生訪談錄》也可能寫到，已列在<a href="2026-12-07_待拍書_國圖與國台圖.html#c-q11">待拍書</a>。</div>
+</div></div></div>
+<div class="card" id="c-r03" data-ids="r03"><div class="top"><input type="checkbox" aria-label="已完成"><div>
+<div class="title">國家檔案：劉博文六甲農地重劃案</div>
+<div class="ed">國家發展委員會檔案管理局</div>
+<div class="loc pend">國家檔案資訊網 <a href="https://aa.archives.gov.tw/">aa.archives.gov.tw</a>：線上目錄可以查，影像要申請</div>
+<div class="shoot"><b>要做：</b>1. 在目錄用「劉博文」「六甲」「農地重劃」搜尋，找判決書或相關公文，記下檔號。2. 用檔號線上申請應用。3. 拿到後存影像檔，檔名寫上檔號。</div>
+<div class="use"><b>用在：</b>劉博文條：六甲農地重劃案的三審結果與判決字號。</div>
+<div class="small">當年報紙也可能有，已列在<a href="2026-12-07_待拍書_國圖與國台圖.html#c-q12">待拍書</a>。</div>
+</div></div></div>
+</div>
+
+<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
+<script>
+(function(){
+  var KEY='online-apply-1213';var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var cards=document.querySelectorAll('.card[data-ids]');
+  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 項已勾';}
+  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
+  render();
+})();
+</script>
+</body></html>
