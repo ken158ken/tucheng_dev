@@ -6,7 +6,7 @@
   python3 補抓.py --out ~/ncl_dl2 --only 022_002_00001728   只做某一本
 同資料夾要有 補抓清單.tsv、重取書目頁.tsv。存到 <out>/<書資料夾>/<原頁檔名>.jpg，已存在的跳過，可中斷後重跑。
 規則：單線、每張隔 0.5 秒；遇到 403、429、連線被重設、回來的不是圖就整個停下，不重試。404 記下來繼續（那一頁館方沒有）。
-書目頁有時回精簡版（沒列書頁），這不算被擋，同一本最多再要 3 次。"""
+書目頁約三成機率回精簡版（沒列書頁），這不算被擋；照 12/26 實測的做法同一本最多要 12 次。"""
 import argparse, collections, os, re, sys, time, urllib.request, urllib.error
 H = os.path.dirname(os.path.abspath(__file__))
 HOST = 'https://tm.ncl.edu.tw'
@@ -63,7 +63,7 @@ def main():
             elif a.dry: say('要重取書目頁', bid, name); continue
             else:
                 h = ''
-                for i in range(4):
+                for i in range(12):
                     st, body = get(f'{HOST}/article?u={bid}', ua=a.page_ua)
                     h = body.decode('utf-8', 'ignore')
                     if book_urls(h, bid): break
