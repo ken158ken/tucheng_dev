@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>補拍、請你看的字、等你決定</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--ok:#2e7d4f;--oksoft:#e3f1e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 80px}h1{font-size:1.4rem;margin:16px 0 4px}h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.sub{color:var(--muted);font-size:.9rem;margin:0}a{color:var(--accent)}ol{padding-left:1.3em;margin:6px 0}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.card.done{opacity:.5}
+.card .top{display:flex;gap:10px;align-items:flex-start}.card .top>div{min-width:0;flex:1}
+.card input{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.title{font-weight:700;font-size:1.02rem;line-height:1.35}.ed{font-size:.86rem;color:var(--muted)}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.shoot{font-size:.94rem;margin-top:6px}.shoot b{color:var(--accent)}.use{font-size:.86rem;color:var(--muted);margin-top:4px}
+.r{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}.r input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}.r.done{opacity:.45}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--oksoft);color:var(--ok)}
+nav.jump{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}nav.jump a{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+h2{scroll-margin-top:56px}</style></head><body><div class="wrap">
+<h1>補拍、請你看的字、等你決定</h1>
+<p class="sub">12/28 把六本書逐張對照片重新轉錄後整理出來的。都不急，有空或下次去圖書館時處理。更新 2026-12-28。<a href="../index.html">回首頁</a></p>
+<nav class="jump"><a href="#shoot">要補拍的頁</a><a href="#look">請你看原書的字</a><a href="#decide">等你決定</a></nav>
+<h2 id="shoot">要補拍的頁</h2>
+<p class="sub">整本書轉錄時發現沒拍到、失焦或被手遮住的頁。下次借到書時補拍這幾頁就好。</p>
+<label class="r" data-id="s1"><input type="checkbox"><span><b>臺江內海及其庄社</b>（吳茂成）：沒拍到 頁 386、387、521、527</span></label>
+<label class="r" data-id="s2"><input type="checkbox"><span><b>臺江內海及其庄社</b>：整張失焦 頁 190、448；頁 221 有約六個字被手指遮住</span></label>
+<label class="r" data-id="s3"><input type="checkbox"><span><b>南瀛刈香誌</b>（黃文博）：沒拍到 頁 44–45、48–49、70–71、128–129（128–129 是麻豆香早期史）</span></label>
+<label class="r" data-id="s4"><input type="checkbox"><span><b>南瀛刈香誌</b>：頁 124 模糊，「麻豆香的歷史」以下讀不出來</span></label>
+<label class="r" data-id="s5"><input type="checkbox"><span><b>南瀛王船誌</b>：頁 286–287、360</span></label>
+<label class="r" data-id="s6"><input type="checkbox"><span><b>北汕尾年節之旅</b>：頁 135 以後。這本是國圖館內電子檔，下次去國圖跑補抓程式就會補上，不用拍</span></label>
+<h2 id="look">請你看原書的字</h2>
+<p class="sub">照片上看不準、兩次判讀不一致的字。翻到原書那一頁，告訴 Claude 是哪個字就好。</p>
+<ol>
+<li>《臺江內海及其庄社》頁 240、250、251：吳春祿的乳名，以及「吳○舍」「吳○記」那個字。站上寫「掽／椪」，有一次判讀成「撻」。</li>
+<li>同一本書，尖仔埔那一段的人名「吳揷」：是「掽」還是「撻」。</li>
+<li>藍廷珍〈露布〉裡「連○並前」那個字：書上印的是舟字旁加一個宗。手邊有《東征集》的話，對一下原文。</li>
+<li>洲美埔吳祝記執照碑：碑上的年份是「咸豐七年」還是「咸豐八年」。書的正文寫七年，碑的照片看起來是八年，但照片反光。</li>
+</ol>
+<h2 id="decide">等你決定</h2>
+<p class="sub">這些要改詞條的名稱或網址，或要把兩條合成一條，所以先問你。回一句話就可以。</p>
+<ol>
+<li>鹽工自救團體那一條的名稱：現在用「嘉南鹽全會」（依論文，1991 年成立）。《南瀛鹽業誌》和國營會公文寫「嘉南鹽權會」（1994 年七股先成立、1996 年組聯合會）。要以哪個為準？</li>
+<li>「謝鬧枝」那一條：名稱不用改，兩本書印的都是「謝閙枝」（閙是鬧的異體字）。但它的網址代稱 xie-kuozhi 是早先誤讀成「闊」留下來的，要不要改成 xie-naozhi？</li>
+<li>吳碷、吳頓、吳平城的父親：這三處是不是同一個人？</li>
+<li>武館三媽是「銅座」還是「柴座」：聖母廟官網寫武館三媽又稱銅座三媽，聖母廟臉書 2026 年 12 月寫武館三媽（柴座）。你若知道實際情況，告訴 Claude。</li>
+<li>黃文博在《南瀛刈香誌》頁 328 對天后宮一方的評語：Claude 打算當成引文放進「正統之爭」那一條，並標明是黃文博個人的評語。你覺得不適合就說不要放。</li>
+<li>學名被資料庫改掉的 8 種生物（赤腹鷹、小環頸鴴、鐵嘴鴴、栗小鷺、黃小鷺、白水木、結螺、矛形梭子蟹）：網址代稱還是舊學名，要不要跟著改？</li>
+<li>資料庫把 21 種生物的中文名改了（玉蜀黍改玉米、檬果改芒果、蔓荊改海埔姜、斑節對蝦改草對蝦等）：Claude 建議名稱先不跟，只在內文註明。你同意嗎？</li>
+<li>先前留下還沒回的：「塩田里」條名稱改「鹽田里」；「林良太」條名稱（兩本官方書寫「林良泰」）；Zasia 和三舍要不要合成一條；兩條陳學禮要不要合成一條；用字「清黕／清黗」「醱粿／發粿」。</li>
+</ol>
+<p><button type="button" id="clr">清除勾選</button></p>
+<script>(function(){var K='todo-1228',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+document.querySelectorAll('[data-id]').forEach(function(c){var b=c.querySelector('input'),i=c.dataset.id;b.checked=!!st[i];c.classList.toggle('done',b.checked);
+b.addEventListener('change',function(){st[i]=b.checked;c.classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
+document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}})();</script>
+</div></body></html>
