@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>到館才拿得到的資料</title>
+<style>:root{--bg:#fbf8f1;--card:#fff;--ink:#222;--muted:#6b6458;--line:#e6dfd0;--accent:#1f8a8a;--ok:#2e7d4f;--oksoft:#e3f1e8;--warn:#8a5a00;--warnsoft:#fff1d6;--no:#b3261e;--nosoft:#f6dede}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 80px}h1{font-size:1.4rem;margin:16px 0 4px}h2{font-size:1.12rem;margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.sub{color:var(--muted);font-size:.9rem;margin:0}a{color:var(--accent)}ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}p{margin:6px 0}
+.note{background:#f3eedf;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.warn{background:var(--warnsoft);border:1px solid #e9cf96;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.title{font-weight:700;font-size:1.02rem;line-height:1.35}.ed{font-size:.86rem;color:var(--muted)}
+.loc{margin:4px 0 2px;font-size:.9rem;color:var(--ok);background:var(--oksoft);padding:4px 9px;border-radius:7px}
+.use{font-size:.86rem;color:var(--muted);margin-top:4px}
+.r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.r input{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}.r>span{min-width:0;flex:1}.r.done{opacity:.45}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--oksoft);color:var(--ok);margin-right:4px}
+.tag.no{background:var(--nosoft);color:var(--no)}.tag.ask{background:var(--warnsoft);color:var(--warn)}
+dl{margin:6px 0}dt{font-weight:700;font-size:.92rem;color:var(--accent);margin-top:6px}dd{margin:0 0 0 0;font-size:.95rem}
+.verdict{margin-top:8px;padding:6px 9px;border-left:3px solid var(--accent);background:#f4f8f7;font-size:.95rem}
+.src{font-size:.8rem;color:var(--muted);margin-top:6px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#f1ece0;padding:1px 5px;border-radius:5px;word-break:break-all}
+nav.jump{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);z-index:5}nav.jump a{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
+h2{scroll-margin-top:56px}h3{font-size:1rem;margin:18px 0 4px;scroll-margin-top:56px}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-top:14px}</style></head><body><div class="wrap">
+<h1>到館才拿得到的資料</h1>
+<p class="sub">更新 2027-01-01。<a href="../index.html">回首頁</a></p>
+<div class="note"><ol>
+<li>這頁回答「除了臺灣記憶和博碩士論文，還有什麼要人在館內才拿得到」，並整理各館要辦什麼證、在家能不能連。</li>
+<li>這趟國圖：1/2（週六）09:00–21:00、1/3（週日）09:00–17:00 都照常開館，1/1 休館。照〈這趟在國圖做的事〉五項的順序做，第 1 項先做。</li>
+<li>館內筆電上的 Claude 從〈這趟在國圖做的事〉領作業；你用手機勾進度。勾選存在這支手機的瀏覽器。</li>
+<li>下面每一條規定都附官網連結；官網沒寫清楚的標 <span class="tag ask">到現場問</span>，沒有用猜的。</li>
+</ol></div>
+<nav class="jump"><a href="#todo">這趟做的事</a><a href="#ncl">國圖館內有什麼</a><a href="#open">1/2–1/3 開館</a><a href="#others">其他館</a><a href="#home">在家能辦的證</a></nav>
+
+<h2 id="todo">這趟在國圖做的事</h2>
+<div class="warn"><b>作業守則（館內筆電上的 Claude 請先讀）</b><ol>
+<li>只下載這頁和它連到的清單上列的東西，不順手多抓。</li>
+<li>一篇一篇來：開一篇、存一篇、確認檔案打得開，再做下一篇。華藝、中國知網、萬方、報紙資料庫這些付費資料庫，不要整批下載、不要快速連續下載、不要用程式自動抓。那會違反資料庫的使用規定，還可能讓國圖整個館被資料庫廠商停權。第 2 項的補抓程式抓的是國圖自己的臺灣記憶影像，照那一頁的做法跑，是唯一的例外。</li>
+<li>遇到驗證碼、要登入、要帳號、要付費、被擋（錯誤頁、連線中斷、要你證明不是機器人）就停下來告訴作者，不繞過、不重試、不換瀏覽器身分。不代作者註冊任何帳號。臺灣博碩士論文系統的驗證碼由作者本人輸入。</li>
+<li>下載的檔案放進作者當天的下載資料夾，檔名不用改。</li>
+<li>做不到的事照實寫下來，不要說成做到了。</li>
+<li>回報：每做完一項，在同一個下載資料夾的 <code>國圖回報_當天日期.md</code> 補一段：做了哪一項、拿到幾個檔、哪些沒拿到與原因；同時在對話裡跟作者說一句。</li>
+</ol></div>
+<div class="note"><ol>
+<li>到館先去 2 樓辦證服務臺，確認閱覽證還有效，並確認館藏系統的密碼能登入。國圖 2026 年 6 月換系統，閱覽證效期一律改為五年，公告請讀者更新資料；要更新什麼寫在公告附圖裡，<span class="tag ask">到現場問</span>。（<a href="https://www.ncl.edu.tw/news/0Q356568056910639299" target="_blank" rel="noopener">閱覽證效期公告</a>）</li>
+<li>筆電連館內無線網路 <b>ncl_reader</b>：官網寫它可以直接用「限館內使用」的電子資源，但只開放 .edu、.org、.gov 網站；另一個 iTaiwan 連不到限館內的資源。Claude 自己走手機分享的網路，和上次一樣。（<a href="https://www.ncl.edu.tw/regulations/0Q090395590521263774" target="_blank" rel="noopener">無線網路服務說明</a>）</li>
+<li>館內電子資源的入口是「電子資源查詢」（<a href="https://ncltw.primo.exlibrisgroup.com/nde/dbsearch?vid=886NCL_INST:LIB&amp;lang=zh-tw" target="_blank" rel="noopener">連結</a>）。資料庫分成「免費」「館外連線認證」「限館內」三類，從這裡點進各資料庫，館內授權才會生效。（<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">重要系統使用說明 Q7</a>）</li>
+</ol></div>
+
+<div class="r" data-id="t1"><input type="checkbox"><span><span class="title">1. 先試一篇：館內的電子全文能不能存成檔案</span>
+<ol>
+<li>論文：在<a href="2027-01-01_到國圖拿的論文.html#lib3">到館頁最相關 43 篇</a>挑一篇有國圖連結的，例如施彥如〈鹿耳門地區歷史性景觀現況調查及再生之研究〉。作者輸入驗證碼後，看詳目頁有沒有「電子全文」，點開看能不能存成 PDF，還是只能在畫面上翻頁。</li>
+<li>華藝：從電子資源查詢找「華藝線上圖書館」點進去，搜謝世維〈地方宗教中的道法關係：以臺南和意堂為核心的考察〉，看能不能直接下載全文。</li>
+<li>中國知網：從電子資源查詢找「中國知網」或「CNKI」點進去（不要直接開知網首頁），搜〈清初东山岛迁界始末〉，看能不能下載。</li>
+<li>回報：三種各寫一句「能存成檔／只能線上看／打不開或要另外登入」，馬上告訴作者。能存的，後面同類照做；只能看的，後面那一類改成記下「有電子全文」，由作者挑最相關的調紙本翻拍。</li>
+</ol></span></div>
+
+<div class="r" data-id="t2"><input type="checkbox"><span><span class="title">2. 書的補抓</span>
+<ol>
+<li>清單與做法在<a href="2026-12-11_可國圖網域下載.html#how">可國圖網域下載〈下次怎麼做〉</a>：整本還沒存到 36 本、缺頁 237 本。</li>
+<li>補抓程式、補抓清單、重取書目頁清單三個檔要在出門前存進筆電同一個資料夾；館內網路連不到外面的網站。</li>
+<li>這支程式第一次在館內跑。先只跑一本：<code>python3 補抓.py --out ~/ncl_dl2 --only 022_002_00001728</code>（北汕尾年節之旅）。看到「書目頁列了 … 張」而且開始存圖，再跑全部：<code>python3 補抓.py --out ~/ncl_dl2</code>，放著跑，估計一個半到三小時，這段時間可以做第 3 項。</li>
+<li>用程式的預設設定，不改它的瀏覽器身分設定，也不縮短間隔。被擋時程式會自己停；停了不要重跑，把畫面最後幾行給作者看。</li>
+<li>回報：跑完的本數、存到的張數、程式記錄檔最後十行。帶回 <code>ncl_dl2</code> 整個資料夾（約 1 到 2 GB）。</li>
+</ol></span></div>
+
+<div class="r" data-id="t3"><input type="checkbox"><span><span class="title">3. 到館頁最相關的 43 篇論文</span>
+<ol>
+<li>清單：<a href="2027-01-01_到國圖拿的論文.html#lib3">到國圖拿的論文〈直接寫土城、鹿耳門、安南、台江（43）〉</a>；做法照那頁〈到館怎麼做〉。</li>
+<li>照第 1 項的結果做：能存就一篇一篇存；不能存的，記下來給作者挑紙本翻拍（封面、摘要、目錄、與土城和台江有關的章節、參考文獻）。</li>
+<li>查不到的跳過，不花時間找。寫「待核」的以國圖查到的題名為準。</li>
+<li>回報：存到幾篇、要翻拍幾篇、查不到幾篇，各列題名。</li>
+</ol></span></div>
+
+<div class="r" data-id="t4"><input type="checkbox"><span><span class="title">4. 在家下載時卡住的 8 篇</span>
+<p class="ed">出自<a href="2027-01-01_待下載論文.html#more">在家下載的論文〈期刊論文與要手動操作的幾項〉</a>。一篇一篇下載。</p>
+<ol>
+<li>華藝（兩篇）：謝世維〈地方宗教中的道法關係：以臺南和意堂為核心的考察〉，《民俗曲藝》183 期；楊秀娟談臺灣道法儀式中戲劇的一篇，《戲劇學刊》36 期（在華藝搜「和意堂」時列在上一篇下面）。</li>
+<li>中國知網（四篇）：〈清初迁海令对东南社会发展的消极影响〉（潘楠、张金林）、〈清初东山岛迁界始末〉（刘小龙）、〈宗族势力与清初迁界线的画定：以福建漳泉地区为中心〉（叶锦花）、〈鄭成功死因考〉（王紅珍，《衡陽師範學院學報》2005）。</li>
+<li>萬方（兩篇）：〈康熙帝海疆政策反复变易析论〉（王日根）、〈从迁界到展界：明清鼎革时期的温台盐政与滨海社会〉（吴滔）。國圖有沒有訂萬方，這次在官網查不到；在電子資源查詢搜「萬方」，沒有就跳過。</li>
+<li>回報：每篇寫「已存／只能看／館內沒有這個資料庫」。</li>
+</ol>
+<p class="src">國圖 2013 年在參考諮詢平台答覆，館方購買的中國知網要「親臨本館才可使用」（<a href="https://ref.ncl.edu.tw/%E5%AD%B8%E7%A7%91%E5%B0%88%E5%AE%B6%E8%AB%AE%E8%A9%A2%E5%B9%B3%E5%8F%B0/%E7%9F%A5%E8%AD%98%E5%85%B1%E4%BA%AB%E5%9C%88-%E6%96%87%E7%AB%A0/%E6%AA%A2%E8%A6%96%E6%96%87%E7%AB%A0/483-cnki" target="_blank" rel="noopener">答覆</a>）；現在是否仍是這樣，以電子資源查詢顯示的類別為準。</p></span></div>
+
+<div class="r" data-id="t5"><input type="checkbox"><span><span class="title">5. 日治報紙與人物資料庫的關鍵字檢索</span>
+<ol>
+<li>在電子資源查詢搜「臺灣日日新報」「臺灣人物誌」「聯合知識庫」，點進去。本站先前的紀錄是國圖館內有漢珍版與大鐸版的《臺灣日日新報》，實際有哪些以系統顯示為準。</li>
+<li>一組關鍵字查一次。命中的先列出日期、版次、標題；只把跟「想補什麼」直接有關的幾篇存成影像或 PDF（一篇一篇存，每組最多五篇），其餘只記標題清單給作者挑。</li>
+<li>寫法要注意：漢文版多作「土城仔」，日文版多作「土城子」，兩種都查；日文版的鹽常作「塩」。城西、城北是戰後的里名，日治報紙查不到，改查「土城子」「鄭子寮」「虎尾寮」。資料庫多半只能查標題，查不到就把詞拆短再試。</li>
+<li>回報：每組一行「查了什麼詞、命中幾筆、存了哪幾篇（日期＋標題）」。</li>
+</ol>
+<h3>關鍵字（25 組）</h3>
+<ol>
+<li><b>土城子　編入　新豐</b>：1936-08-02〈北門土城子　編入新豐〉的原報，目前只有廟方 2024 年的書翻印；以及 1936 到 1938 年土城子、青草崙改隸安順庄的報導。</li>
+<li><b>土城子　派出所</b>（也試「土城子　巡查」）：土城子警察官吏派出所哪一年設，目前只能縮到 1924 年 5 月以後、1932 年度以前。</li>
+<li><b>公地尾　派出所</b>：七股鄉的大事紀說 1924 年公地尾派出所遷到土城仔，沒註出處，找原報。</li>
+<li><b>土城子　分教場</b>（也試「土城子　國語講習所」）：分教場設立的年份與教員名，謝夫武或謝天武、梶原着芳或梶原春芳哪個是正字。</li>
+<li><b>鹿耳門　浮復</b>：1914 年〈鹿耳門浮復〉原文，目前只有聖母廟的書轉引。</li>
+<li><b>鹿耳門　媽祖</b>（也試「鹿耳門　古廟」「鹿耳門　天后宮」）：日治時期對鹿耳門媽祖廟舊址與重建的報導。</li>
+<li><b>媽祖宮　公學校</b>：媽祖宮公學校的設立與校醫吳丙丁。</li>
+<li><b>學甲寮</b>：1910-05-03 第四版〈臺南通信，恐成械〉原文，目前只有吳茂成的書轉引。</li>
+<li><b>青草崙</b>：青草崙庄的報導、郭姓家族、1938 年改隸。</li>
+<li><b>十二佃</b>：十二佃庄、十二佃聯合壯丁團。</li>
+<li><b>外武定里</b>（也試「外武定區」）：1920 年以前外武定里各庄與區長的報導。</li>
+<li><b>安順庄　協議會員</b>（也試「安順庄長」）：謝思或謝恩、吳項元或吳頂元、林洋或林祥，名錄上字形不一，找人事報導對正字。</li>
+<li><b>臺灣製塩</b>（也試「製塩會社　臺南」）：1918 到 1919 年臺灣製鹽株式會社設立的報導，和 1918 年臺南廳有志者籌設的製鹽會社是不是同一家。</li>
+<li><b>安順　塩田</b>：安順鹽田開設與取得的年份（安順鹽田條的「1938 取得」還缺出處）。</li>
+<li><b>塩田　七股庄</b>（也試「塩田適地」）：1921、1922 年鹽田適地調查說的「土城子」是哪裡。</li>
+<li><b>曾文溪　改修</b>（也試「曾文溪　氾濫」，限 1907 年）：李宗信等人依 1907 年報導提出的「第四次改道」原文。</li>
+<li><b>十份塭</b>：1935-07-10 第十二版，十份塭因曾文溪整治遷村的原報。</li>
+<li><b>蘇厝　謝厝寮</b>：1929 年爭溪埔四篇（5/17、5/18、5/23、8/1），另在《臺灣民報》找 1929-05-26〈農民爭地惹起慘案〉（有「臺灣民報」資料庫才查）。</li>
+<li><b>溪心寮</b>：1917-05-24 溪心寮排水的原報。</li>
+<li><b>西港庄長</b>（也試「方沁」「方泌」）：西港庄長方沁的本名是哪一個字。</li>
+<li><b>君代橋</b>（也試「曾文溪橋」）：今西港大橋前身的竣工年，1933 年度或 1936 年兩說。</li>
+<li><b>學甲　慈濟宮</b>（限 1940 年 10 月）：1940-10-08 與 10-16 的原報，目前只有族譜一方的記述。</li>
+<li><b>許廷光　海埔</b>：許廷光申請土城仔海岸海埔地開魚塭的報導。</li>
+<li><b>臺灣人物誌</b>：依序查郭本、郭平、吳丙丁、陳哮、方沁、許廷光、辛西淮，有條目就存那一頁。陳哮要看日治七股庄助役與戰後縣議員是不是同一人。</li>
+<li><b>聯合知識庫</b>（限 2009-03-19 到 03-21）：蘇煥智「六點主張」原文與和內政部協商的出席者，七股納入台江國家公園的轉折。</li>
+</ol>
+<p class="src">1930 年《臺南新報》〈武廟慶祝落成〉這類臺南新報的原報不必在國圖查：臺史博的「近代臺灣報刊資料庫」收《臺南新報》《臺灣民報》原版影像，在家就能試（見〈其他館〉臺史博一張）。</p></span></div>
+
+<h2 id="ncl">國圖館內有什麼</h2>
+<div class="card">
+<dl>
+<dt>館內限定的電子資源</dt>
+<dd>電子資源查詢裡標「限館內」的資料庫，只能在國圖館內用（<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">Q7</a>）；讀者常見問答也說，訂購的商業全文資料庫因出版商限制要到館使用（<a href="https://www.ncl.edu.tw/en/service-faqs" target="_blank" rel="noopener">Q10</a>）。完整清單要在館內打開電子資源查詢看；這個查詢頁要瀏覽器執行程式才顯示，這次在館外讀不到清單 <span class="tag ask">到現場問</span>。</dd>
+<dt>已知和本站有關的</dt>
+<dd><ol>
+<li>臺灣記憶裡限館內的館藏：12/26 已存 320 本，補抓見第 2 項。日本國會圖書館的調查指南另記，臺灣記憶裡的臺南市立圖書館日文舊籍，全文也只在國圖館內開放（<a href="https://ndlsearch.ndl.go.jp/rnavi/asia/post_116" target="_blank" rel="noopener">指南，2023-07</a>）。</li>
+<li>臺灣博碩士論文的「國圖館內」全文：能不能存檔沒試過，第 1 項先試。</li>
+<li>華藝線上圖書館：在家下載頁寫的「館內網路免點數」是本站先前的紀錄，官網這次沒查到明文 <span class="tag ask">到現場問</span>。</li>
+<li>中國知網：國圖 2013 年答覆要親臨本館才能用（見第 4 項）。萬方有沒有訂，官網沒查到。</li>
+<li>日治報紙：本站先前紀錄國圖館內有漢珍、大鐸兩版《臺灣日日新報》；官網這次沒查到明文，以電子資源查詢為準。</li>
+<li>政府公報資訊網：收民國元年以來中央與地方政府六十餘種公報，在家就能查（<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">Q8</a>，<a href="https://gaz.ncl.edu.tw/" target="_blank" rel="noopener">政府公報資訊網</a>）。</li>
+<li>數位影音服務系統（DAVA）：收廣播、電視新聞與紀錄片（<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">Q4</a>）；哪些只能館內看，官網沒寫 <span class="tag ask">到現場問</span>。</li>
+</ol></dd>
+<dt>館內電腦和自備筆電的差別</dt>
+<dd>官網的區分是看連哪個無線網路：自備筆電連 ncl_reader 就能用限館內資源，連 iTaiwan 不行（<a href="https://www.ncl.edu.tw/regulations/0Q090395590521263774" target="_blank" rel="noopener">無線網路服務說明</a>）。有沒有「只有館內電腦能開」的資料庫，官網沒寫 <span class="tag ask">到現場問</span>。館內電腦免費，要登記的機器憑閱覽證現場預約（<a href="https://www.ncl.edu.tw/regulations/0Q075539665804320340" target="_blank" rel="noopener">讀者電腦使用須知</a>）。</dd>
+<dt>存檔、列印、掃描</dt>
+<dd><ol>
+<li>影印限一本書的一部分或期刊的單篇，每人一份；黑白 A4 每面 2 元，列印黑白 A4 每面 2 元。</li>
+<li>2 樓閱覽區有 3 部、6 樓漢學研究中心有 1 部掃描器，免費，憑正式閱覽證到總服務臺登記，每次 30 分鐘，檔案存自備隨身碟。</li>
+<li>電子資料庫能不能下載、自己拿相機翻拍，這頁都沒寫 <span class="tag ask">到現場問</span>。</li>
+</ol>
+<p class="src"><a href="https://www.ncl.edu.tw/regulations/0Q090396456957676385" target="_blank" rel="noopener">複印、列印與重製說明</a></p></dd>
+<dt>辦了閱覽證能不能在家連</dt>
+<dd>可以，但只限標「館外連線認證」的資料庫：在電子資源查詢右上方用閱覽證號與密碼登入（<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">Q2、Q7</a>）。哪些資料庫屬這類，登入後在電子資源查詢篩選。</dd>
+</dl></div>
+
+<h2 id="open">1/2–1/3 各館開不開</h2>
+<div class="card"><ol>
+<li><b>國家圖書館</b>（臺北中正區）：<span class="tag">開</span> 1/2 週六 09:00–21:00、1/3 週日 09:00–17:00；辦證服務臺週六到 20:30、週日到 16:30。1/1 休館。（<a href="https://www.ncl.edu.tw/main-opening" target="_blank" rel="noopener">服務與開放時間</a>）</li>
+<li><b>國立臺灣圖書館</b>（新北中和）：<span class="tag">開</span> 週一與國定假日休館，1/1 休館；週六日辦證櫃臺與多數樓層 09:00–21:00，1 樓流通櫃臺 09:00–19:00，5–6 樓臺灣學研究中心週六日 09:00–17:00。（<a href="https://www.ntl.edu.tw/wSite/np?ctNode=3187&amp;CtUnit=910&amp;BaseDSD=7&amp;mp=1" target="_blank" rel="noopener">開放時間</a>）</li>
+<li><b>國立公共資訊圖書館</b>（臺中）：<span class="tag">開</span> 閱覽規定寫週二至週六 09:00–21:00、週日 09:00–17:00，政府公告的放假日休館；1/2、1/3 不是放假日。（<a href="https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001461" target="_blank" rel="noopener">閱覽規定，115-06-09 修正</a>）</li>
+<li><b>臺南市立圖書館總館</b>（永康）：<span class="tag ask">到現場問</span> 官網這次連不上。</li>
+<li><b>成功大學圖書館</b>（臺南東區）：官網寫學期中週六日 09:00–22:00、國定假日休館，寒假從 1/16 開始；沒有逐日列出 1/2、1/3，<span class="tag ask">到現場問</span>。（<a href="https://www.lib.ncku.edu.tw/service/access/openhours.php" target="_blank" rel="noopener">開放時間</a>）</li>
+<li><b>中研院臺史所檔案館</b>（臺北南港）：<span class="tag ask">到現場問</span> 官網這次擋下抓取，沒查到時間。</li>
+<li><b>國立臺灣歷史博物館</b>（臺南安南區）：展館週二至週日 09:00–17:00，國定假日照常開館；圖書館的時間官網沒寫，<span class="tag ask">到現場問</span>。（<a href="https://www.nmth.gov.tw/cp.aspx?n=4088" target="_blank" rel="noopener">開放時間</a>）</li>
+<li><b>檔案管理局國家檔案館</b>（新北林口）：週二至週六 09:00–17:00，國定假日不開放；照此 1/2 週六開、1/3 週日不開。（<a href="https://www.archives.gov.tw/" target="_blank" rel="noopener">檔案管理局首頁</a>）</li>
+</ol></div>
+
+<h2 id="others">其他館</h2>
+
+<div class="card"><div class="title">國立臺灣圖書館（新北中和）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>「臺灣學數位圖書館」整合了原本的日治時期圖書與期刊影像系統：日治時期圖書 24,828 冊、日治時期期刊 291,745 件，另有地圖、臺灣方志、臺灣寫真帖（<a href="https://tsdl.ntl.edu.tw/" target="_blank" rel="noopener">臺灣學數位圖書館</a>）。州廳報告、職員錄、學事一覽、鄉土誌這類本站缺的日治官方出版品多在這裡。</dd>
+<dt>門檻</dt><dd>訪客只能看書目資料，看不到也下載不了影像；要用借閱證登入，帳號是身分證字號，預設密碼是辦證時留的電話後四碼（<a href="https://tsdl.ntl.edu.tw/index.php?act=Landing/information/registion" target="_blank" rel="noopener">讀者與機關</a>）。</dd>
+<dt>怎麼辦證</dt><dd>到館：1 樓辦證櫃臺，帶身分證、戶口名簿或駕照正本，隨到隨辦。線上：申請「虛擬借閱證」，不發實體卡、只能用數位資源，效期五年，步驟見〈在家能辦的證〉。（<a href="https://www.ntl.edu.tw/wSite/ct?xItem=1501&amp;ctNode=1738&amp;mp=1" target="_blank" rel="noopener">借閱證服務</a>）</dd>
+<dt>能不能存檔</dt><dd>登入後能否整本下載，官網沒寫 <span class="tag ask">到現場問</span>。</dd>
+<dt>在家能不能連</dt><dd>能。臺灣學數位圖書館就是用借閱證帳號從館外登入。</dd>
+<dt>注意</dt><dd>12/31 公告：數位典藏系統、日文舊籍臺灣文獻聯合目錄、臺灣文獻期刊論文索引、臺灣文獻資料聯合目錄、臺灣資料剪報系統、臺灣學電子資源查詢系統六個系統維護暫停，恢復日期未定（<a href="https://www.ntl.edu.tw/wSite/ct?xItem=99329&amp;ctNode=2739&amp;mp=1" target="_blank" rel="noopener">公告</a>）。臺灣學數位圖書館不在名單上。</dd>
+</dl>
+<div class="verdict">不必專程。先在家辦虛擬借閱證，日治圖書期刊在家就能看；要翻紙本時再去，中和離國圖近，可以排同一趟。</div></div>
+
+<div class="card"><div class="title">國立公共資訊圖書館（臺中）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>「公共圖書館數位資源入口網」的資料庫與電子書平台。報紙類列有聯合知識庫、台灣新聞智慧網、臺灣日日新報暨漢文日日新報整合平台（<a href="https://www.nlpi.edu.tw/StaticPage/newspapers" target="_blank" rel="noopener">報紙</a>）。你已有國資圖借閱證（南鯤鯓進香期、臺灣的拜壺民族兩本就是用它借的電子書）。</dd>
+<dt>門檻</dt><dd>每個資料庫分「館內外皆可使用」（館外要通過讀者認證）與「限館內使用」兩種。上面三個報紙資料庫屬哪一種，報紙頁沒寫；登入<a href="https://ers.nlpi.edu.tw/" target="_blank" rel="noopener">數位資源入口網</a>看各資料庫的標示。</dd>
+<dt>怎麼辦證</dt><dd>線上辦數位借閱證，或帶身分證到總館、黎明分館、中興分館櫃臺辦實體證（<a href="https://www.pcjh.tp.edu.tw/uploads/1781250206769Te51fIUI.pdf" target="_blank" rel="noopener">國資圖數位借閱證說明，115 年 6 月版</a>）。</dd>
+<dt>能不能存檔</dt><dd>官網沒寫 <span class="tag ask">到現場問</span>。</dd>
+<dt>在家能不能連</dt><dd>館內外皆可的那一類能。</dd>
+</dl>
+<div class="verdict">不必專程。在家登入入口網看臺灣日日新報整合平台能不能館外用；能的話，國圖沒查完的關鍵字回家接著查。</div></div>
+
+<div class="card"><div class="title">臺南市立圖書館總館（永康）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>地方文獻；本站清單上的《寺廟宗教科儀普查表》這裡只有中西、安平、南區冊（安南區冊要找臺南市文化資產管理處）。館藏日文舊籍已數位化放在國圖臺灣記憶，全文只在國圖館內開放（<a href="https://ndlsearch.ndl.go.jp/rnavi/asia/post_116" target="_blank" rel="noopener">日本國會圖書館指南</a>），這趟在國圖就能看。</dd>
+<dt>門檻、怎麼辦證、能不能存檔、在家能不能連</dt><dd>官網這次連不上，全部 <span class="tag ask">到現場問</span>。</dd>
+</dl>
+<div class="verdict">日文舊籍在國圖看；地方文獻要等查到館藏目錄再決定，回臺南時順路。</div></div>
+
+<div class="card"><div class="title">國立成功大學圖書館（臺南東區）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>成大的博碩士論文（含只在校內公開的）、館藏紙本、館內電子資源。</dd>
+<dt>門檻</dt><dd>滿 16 歲，憑身分證、駕照或護照換入館證，登錄後刷卡入館，離館繳回；除筆電外，書和背包要放置物櫃（<a href="https://www.lib.ncku.edu.tw/service/access/accessing.php" target="_blank" rel="noopener">入館須知</a>）。</dd>
+<dt>館內電子資源</dt><dd>到館的校外讀者可以用：當天到 1 樓資訊站登記資訊檢索區座位，時段開始後 15 分鐘內刷卡入座；限個人研究，禁止連續大量下載或列印（<a href="https://www.lib.ncku.edu.tw/service/usage/eresource.php" target="_blank" rel="noopener">電子資源服務</a>）。</dd>
+<dt>「校內公開」論文能不能在館內看</dt><dd>官網沒寫 <span class="tag ask">到現場問</span>。</dd>
+<dt>在家能不能連</dt><dd>不能。校外連線是給本校教職員生用 VPN；校友等持入館證帳號的，官網只寫可在校外用中文電子書。</dd>
+</dl>
+<div class="verdict">先打電話問「校內公開論文校外人士能不能在館內電腦看」（典藏閱覽組 06-2757575 轉 65760 或 65763），能看再專程去。</div></div>
+
+<div class="card"><div class="title">中央研究院臺灣史研究所（臺北南港）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>「臺灣史檔案資源系統」的專賣局公文類纂等檔案影像（例如 1921 年鹽田適地調查那件 TMB_12_02_4652）、臺灣總督府職員錄系統、臺灣日記知識庫（吳新榮等人的日記）。</dd>
+<dt>門檻</dt><dd>臺灣史檔案資源系統：操作手冊寫國內外人士憑有效電子郵件即可申請會員，單件影像要登入看；部分檔案只有目錄、沒有影像（搜尋引擎摘錄的操作手冊，原檔這次被官網擋下沒讀到全文）。檔案館到館閱覽要先填入館閱覽申請表，由館員審核。臺灣日記知識庫的使用條件這次沒查到。</dd>
+<dt>怎麼辦證、能不能存檔</dt><dd><span class="tag ask">到現場問</span></dd>
+<dt>在家能不能連</dt><dd>臺灣史檔案資源系統的會員能從館外登入看影像；只限館內的影像有哪些，官網這次沒查到。</dd>
+</dl>
+<div class="verdict">先在家申請檔案資源系統會員（要你本人用自己的信箱申請）；只有碰到「限到館閱覽」的件再專程。</div></div>
+
+<div class="card"><div class="title">國立臺灣歷史博物館湖畔圖書館（臺南安南區長和路一段 250 號）</div>
+<dl>
+<dt>能拿到什麼（限館內網域）</dt><dd><ol>
+<li>《臺灣日日新報》大鐸版，與漢珍的漢文臺灣日日新報＋臺灣日日新報。</li>
+<li>繙云平台：《臺灣民報》系列、《臺灣日日新報》、《漢文臺灣日日新報》、《臺灣時報》系列，1898 到 1945 年。</li>
+<li>百年寫真 GIS 資料庫（1860–1945 約 25,000 幅照片，標拍攝地點）、台法月報、HyRead 台灣全文資料庫。</li>
+</ol></dd>
+<dt>在家就能用的</dt><dd>近代臺灣報刊資料庫（《臺南新報》《臺灣民報》原版影像）、校園生活記憶庫（日治學校簡介與畢業紀念冊）。近代臺灣報刊資料庫頁面有文化部會員登入，要不要登入才看得到影像，官網沒寫清楚，在家試。</dd>
+<dt>門檻、存檔</dt><dd>圖書館的開放時間、要不要證件、能不能下載，官網沒寫 <span class="tag ask">到現場問</span>（服務電話 06-356-8889）。</dd>
+</dl>
+<p class="src"><a href="https://www.nmth.gov.tw/cp.aspx?n=10248" target="_blank" rel="noopener">電子資料庫</a>、<a href="https://newspaper.nmth.gov.tw/" target="_blank" rel="noopener">近代臺灣報刊資料庫</a>、<a href="https://www.nmth.gov.tw/cp.aspx?n=4088" target="_blank" rel="noopener">開放時間</a></p>
+<div class="verdict">最值得專程的南部館：就在安南區，日治報紙四種館內都有，還有《臺灣民報》與《臺灣時報》。國圖這趟查不完的關鍵字，回南部到這裡接著查。</div></div>
+
+<div class="card"><div class="title">檔案管理局國家檔案館（新北林口）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>國家檔案：本站清單上的陳福星自新案卷、劉博文六甲農地重劃案（見<a href="2026-12-13_線上檔案與申請.html">線上檔案與申請</a>）。</dd>
+<dt>門檻與怎麼申請</dt><dd>在<a href="https://aa.archives.gov.tw/" target="_blank" rel="noopener">國家檔案資訊網</a>查目錄，登入會員後把要的檔案放進待申請清單送出申請。審核要幾天、複製怎麼收費，這次在官網沒查到 <span class="tag ask">到現場問</span>。</dd>
+<dt>到館閱覽</dt><dd>要當日持閱覽證或臨時閱覽證入館，臨時證憑身分證、健保卡或駕照；未經館方同意不得拍照錄影；在閱覽中心閱覽、抄錄、查資料庫免費（<a href="https://www.archives.gov.tw/tw/arctw/147.html" target="_blank" rel="noopener">國家檔案閱覽中心</a>）。</dd>
+<dt>在家能不能連</dt><dd>目錄與申請在家就能做；影像要等核准。</dd>
+</dl>
+<div class="verdict">不必專程。先線上申請，核准後再看要去林口閱覽，還是申請複製寄送。</div></div>
+
+<div class="card"><div class="title">國立臺灣文學館（臺南中西區）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>《臺灣日日新報》（1898-05-06 到 1944-03-31）與《漢文臺灣日日新報》（1905–1911）資料庫。</dd>
+<dt>門檻</dt><dd>限館內使用，在 B1 圖書室；館方開放時間週二至週日 09:00–18:00。要不要證件、能不能存檔，官網沒寫 <span class="tag ask">到現場問</span>。（<a href="https://www.nmtl.gov.tw/News_Content.aspx?n=3830&amp;sms=13089&amp;s=126659" target="_blank" rel="noopener">臺灣日日新報資料庫</a>）</dd>
+</dl>
+<div class="verdict">臺史博的備案：在臺南市區，只查臺灣日日新報時可以來這裡。</div></div>
+
+<div class="card"><div class="title">國史館臺灣文獻館（南投中興新村）</div>
+<dl>
+<dt>能拿到什麼</dt><dd>臺灣總督府檔案、專賣局公文類纂、府報：本站清單上的高田平三鹽田調查復命書、陳水勝、蘇有志、韓升記幾件（見<a href="2026-12-13_線上檔案與申請.html">線上檔案與申請</a>）。</dd>
+<dt>門檻</dt><dd>12/13 整理時的紀錄是要申請「典藏管理系統」帳號登入，或到南投館內用館內電腦看；這次要重新核對，官網一直轉址打不開 <span class="tag ask">到現場問</span>。</dd>
+</dl>
+<div class="verdict">不必專程。先試線上申請帳號；南投路遠，只有館內限定的件才考慮去。</div></div>
+
+<h2 id="home">在家就能辦的證</h2>
+<div class="r" data-id="h1"><input type="checkbox"><span><span class="title">國臺圖虛擬借閱證（最值得先辦）</span>
+<ol>
+<li>打開<a href="https://www.ntl.edu.tw/wSite/ct?xItem=1501&amp;ctNode=1738&amp;mp=1" target="_blank" rel="noopener">借閱證服務</a>頁的「網路辦證」，填資料。只限從沒辦過國臺圖借閱證的人；辦過的話直接用原證登入，過期要展延。</li>
+<li>兩個月內把身分證正反面影像用電子郵件寄到說明檔裡寫的專責信箱，或寄影本到國臺圖閱覽典藏組（新北市中和區中安街 85 號）。</li>
+<li>館方核對後用電子郵件回覆，效期五年。</li>
+<li>到<a href="https://tsdl.ntl.edu.tw/" target="_blank" rel="noopener">臺灣學數位圖書館</a>登入：帳號身分證字號，密碼是辦證時留的電話後四碼。</li>
+</ol>
+<p class="src"><a href="https://www.ntl.edu.tw/public/Attachment/114131158.pdf" target="_blank" rel="noopener">國臺圖虛擬借閱證說明</a>、<a href="https://tsdl.ntl.edu.tw/index.php?act=Landing/information/registion" target="_blank" rel="noopener">臺灣學數位圖書館讀者說明</a></p></span></div>
+
+<div class="r" data-id="h2"><input type="checkbox"><span><span class="title">國資圖數位借閱證（你應該已經有證）</span>
+<ol>
+<li>已經有國資圖借閱證就不用再辦，直接登入<a href="https://ers.nlpi.edu.tw/" target="_blank" rel="noopener">數位資源入口網</a>，看臺灣日日新報整合平台、聯合知識庫是「館內外皆可」還是「限館內」。</li>
+<li>沒有的話：到國資圖一證通整合平台（<a href="https://allpass.nlpi.edu.tw/" target="_blank" rel="noopener">allpass.nlpi.edu.tw</a>）填網路辦證資料，上傳身分證影像（審核約三個工作天）或用自然人憑證（認證成功立即開通）。</li>
+</ol>
+<p class="src"><a href="https://www.pcjh.tp.edu.tw/uploads/1781250206769Te51fIUI.pdf" target="_blank" rel="noopener">國資圖數位借閱證說明，115 年 6 月版</a>（國資圖製作、學校網站轉載）</p></span></div>
+
+<div class="r" data-id="h3"><input type="checkbox"><span><span class="title">國圖閱覽證（這趟在館內辦好）</span>
+<ol>
+<li>國圖閱覽證要本人到館領：可以先在<a href="https://idm.ncl.edu.tw/custom/idm/register_1/" target="_blank" rel="noopener">網路申辦系統</a>填資料，再帶身分證正本到 2 樓辦證服務臺取證；也可以直接到館隨到隨辦。</li>
+<li>辦好後，電子資源查詢裡標「館外連線認證」的資料庫，在家用閱覽證號和密碼登入就能用。</li>
+</ol>
+<p class="src"><a href="https://www.ncl.edu.tw/service-faqs" target="_blank" rel="noopener">讀者服務常見問答</a>、<a href="https://www.ncl.edu.tw/system-faqs" target="_blank" rel="noopener">重要系統使用說明</a></p></span></div>
+
+<div class="r" data-id="h4"><input type="checkbox"><span><span class="title">中研院臺灣史檔案資源系統會員</span>
+<ol>
+<li>到<a href="https://tais.ith.sinica.edu.tw/" target="_blank" rel="noopener">臺灣史檔案資源系統</a>首頁右上方「帳號申請」，用自己的電子郵件申請，收信認證，等館員審核。</li>
+<li>核准後用編號 TMB_12_02_4652 搜 1921 年鹽田適地調查那件，存影像。</li>
+</ol></span></div>
+
+<div class="r" data-id="h5"><input type="checkbox"><span><span class="title">國家檔案資訊網會員</span>
+<ol>
+<li>在<a href="https://aa.archives.gov.tw/" target="_blank" rel="noopener">國家檔案資訊網</a>註冊會員、登入。</li>
+<li>用「陳福星　自新」「劉博文　六甲　農地重劃」查目錄，記下檔號，加入待申請清單後送出。</li>
+</ol></span></div>
+
+<button id="clr">清除勾選</button>
+<script>(function(){var K='inlib-0101',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
+document.querySelectorAll('div.r[data-id]').forEach(function(c){var b=c.querySelector('input'),i=c.dataset.id;b.checked=!!st[i];c.classList.toggle('done',b.checked);
+b.addEventListener('change',function(){if(b.checked)st[i]=1;else delete st[i];c.classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
+document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}})();</script>
+</div></body></html>
