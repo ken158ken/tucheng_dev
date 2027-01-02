@@ -22,11 +22,11 @@ nav.jump{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;g
 h2{scroll-margin-top:56px}h3{font-size:1rem;margin:18px 0 4px;scroll-margin-top:56px}
 button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-top:14px}</style></head><body><div class="wrap">
 <h1>到館才拿得到的資料</h1>
-<p class="sub">更新 2027-01-01。<a href="../index.html">回首頁</a></p>
+<p class="sub">更新 2027-01-02。<a href="../index.html">回首頁</a></p>
 <div class="note"><ol>
 <li>這頁回答「除了臺灣記憶和博碩士論文，還有什麼要人在館內才拿得到」，並整理各館要辦什麼證、在家能不能連。</li>
 <li>這趟國圖：1/2（週六）09:00–21:00、1/3（週日）09:00–17:00 都照常開館，1/1 休館。照〈這趟在國圖做的事〉五項的順序做，第 1 項先做。</li>
-<li>館內筆電上的 Claude 從〈這趟在國圖做的事〉領作業；你用手機勾進度。勾選存在這支手機的瀏覽器。</li>
+<li>館內筆電上的 Claude 從〈這趟在國圖做的事〉領作業；你用手機勾進度。</li>
 <li>下面每一條規定都附官網連結；官網沒寫清楚的標 <span class="tag ask">到現場問</span>，沒有用猜的。</li>
 </ol></div>
 <nav class="jump"><a href="#todo">這趟做的事</a><a href="#ncl">國圖館內有什麼</a><a href="#open">1/2–1/3 開館</a><a href="#others">其他館</a><a href="#home">在家能辦的證</a></nav>
@@ -48,7 +48,7 @@ button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--li
 
 <div class="r" data-id="t1"><input type="checkbox"><span><span class="title">1. 先試一篇：館內的電子全文能不能存成檔案</span>
 <ol>
-<li>論文：在<a href="2027-01-01_到國圖拿的論文.html#lib3">到館頁最相關 43 篇</a>挑一篇有國圖連結的，例如施彥如〈鹿耳門地區歷史性景觀現況調查及再生之研究〉。作者輸入驗證碼後，看詳目頁有沒有「電子全文」，點開看能不能存成 PDF，還是只能在畫面上翻頁。</li>
+<li>論文：在<a href="2027-01-01_到國圖拿的論文.html#lib3">到館頁最相關 41 篇</a>挑一篇有國圖連結的，例如施彥如〈鹿耳門地區歷史性景觀現況調查及再生之研究〉。作者輸入驗證碼後，看詳目頁有沒有「電子全文」，點開看能不能存成 PDF，還是只能在畫面上翻頁。</li>
 <li>華藝：從電子資源查詢找「華藝線上圖書館」點進去，搜謝世維〈地方宗教中的道法關係：以臺南和意堂為核心的考察〉，看能不能直接下載全文。</li>
 <li>中國知網：從電子資源查詢找「中國知網」或「CNKI」點進去（不要直接開知網首頁），搜〈清初东山岛迁界始末〉，看能不能下載。</li>
 <li>回報：三種各寫一句「能存成檔／只能線上看／打不開或要另外登入」，馬上告訴作者。能存的，後面同類照做；只能看的，後面那一類改成記下「有電子全文」，由作者挑最相關的調紙本翻拍。</li>
@@ -56,16 +56,18 @@ button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--li
 
 <div class="r" data-id="t2"><input type="checkbox"><span><span class="title">2. 書的補抓</span>
 <ol>
-<li>清單與做法在<a href="2026-12-11_可國圖網域下載.html#how">可國圖網域下載〈下次怎麼做〉</a>：整本還沒存到 36 本、缺頁 237 本。</li>
+<li>清單與做法在<a href="2026-12-11_可國圖網域下載.html#how">可國圖網域下載〈下次怎麼做〉</a>。12/26 那趟 354 本的現況：
+  <ol><li>完整 81 本。</li><li>內文都在、缺書前書後或折頁 237 本，共缺 2,746 張。</li><li>只存到一半 2 本（北汕尾年節之旅、南瀛野鳥誌）。</li><li>一張都沒存到 34 本：書目頁有列書頁、當時程式沒認出來的 11 本（2,014 張），書目頁沒列書頁的 23 本。</li></ol></li>
 <li>補抓程式、補抓清單、重取書目頁清單三個檔要在出門前存進筆電同一個資料夾；館內網路連不到外面的網站。</li>
 <li>這支程式第一次在館內跑。先只跑一本：<code>python3 補抓.py --out ~/ncl_dl2 --only 022_002_00001728</code>（北汕尾年節之旅）。看到「書目頁列了 … 張」而且開始存圖，再跑全部：<code>python3 補抓.py --out ~/ncl_dl2</code>，放著跑，估計一個半到三小時，這段時間可以做第 3 項。</li>
+<li>跑完不等於全部補齊：書目頁仍沒列書頁的書（上次那 23 本多半如此）會記成「書目頁還是沒列書頁」，館方沒有的圖記成「館方沒有」。這兩種要回家再決定改翻拍實體書或放棄。</li>
 <li>用程式的預設設定，不改它的瀏覽器身分設定，也不縮短間隔。被擋時程式會自己停；停了不要重跑，把畫面最後幾行給作者看。</li>
-<li>回報：跑完的本數、存到的張數、程式記錄檔最後十行。帶回 <code>ncl_dl2</code> 整個資料夾（約 1 到 2 GB）。</li>
+<li>回報：程式最後一行「做完：新抓幾張、已有幾張、館方沒有幾張」；記錄檔 <code>_補抓紀錄.log</code> 裡寫「書目頁還是沒列書頁」的書名；記錄檔最後十行。帶回 <code>ncl_dl2</code> 整個資料夾（約 1 到 2 GB）。</li>
 </ol></span></div>
 
-<div class="r" data-id="t3"><input type="checkbox"><span><span class="title">3. 到館頁最相關的 43 篇論文</span>
+<div class="r" data-id="t3"><input type="checkbox"><span><span class="title">3. 到館頁最相關的 41 篇論文</span>
 <ol>
-<li>清單：<a href="2027-01-01_到國圖拿的論文.html#lib3">到國圖拿的論文〈直接寫土城、鹿耳門、安南、台江（43）〉</a>；做法照那頁〈到館怎麼做〉。</li>
+<li>清單：<a href="2027-01-01_到國圖拿的論文.html#lib3">到國圖拿的論文〈直接寫土城、鹿耳門、安南、台江（41）〉</a>；做法照那頁〈到館怎麼做〉。</li>
 <li>照第 1 項的結果做：能存就一篇一篇存；不能存的，記下來給作者挑紙本翻拍（封面、摘要、目錄、與土城和台江有關的章節、參考文獻）。</li>
 <li>查不到的跳過，不花時間找。寫「待核」的以國圖查到的題名為準。</li>
 <li>回報：存到幾篇、要翻拍幾篇、查不到幾篇，各列題名。</li>
@@ -279,9 +281,8 @@ button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--li
 <li>用「陳福星　自新」「劉博文　六甲　農地重劃」查目錄，記下檔號，加入待申請清單後送出。</li>
 </ol></span></div>
 
-<button id="clr">清除勾選</button>
-<script>(function(){var K='inlib-0101',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
-document.querySelectorAll('div.r[data-id]').forEach(function(c){var b=c.querySelector('input'),i=c.dataset.id;b.checked=!!st[i];c.classList.toggle('done',b.checked);
-b.addEventListener('change',function(){if(b.checked)st[i]=1;else delete st[i];c.classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
-document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}})();</script>
+<script src="../共用/勾選.js"></script>
+<script>TickList.init({list:'inlib',name:'到館才拿得到的資料',
+ items:TickList.collect(document.querySelectorAll('div.r[data-id]'),{title:'.title'}),
+ mountAt:document.querySelector('.note'),legacy:[{json:'inlib-0101'}]});</script>
 </div></body></html>

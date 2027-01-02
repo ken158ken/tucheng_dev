@@ -284,17 +284,11 @@ ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 </div></div></div>
 </div>
 
-<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
-<script>
-(function(){
-  var KEY='pai-1207-unk';var st={};
-  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-  var cards=document.querySelectorAll('.card[data-ids]');
-  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 項已勾';}
-  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
-  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
-  render();
-})();
-</script>
+<div class="progress"><span id="prog"></span></div>
+<script src="../共用/勾選.js"></script>
+<script>(function(){
+var its=TickList.collect(document.querySelectorAll('.card[data-ids]'),{title:'.title',id:function(n){return n.getAttribute('data-ids')}});
+TickList.init({list:'pai-1207-unk',name:'館藏地待查、不在圖書館的書',items:its,mountAt:document.querySelector('.note')||document.querySelector('nav.jump'),legacy:[{json:'pai-1207-unk'}],
+ onUpdate:function(){var d=its.filter(function(it){return it.input.checked}).length;document.getElementById('prog').textContent=d+' / '+its.length+' 項已勾'}});
+})();</script>
 </body></html>

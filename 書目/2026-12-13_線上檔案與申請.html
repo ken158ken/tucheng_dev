@@ -57,7 +57,6 @@ ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 <li>這些都是網路上查了兩輪拿不到的：要帳號、網站擋程式下載，或要向機關申請。</li>
 <li>每一項寫了去哪裡、要帶什麼字號或關鍵字、拿到後存什麼。字號整串複製去搜尋最準。</li>
 <li>拿到的檔案放進當天的下載資料夾，跟 Claude 說一聲即可，檔名寫上卡片上的字號就好。</li>
-<li>勾選存在這支手機的瀏覽器。</li>
 </ol></div>
 <h2 id="login">要登入才看得到的檔案影像（5）</h2>
 <p class="small">前四件在國史館臺灣文獻館，第五件在中研院臺史所。兩個系統都要自己的帳號，這裡不放帳號資料。</p>
@@ -132,17 +131,11 @@ ol.ph>li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 </div></div></div>
 </div>
 
-<div class="progress"><span id="prog"></span><button id="reset" type="button">清除勾選</button></div>
-<script>
-(function(){
-  var KEY='online-apply-1213';var st={};
-  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-  var cards=document.querySelectorAll('.card[data-ids]');
-  function render(){var d=0;cards.forEach(function(c){var v=!!st[c.getAttribute('data-ids')];var cb=c.querySelector('input');cb.checked=v;c.classList.toggle('done',v);if(v)d++;});document.getElementById('prog').textContent=d+' / '+cards.length+' 項已勾';}
-  cards.forEach(function(c){var cb=c.querySelector('input');cb.addEventListener('change',function(){st[c.getAttribute('data-ids')]=cb.checked;save();render();});});
-  document.getElementById('reset').addEventListener('click',function(){if(confirm('清除所有勾選？')){st={};save();render();}});
-  render();
-})();
-</script>
+<div class="progress"><span id="prog"></span></div>
+<script src="../共用/勾選.js"></script>
+<script>(function(){
+var its=TickList.collect(document.querySelectorAll('.card[data-ids]'),{title:'.title',id:function(n){return n.getAttribute('data-ids')}});
+TickList.init({list:'online-1213',name:'線上檔案與申請',items:its,mountAt:document.querySelector('.note')||document.querySelector('nav.jump'),legacy:[{json:'online-apply-1213'}],
+ onUpdate:function(){var d=its.filter(function(it){return it.input.checked}).length;document.getElementById('prog').textContent=d+' / '+its.length+' 項已勾'}});
+})();</script>
 </body></html>

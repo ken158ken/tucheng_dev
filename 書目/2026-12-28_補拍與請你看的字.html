@@ -47,9 +47,8 @@ h2{scroll-margin-top:56px}</style></head><body><div class="wrap">
 <li>資料庫把 21 種生物的中文名改了（玉蜀黍改玉米、檬果改芒果、蔓荊改海埔姜、斑節對蝦改草對蝦等）：Claude 建議名稱先不跟，只在內文註明。你同意嗎？</li>
 <li>先前留下還沒回的：「塩田里」條名稱改「鹽田里」；「林良太」條名稱（兩本官方書寫「林良泰」）；Zasia 和三舍要不要合成一條；兩條陳學禮要不要合成一條；用字「清黕／清黗」「醱粿／發粿」。</li>
 </ol>
-<p><button type="button" id="clr">清除勾選</button></p>
-<script>(function(){var K='todo-1228',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
-document.querySelectorAll('[data-id]').forEach(function(c){var b=c.querySelector('input'),i=c.dataset.id;b.checked=!!st[i];c.classList.toggle('done',b.checked);
-b.addEventListener('change',function(){st[i]=b.checked;c.classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
-document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}})();</script>
+<script src="../共用/勾選.js"></script>
+<script>TickList.init({list:'todo-1228',name:'補拍與請你看的字',
+ items:TickList.collect(document.querySelectorAll('[data-id]')),
+ mountAt:document.querySelector('nav.jump'),legacy:[{json:'todo-1228'}]});</script>
 </div></body></html>

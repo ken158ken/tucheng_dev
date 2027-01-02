@@ -16,11 +16,12 @@ details.how{background:var(--card);border:1px solid var(--line);border-radius:10
 .title{display:block;font-weight:700;font-size:1.02rem;line-height:1.4}.title a{text-decoration:none}.star{color:#b8860b;font-weight:400;font-size:.85rem;white-space:nowrap}
 .ed{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}.why{display:block;font-size:.94rem;margin-top:3px}.go{display:block;font-size:.8rem;color:var(--ok);margin-top:3px}
 .foot .r .title{font-size:.96rem}
+.row1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.hidesw{font-size:.88rem;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap;cursor:pointer}.hidesw input{vertical-align:-2px}
 </style></head><body><div class="wrap">
 <h1>在家下載的論文</h1>
-<p class="sub">更新 2027-01-01。取代 12/7 的待下載論文清單。<a href="../index.html">回首頁</a></p>
-<div class="bar"><div class="left" id="left">還沒下載：238 篇 <small>（共 238 篇）</small></div>
-<div class="jump"><a href="#g1">土城、台江 48</a><a href="#g2">五大香範圍 109</a><a href="#g3">臺南其他 81</a><a href="#more">期刊與手動</a><label><input type="checkbox" id="hide"> 藏起已勾的</label></div></div>
+<p class="sub">更新 2027-01-02。取代 12/7 的待下載論文清單。<a href="../index.html">回首頁</a></p>
+<div class="bar"><div class="row1"><div class="left" id="left">還沒下載：238 篇 <small>（共 238 篇）</small></div><label class="hidesw"><input type="checkbox" id="hide"> 藏起已勾的</label></div>
+<div class="jump"><a href="#g1">土城、台江 48</a><a href="#g2">五大香範圍 109</a><a href="#g3">臺南其他 81</a><a href="#more">期刊與手動</a></div></div>
 <div class="note"><ol>
 <li>這頁只列在家就能下載、還沒到手的論文，共 238 篇；已經到手的都拿掉了。下載前先在這頁找得到題名再下載，就不會重複。</li>
 <li>分三段，照順序下載：
@@ -28,7 +29,6 @@ details.how{background:var(--card);border:1px solid var(--line);border-radius:10
 <li>每段裡越前面越值得下載；星號越多越優先。</li>
 <li>下載後放進當天的下載資料夾，跟 Claude 說一聲即可，檔名不用改。</li>
 <li>到國圖才拿得到的論文在<a href="2027-01-01_到國圖拿的論文.html">到國圖拿的論文</a>，不在這頁。</li>
-<li>勾選存在這台裝置的瀏覽器，換手機或電腦要重勾。</li>
 </ol></div>
 <details class="how"><summary>各系統怎麼下載</summary><ol>
 <li>成大論文系統：開詳目頁點「電子全文」。部分論文下載前要輸入驗證碼。</li>
@@ -304,17 +304,17 @@ details.how{background:var(--card);border:1px solid var(--line);border-radius:10
 <label class="r" data-id="ebook-hy"><input type="checkbox"><span class="b"><span class="title">HyRead 國臺圖館（用國臺圖借閱證登入）</span><span class="why"><a href="https://ntledu.ebook.hyread.com.tw/" target="_blank" rel="noopener">HyRead 國臺圖館</a>（App：HyRead 3）。以地方政府出版品為主，找到的機會不高，有空再用 App 搜「鹿耳門」「南瀛」「臺江」即可。</span></span></label>
 <label class="r" data-id="ebook-cloud"><input type="checkbox"><span class="b"><span class="title">台灣雲端書庫</span><span class="why">要找的書號清單在<a href="2026-11-08_實體找書清單.html#ebook">找書與補拍：雲端書庫</a>。</span></span></label>
 </div>
-<script>
-(function(){var K='thesis-home-0101',st={};
-try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
-function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
-var all=[].slice.call(document.querySelectorAll('label.r[data-id]'));
-var main=all.filter(function(r){return !r.closest('.foot')});
-function upd(){var n=0;all.forEach(function(r){var c=r.querySelector('input').checked;r.classList.toggle('done',c);if(c&&main.indexOf(r)>=0)n++});
-document.getElementById('left').innerHTML='還沒下載：'+(main.length-n)+' 篇 <small>（共 '+main.length+' 篇，已勾 '+n+'）</small>'}
-all.forEach(function(r){var i=r.querySelector('input'),id=r.dataset.id;i.checked=!!st[id];
-i.addEventListener('change',function(){if(i.checked)st[id]=1;else delete st[id];save();upd()})});
+<script src="../共用/勾選.js"></script>
+<script>(function(){
+var its=TickList.collect(document.querySelectorAll('label.r[data-id]'),{title:'.title'});
+var main=its.filter(function(it){return !it.el.closest('.foot')});
+TickList.init({list:'home-thesis',name:'在家下載的論文',items:its,
+ mountAt:document.querySelector('.note'),
+ legacy:[{json:'thesis-home-0101'},{json:'ncl-thesis-0101',map:function(i){return i==='e461efd4f9'?'9c3b076db9':null}}],
+ importOld:{label:'帶入 12/7 舊表的勾選',note:'12/7 舊的待下載論文表在這台裝置勾過、本頁也有的論文：',keys:['tc-thesis-dl-20261109','tc-thesis-dl-20261104'],map:{"鹿耳門天后宮祭典樂舞研究：暨「迎喜神」分析": "94762c753d", "解析《福爾摩沙島圖》：荷蘭東印度公司經營下臺灣西南部河流與人群的互動": "4143039217", "建立總體基因體學方法以輔助分離與鑑定環境中硫氧化菌：以臺灣南部濕地為例": "44be923a30", "台灣西南部七股溪口紅樹林沙洲招潮蟹密度影響因子之研究": "a1bb5cb051", "環境污染整治政策形成之研究：以中石化（台鹼）安順廠為例": "6ab233daa1", "環境影響評估制度中地方治理之發展與轉型：以濱南工業區與國光石化開發案為例": "ebf81039ad", "從社會生態系統角度審視濕地明智利用概念在台灣的實踐：曾文溪口濕地東魚塭之個案研究": "cae2579749", "從文化景觀探討安平的地方性": "8c48ce3431", "西港香科武陣之研究": "f48e3bb9a9", "從宗教信仰與地方產業看麻豆鎮的社區發展": "2aea163863", "臺南西港車鼓音樂探析：以〈早起日上〉、〈元宵十四五〉及〈看燈十五〉為例": "219d91c992", "歷史與田野：臺南草鞋公陣探析": "8c2145c14b", "上演婆姐，表現臺灣：臺灣國家品牌下可愛藝陣的舞蹈景觀": "8385a02243", "台江國家公園政策認知之研究：以黑面琵鷺為例": "914f386ec1", "黑面琵鷺觀光保育策略成效之研究：以臺南市七股區十份社區為例": "1b4832e75a", "濕地保育政策之研究：以臺南七股為例": "1172d1085f", "紅樹林保育政策之研究：以台江國家公園綠色隧道為例": "87bc4f201e", "以能值理論分析臺灣國際級四草濕地生態經濟系統之研究": "a6d330ca93", "台灣四草河口流紋蜷生命表與族群動態之研究": "008bfacd73", "紅樹林疏伐之防洪效益分析：以鹽水溪口為例": "30ed6c95c1", "安平水鳥濕地公園生態旅遊價值之評估": "c6034389af", "海岸濕地生態系統服務價值評估：以七股海岸濕地為例": "b5cc48511b", "以能值理論分析濕地生態經濟系統之研究：以臺灣七股海岸濕地為例": "9a8d72cd05", "利用泥沙收支方法探討七股潟湖演變": "7eb28d53c7", "應用遙測技術分析台南七股沙洲海岸線變化及泥沙運移": "a087b395d4", "七股鹽田濕地水門操作策略之研究": "24a6ea7b2e", "潮汐沖洗對七股鹽田濕地鹽度的影響": "9e6e861272", "太陽光電開發對鹽田濕地生態系統服務影響性評估": "a9baab0d00", "多重氣候情境下生態系服務與利益相關者之影響：以曾文溪為例": "1f38d7b977", "從居民觀點探討發展生態旅遊社區的環境規劃與設計原則：以台南市北門溼地地區為例": "9ed01d8b10", "台南沿海地區養殖漁業及環境變化對黑面琵鷺在台度冬數量影響": "257c3119ba", "利用衛星定位分析台灣度冬黑面琵鷺棲地使用之情形": "e362b6f527", "臺灣臺南七股現生牡蠣殼體穩定氧同位素記錄及其於季節性之應用": "e255c93c17", "台南七股紅樹林碳收支模式": "935404f6e6", "臺南七股海岸濕地之碳吸存量之估算": "c656aea1db", "挖仔尾紅樹林與七股紅樹林食物網模式之比較分析": "04df9f63ac", "七股沿海地區土地利用與人為活動之碳收支評估": "87008e96c2", "高光譜影像水體偵測之研究：以台江公園為例": "184397d107", "台南沿海地區土地利用變遷與管理策略對於洪患回復力影響之研究": "b5174f7368", "海岸濕地遊憩價值研究：以台南七股鹽田溼地為例": "d82bdaba37", "日治時期台南北門鹽民與鹽田空間之研究": "389ca8f79c", "中石化安順廠文化資產保存政策研究": "26465ebfbf", "污染場址再發展策略之研究：以中石化（台鹼）安順廠為例": "bce8773c0b", "中石化社區去污名化政策之研究": "43bc5af33d", "機載高光譜影像分析植物光譜特徵與戴奧辛濃度關聯性：以中石化安順廠為例": "279bb46cff", "協力治理推動太陽光電發展：以七股頂山里的公益電廠為例": "421fdbef1c", "能源轉型之政策溝通困境研究：以台南七股漁電共生為例": "fc2c9783af", "太陽光電場設置策略之研究：以台南七股場為例": "df1cc61d93", "牡蠣養殖產業提升策略研究：以臺南北門潟湖為例": "018d8bc74f", "牡蠣養殖之碳足跡估算：以七股牡蠣養殖為例": "5c73241264", "漁民、魚塭與地景權力：台南七股養殖戶如何面對漁電開發衝擊": "b369b427e7", "漁村地方創生執行方案評選之研究：以七股為例": "1f97850c30", "虱目魚養殖寒害熱點分析：以臺南市為例": "4d839f6fc1", "漁電共生政策對臺南虱目魚產業之影響": "69d483e11f", "臺南虱目魚產業之地方形塑": "011f9c870f", "保護區更名為國家公園之經濟價值評估：以台江生態文化園區為例": "f9c488bf91", "多元利益相關者下農村重建的有效土地利用規劃：以台灣七股鹽田濕地為例": "b70abdaf5a", "觀光對台南北門區域發展影響之結構歷程研究": "a6957f54bc"}},
+ onUpdate:function(){var n=main.filter(function(it){return it.input.checked}).length;
+  document.getElementById('left').innerHTML='還沒下載：'+(main.length-n)+' 篇 <small>（共 '+main.length+' 篇，已勾 '+n+'）</small>'}
+});
 var h=document.getElementById('hide');h.addEventListener('change',function(){document.body.classList.toggle('hide',h.checked)});
-upd()})();
-</script>
+})();</script>
 </div></body></html>

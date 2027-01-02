@@ -24,7 +24,7 @@ td[data-l]:before{content:attr(data-l)"：";color:var(--mute);font-size:.85rem}}
 details.dl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:16px 0}details.dl summary{cursor:pointer;font-weight:600;color:var(--acc);padding:4px 0}
 </style></head><body><main>
 <h1>待下載論文</h1>
-<p class="top"><strong>已由 2027-01-01 新頁取代：</strong><a href="2027-01-01_待下載論文.html">在家下載的論文（2027-01-01）</a>。這頁只留作紀錄，請改用新頁。</p>
+<p class="top"><strong>這頁已被新清單取代，只留作紀錄：</strong>在家能下載的改看<a href="2027-01-01_待下載論文.html">在家下載的論文</a>，要到國圖拿的改看<a href="2027-01-01_到國圖拿的論文.html">到國圖拿的論文</a>。這頁的 105 篇都已分進這兩頁；在這台裝置勾過的，到新頁按「帶入 12/7 舊表的勾選」就能帶過去。</p>
 <p class="sub">更新：2026-12-07。這一頁只列還沒下載的論文，已經到手的都拿掉了。下載前先在這一頁找得到題名再下載，就不會重複。勾選框記在這台裝置的瀏覽器裡。<a href="../index.html">回交接網頁首頁</a></p>
 <div class="top"><div class="t">還沒下載：105 篇，另有手動下載幾項</div>
 <ol><li>前面九組是精選，和台江、土城、鹿耳門直接相關，先下載這些；星號越多越優先。</li><li><a href="#more">其他相關論文</a>有空再挑。</li><li>下載後放進當天的下載資料夾，跟 Claude 說一聲即可，檔名不用改。</li></ol></div>
@@ -248,10 +248,10 @@ try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
 try{var o4=JSON.parse(localStorage.getItem('tc-thesis-dl-20261104')||'{}')||{};for(var x in o4){if(!(x in st))st[x]=o4[x]}}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 var rows=[].slice.call(document.querySelectorAll('tr[data-k]'));
-var hide=document.getElementById('hide'),ok=document.getElementById('onlyok'),p3=document.getElementById('only3');
+var NO={checked:false,addEventListener:function(){}};var hide=document.getElementById('hide')||NO,ok=document.getElementById('onlyok')||NO,p3=document.getElementById('only3')||NO;
 function upd(){var n=0;rows.forEach(function(r){var c=r.querySelector('input').checked;if(c)n++;r.classList.toggle('done',c);
 r.style.display=((hide.checked&&c)||(ok.checked&&r.dataset.s!=='A')||(p3.checked&&r.dataset.p!=='3'))?'none':''});
-document.getElementById('pc').textContent='已勾選 '+n+' / '+rows.length+' 篇'}
+var pc=document.getElementById('pc');if(pc)pc.textContent='已勾選 '+n+' / '+rows.length+' 篇'}
 rows.forEach(function(r){var i=r.querySelector('input');i.checked=!!st[r.dataset.k];
 i.addEventListener('change',function(){if(i.checked)st[r.dataset.k]=1;else delete st[r.dataset.k];save();upd()})});
 hide.addEventListener('change',upd);ok.addEventListener('change',upd);p3.addEventListener('change',upd);upd()})();

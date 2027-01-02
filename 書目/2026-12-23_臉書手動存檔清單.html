@@ -15,7 +15,7 @@ main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.4rem;margin:.2em 
 </style></head><body><main>
 <p><a href="../index.html">← 回待辦首頁</a></p>
 <h1>臉書手動存檔清單</h1>
-<p class="sub">更新 2026-12-23。共 32 項，先做第一級與單則貼文就很夠用。全部連結助理都重開驗過。做完一項打勾，進度記在這台瀏覽器裡。<span class="cnt" id="cnt"></span></p>
+<p class="sub">更新 2026-12-23。共 32 項，先做第一級與單則貼文就很夠用。全部連結助理都重開驗過。做完一項打勾。<span class="cnt" id="cnt"></span></p>
 
 <div class="box"><b>怎麼存（兩種做法）</b>
 <ol>
@@ -140,8 +140,11 @@ main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.4rem;margin:.2em 
 <div class="it"><label><input type="checkbox" data-k="fb25"> <span class="tp">四草大眾廟</span> 2007丁亥年鎮海元帥出巡台江(一)</label>
 <div class="m">只存第一頁就好，不必往下捲</div>
 <a class="go" href="https://www.facebook.com/media/set/?set=a.1043918315667088&amp;type=3" target="_blank" rel="noopener">打開</a></div>
-<script>
-const bs=[...document.querySelectorAll('input[data-k]')];
-function up(){let d=0;bs.forEach(b=>{b.closest('.it').classList.toggle('done',b.checked);if(b.checked)d++;});document.getElementById('cnt').textContent=' 已完成 '+d+' / '+bs.length;}
-bs.forEach(b=>{b.checked=localStorage.getItem(b.dataset.k)==='1';b.onchange=()=>{localStorage.setItem(b.dataset.k,b.checked?'1':'0');up();};});up();
-</script></main></body></html>
+<script src="../共用/勾選.js"></script>
+<script>(function(){
+var its=TickList.collect(document.querySelectorAll('.it'),{title:'label',id:function(n){var i=n.querySelector('input[data-k]');return i&&i.getAttribute('data-k')}});
+its.forEach(function(it){it.titleEl=null});
+TickList.init({list:'fb',name:'臉書手動存檔清單',items:its,mountAt:document.querySelector('.box'),mountBefore:true,
+ legacy:[{itemKey:function(id){return id}}],
+ onUpdate:function(){var d=its.filter(function(it){return it.input.checked}).length;document.getElementById('cnt').textContent=' 已完成 '+d+' / '+its.length}});
+})();</script></main></body></html>

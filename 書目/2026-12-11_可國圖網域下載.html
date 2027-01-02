@@ -17,13 +17,16 @@
 nav.jump{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}nav.jump a{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;white-space:nowrap}
 h2{scroll-margin-top:56px}</style></head><body><div class="wrap">
 <h1>可國圖網域下載：下次去要補的</h1>
-<p class="sub">人在國家圖書館館內才能存的電子檔。12/26 那趟 354 本存到 320 本，這頁只留還沒存完的。更新 2026-12-28。<a href="../index.html">回首頁</a></p>
+<p class="sub">人在國家圖書館館內才能存的電子檔。12/26 那趟 354 本，至少存到一部分的有 320 本，這頁只留還沒存完的。更新 2027-01-02。<a href="../index.html">回首頁</a></p>
 <nav class="jump"><a href="#todo">整本還沒存到 36</a><a href="#part">缺幾頁 237</a><a href="#how">下次怎麼做</a><a href="#a0">另外查 14</a><a href="#shoot1226">順便翻拍</a></nav>
 <div class="note"><ol>
 <li>這些都是限館內的館藏，在館外只看得到書目，要人在國圖、連館內網路才存得到。</li>
-<li>12/26 存回來的檔案逐本核對過：81 本完整，237 本少了書前、書後或折頁，36 本整本還沒存到。</li>
-<li>缺的原因是當時的下載程式只認一種頁檔名稱，不是館方沒有。補抓程式已經改好，下次到館跑一次就會全部補上，不用一本一本點。</li>
-<li>勾選存在這支手機的瀏覽器。</li>
+<li>12/26 存回來的檔案逐本核對過，354 本分成四種：
+  <ol><li>完整：81 本。</li><li>內文都在、少了書前書後或折頁：237 本，共缺 2,746 張。</li><li>只存到一半：2 本（北汕尾年節之旅、南瀛野鳥誌）。</li><li>一張都沒存到：34 本。其中 11 本書目頁有列書頁、當時程式沒認出來（共 2,014 張）；23 本書目頁沒列書頁。</li></ol>
+  下面〈整本還沒存到（36）〉就是後兩種合起來：2＋11＋23。</li>
+<li>缺頁與那 11 本，是當時的下載程式只認一種頁檔名稱，不是館方沒有。補抓程式已經改好，照清單逐張補抓，不用一本一本點。</li>
+<li>跑一次不保證全部補齊：
+  <ol><li>那 23 本書目頁沒列書頁，上次每本試了十幾次都一樣，這次多半還是沒有。</li><li>館方若對某張圖回「沒有」，程式會記下來、跳過。</li><li>程式最後印「做完」只代表清單跑完；要看同一行的「館方沒有」張數，以及記錄檔裡「書目頁還是沒列書頁」的書名，才知道還缺什麼。這些回家再決定改翻拍實體書或放棄。</li></ol></li>
 </ol></div>
 <h2 id="todo">整本還沒存到（36）</h2>
 <p class="sub">一、存到一半的（2）。這兩本是最早試抓的，只抓到前面。</p>
@@ -39,11 +42,12 @@ h2{scroll-margin-top:56px}</style></head><body><div class="wrap">
 <li>出門前：把<a href="ncl/補抓_20261228/補抓.py">補抓程式</a>、<a href="ncl/補抓_20261228/補抓清單.tsv">補抓清單</a>、<a href="ncl/補抓_20261228/重取書目頁.tsv">重取書目頁清單</a>三個檔存到筆電同一個資料夾。館內網路連不到外面的網站，到了才抓會抓不到。</li>
 <li>筆電要能跑 Python 3（Ubuntu 內建；Windows 要先裝）。</li>
 <li>到館後筆電連館內無線網路，另外用手機 USB 分享網路給 Claude 用，和上次一樣。</li>
-<li>先試一本：<code>python3 補抓.py --out ~/ncl_dl2 --only 022_002_00001728</code>。看到「書目頁列了 … 張」而且開始存圖，就代表可以。</li>
+<li>先試一本：<code>python3 補抓.py --out ~/ncl_dl2 --only 022_002_00001728</code>。看到「書目頁列了 … 張」而且開始存圖，就代表可以；遇到錯誤或被擋，先停下來，不要跑全部。</li>
 <li>再跑全部：<code>python3 補抓.py --out ~/ncl_dl2</code>。已知要抓 4,760 張，加上第三段重取後多出來的，估計一個半到三個小時。中途斷了重跑同一行，會從沒抓的接下去。</li>
 <li>程式一次只抓一張、每張隔半秒。被網站擋下就自己停住，不會硬試；那時候先不要重跑，把畫面最後幾行傳給 Claude。</li>
 <li>這支程式還沒在館內實際跑過，第一次跑請讓 Claude 在旁邊看著。</li>
-<li>跑完把 <code>ncl_dl2</code> 整個資料夾帶回來（約 1 到 2 GB），和上次一樣用隨身碟就可以。</li>
+<li>跑完看最後一行「做完：新抓、已有、館方沒有」各幾張，並記下記錄檔 <code>_補抓紀錄.log</code> 裡寫「書目頁還是沒列書頁」的書名，一起告訴 Claude。</li>
+<li>把 <code>ncl_dl2</code> 整個資料夾帶回來（約 1 到 2 GB），和上次一樣用隨身碟就可以。</li>
 </ol>
 <h2 id="a0">另外查（14）</h2>
 <p class="sub">不在上面那批裡，要另外用書名或資料庫查。</p>
@@ -116,9 +120,8 @@ h2{scroll-margin-top:56px}</style></head><body><div class="wrap">
 <li>補拍：龍山宮建醮專輯的頁 124–307。</li>
 <li>還沒找到的書：鹿耳門志、癸未香科資料冊、鹿耳門寄普（初版、二版）、土城子簡介（初版）、鹿耳門天后宮出版品、南瀛抗日誌、野菜圖鑑。館內查得到就翻，查不到不用找。</li>
 </ol>
-<p><button type="button" id="clr">清除勾選</button></p>
-<script>(function(){var K='ncl-dl-1211',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
-document.querySelectorAll('[data-id]').forEach(function(c){var b=c.querySelector('input'),i=c.dataset.id;b.checked=!!st[i];c.classList.toggle('done',b.checked);
-b.addEventListener('change',function(){st[i]=b.checked;c.classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
-document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}})();</script>
+<script src="../共用/勾選.js"></script>
+<script>TickList.init({list:'ncl-dl',name:'可國圖網域下載',
+ items:TickList.collect(document.querySelectorAll('[data-id]'),{title:'.title, a'}),
+ mountAt:document.querySelector('.note'),legacy:[{json:'ncl-dl-1211'}]});</script>
 </div></body></html>
